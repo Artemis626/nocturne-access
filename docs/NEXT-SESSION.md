@@ -10,6 +10,8 @@ Written 30 Sep 2026, updated in session 2 after the 0.0.10 test (analysis only),
 
 ## RESUME HERE (27 Nov 2026): 0.0.204 built, untested: key layout by blocks (F1 key help, F2 repeat, F3 party status in and out of battle, F4 enemies, F5 battle log, F6 centre; blobber mode, autopilot and HP after actions moved to the settings window; debug keys on Ctrl; saved keys reset once, `KeyLayout`). Next in `docs/KEYS-PLAN.md`: key remapping in the settings window. Test steps: `docs/HANDOFF.md` last entry.
 
+## RESUME HERE (29 Nov 2026, 22:30): 0.0.214 built, untested: camera tone only after the camera holds 600 ms with movement back (lift rides cut to a fixed view); earcons queued (one thread, each to its end, stale over 1.5 s dropped). Test: `docs/HANDOFF.md` last entry.
+
 ## RESUME HERE (27 Nov 2026, 21:30): 0.0.212 built, untested: camera change tones (`CameraCue`, cammode 0 free, other fixed; config `CameraSound`). 0.0.211 verified: the magic blocks solved, Noah reached. Test: `docs/HANDOFF.md` last entry.
 
 ## RESUME HERE (27 Nov 2026, 20:45): 0.0.211 built, untested: area 14's tile rows no longer dropped by the plane-side test (only a tie-break now); area 12 verified with 0.0.210. Test: `docs/HANDOFF.md` last entry.

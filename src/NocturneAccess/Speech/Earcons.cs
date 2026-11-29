@@ -222,12 +222,61 @@ namespace NocturneAccess.Speech
             {
                 if (!handle.IsAllocated)
                     handle = GCHandle.Alloc(make(), GCHandleType.Pinned);
-                PlaySound(handle.AddrOfPinnedObject(), IntPtr.Zero, SND_MEMORY | SND_ASYNC | SND_NODEFAULT);
+                IntPtr sound = handle.AddrOfPinnedObject();
+                lock (Queue)
+                {
+                    // One sound at a time, in order (0.0.214; Francesco, 29 Nov 2026: a camera tone was cut by the way-on tone 100 ms
+                    // later, since every PlaySound stops the sound playing). A tone already waiting is not queued twice.
+                    foreach (var (s, _, _) in Queue)
+                        if (s == sound)
+                            return;
+                    Queue.Enqueue((sound, what, System.Diagnostics.Stopwatch.GetTimestamp()));
+                    if (_player == null)
+                    {
+                        _player = new System.Threading.Thread(PlayLoop) { IsBackground = true, Name = "NocturneAccess earcons" };
+                        _player.Start();
+                    }
+                    System.Threading.Monitor.Pulse(Queue);
+                }
             }
             catch (Exception ex)
             {
                 _failed = true;
                 Log.Warn($"[Sound] The {what} could not be played, sounds off: {ex.Message}");
+            }
+        }
+
+        private static readonly Queue<(IntPtr Sound, string What, long At)> Queue = new Queue<(IntPtr, string, long)>();
+        private static System.Threading.Thread _player;
+        private const double StaleMs = 1500;   // a tone that waited longer than this is late news: dropped
+
+        /// <summary>Plays queued sounds one after another, each to its end (PlaySound without SND_ASYNC returns when it ends).</summary>
+        private static void PlayLoop()
+        {
+            while (true)
+            {
+                IntPtr sound;
+                lock (Queue)
+                {
+                    while (Queue.Count == 0)
+                        System.Threading.Monitor.Wait(Queue);
+                    var (s, what, at) = Queue.Dequeue();
+                    double waited = (System.Diagnostics.Stopwatch.GetTimestamp() - at) * 1000.0 / System.Diagnostics.Stopwatch.Frequency;
+                    if (waited > StaleMs)
+                    {
+                        Log.Info($"[Sound] The {what} waited {waited:0} ms behind other sounds: dropped.");
+                        continue;
+                    }
+                    sound = s;
+                }
+                try
+                {
+                    PlaySound(sound, IntPtr.Zero, SND_MEMORY | SND_NODEFAULT);
+                }
+                catch (Exception ex)
+                {
+                    Log.Warn($"[Sound] A sound could not be played: {ex.Message}");
+                }
             }
         }
 
