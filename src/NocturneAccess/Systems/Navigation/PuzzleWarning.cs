@@ -17,7 +17,9 @@ namespace NocturneAccess.Systems.Navigation
     internal static class PuzzleWarning
     {
         // Field 36 areas 12 to 14: the magic blocks south of the second Terminal (switching walls, docs/class-index.md)
-        private static readonly HashSet<(int field, int area)> Areas = new HashSet<(int, int)> { (36, 12), (36, 13), (36, 14) };
+        private static readonly HashSet<(int field, int area)> Areas = new HashSet<(int, int)> { (36, 12), (36, 13), (36, 14), (37, 6), (37, 7), (37, 8) };
+        // Field 37 areas 6 to 8: the warp maze after Thor (walk-in warp pads, 0.0.217; Francesco asked for the same line, 30 Nov 2026).
+        // Told once per load per field, so the maze still warns after the magic blocks in the same session.
 
         internal const string Words = "This floor contains a puzzle challenge considered unsolvable without the way on indications, " +
                                       "which can be turned on or off in the mod's settings window, Shift+F, Navigation. " +
@@ -26,21 +28,21 @@ namespace NocturneAccess.Systems.Navigation
         private const long SettleMs = 2000;
         private const int HoldMs = 9000;
         private static readonly Stopwatch Clock = Stopwatch.StartNew();
-        private static bool _told;
+        private static readonly HashSet<int> _told = new HashSet<int>();
         private static long _settledSince = -1;
 
         internal static void ForgetHeard()
         {
-            _told = false;
+            _told.Clear();
             _settledSince = -1;
         }
 
         internal static void Tick()
         {
-            if (_told || WayOn.Enabled)
+            if (WayOn.Enabled)
                 return;
             fldGlobalWork_t gb = fldGlobal.fldGb;
-            if (gb == null || !Areas.Contains((gb.fieldID, gb.areaID)) || !FieldState.IsExploring
+            if (gb == null || _told.Contains(gb.fieldID) || !Areas.Contains((gb.fieldID, gb.areaID)) || !FieldState.IsExploring
                 || Dialogue.DialogueReader.PageDue || Dialogue.DialogueReader.SpokeWithin(SettleMs))
             {
                 _settledSince = -1;
@@ -51,7 +53,7 @@ namespace NocturneAccess.Systems.Navigation
                 _settledSince = now;
             if (now - _settledSince < SettleMs)
                 return;
-            _told = true;
+            _told.Add(gb.fieldID);
             Log.Info($"[WayOn] Said in field {gb.fieldID} area {gb.areaID}: the puzzle warning (the way on is off).");
             SpeechManager.SayHeld(Words, HoldMs);
         }
