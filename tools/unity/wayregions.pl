@@ -18,10 +18,12 @@ my $tools = $0; $tools =~ s{[\\/][^\\/]+$}{}; my $nav = "$tools/../navregions.pl
 my $fff = sprintf "f%03d", $field;
 
 # 1. Doors.
-my (@rows, %areas);
+my (@rows, %areas, %lift);
 open my $f, '<', $wap or die "$wap: $!";
 while (<$f>) {
   my ($mt, $fa, $vol, $tf, $ta, $at) = /movetype (\d+) .*from area\+1 (\d+) "([^"]*)".*to field (\d+) area\+1 (\d+) u10 \S+ at "([^"]*)"/ or next;
+  # movetype 9 rows are lift destinations, keyed by their u03 (the id a lift's procedure pushes before COMM 0x20F)
+  $lift{$1} = [$ta - 1, $at] if $mt == 9 && $tf == 0 && $ta > 0 && /u03 (\d+)/;
   next if $vol eq '';
   my $a = $fa - 1; my $d = $tf == 0 ? ($ta == 0 ? $a : $ta - 1) : -1;
   push @rows, { a => $a, vol => $vol, d => $d, at => $at, tf => $tf, mt => $mt };
@@ -42,6 +44,14 @@ if (open my $fl, '<', $flow) {
       push @rows, { a => $pa, vol => $pn, d => $int - 1, at => $str, tf => 0, mt => 'script' };
       $areas{$int - 1} = 1;
       print "# script move: area $pa $pn to area ", $int - 1, " $str\n" if $ENV{SHOW};
+    }
+    # Lifts (30 Nov 2026, field 37): COMM 0x20F with the lift id just pushed moves the player by the door table's movetype 9 row
+    # whose u03 is that id (015_01eve_01 pushes 15: row 102, to area 18 01pos_01).
+    elsif (/COMM 0x20F\b/ && $int && $lift{$int}) {
+      my ($d, $at) = @{$lift{$int}};
+      push @rows, { a => $pa, vol => $pn, d => $d, at => $at, tf => 0, mt => 'lift' };
+      $areas{$d} = 1;
+      print "# lift: area $pa $pn (id $int) to area $d $at\n" if $ENV{SHOW};
     }
   }
 }
