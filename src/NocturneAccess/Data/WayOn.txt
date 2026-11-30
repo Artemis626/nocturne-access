@@ -393,4 +393,4 @@
 # start. Area 8 has no dump: its line follows the guide only.
 37 6 01eve_02 01d_01                                               # the lift down to area 13 from the south part; from the start, the second east path's warp
 37 7 01d_12 01d_02 01d_10 01d_13 01d_07 01d_04                     # warp maze: see above
-37 8 01d_08 01d_06 01d_02                                          # the guide's warp to area 7's south-west corner
+37 8 01d_08 01d_04 01d_06 01d_02                                  # landing part (from area 7): 01d_04 lands at 01pos_06 by 01d_08 (dumps 30 Nov 21:23, 21:25, NAVBLOCK pads)

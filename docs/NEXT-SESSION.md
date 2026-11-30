@@ -4,6 +4,8 @@
 
 Written 30 Sep 2026, updated in session 2 after the 0.0.10 test (analysis only), for a fresh chat. Read this first (after `CLAUDE.md`), then `docs/HANDOFF.md` (full project source of truth), `docs/class-index.md` (every verified name and UI path) and `docs/KEYS.md`. `docs/TEXT-HOOKING-HANDOFF.md` holds Francesco's Suikoden Access design notes that the readers follow.
 
+**RESUME (30 Nov 2026, night): 0.0.216 built, untested: warp maze area 8 fixed (Shift+End names `01d_04` from the landing, then `01d_08`). Test from the field 37 Terminal: `docs/HANDOFF.md` last entry.**
+
 ## RESUME HERE (30 Nov 2026, evening): 0.0.215 tested: warp maze area 7 works, area 8 fails (all "beyond doors": same-area pads with unknown landings). Fix area 8 from dumps 21-23-57 and 21-25-26. Francesco saved at field 37 area 5 Terminal (entrance hall west door). `docs/HANDOFF.md` last entry.
 
 ## KEYS (28 Nov 2026): 0.0.213 built, untested: key remapping in the settings window (Shift+F, category Keys). Test steps: `docs/HANDOFF.md` last entry.
