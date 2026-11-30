@@ -382,3 +382,15 @@
 36 18 01d_01                                                      # after Noah: back into area 17
 36 19 01d_02 01eve_02                                             # the door to the lift; while the barrier stands, the demon first
 36 20 01eve_01                                                    # the lift up to field 37
+# Field 37, Tower of Kagutsuchi after Thor: the warp maze (0.0.215; Francesco, 30 Nov 2026: four warps and an Oni, dump
+# 18:51:04 in area 7). Areas 6 to 8 are joined only by walk-in warp pads (door table movetype 10); in area 7 each pad fills its
+# corridor, so the parts are the floor with the pads as walls (tools/navregions.pl NAVBLOCK on the dump, pad boxes widened 20).
+# The way out is area 6's lift 01eve_02 (007_01eve_02: CALL_FIELD2 to area 13, the guide's "large elevator down"), reached from
+# area 6's south part (01pos_18), where area 7's pad 01d_12 lands. Route (Samurai Gamers, after Thor, steps 1 to 4, matched to the
+# door table): area 6 01d_01; area 7 01d_07 (to area 8 01pos_02); area 8 01d_08 (to area 7 01pos_10, the south-west corner);
+# area 7 01d_02 (to 01pos_08), then 01d_12. Area 7's other parts each list the pad that rejoins the chain: from 01pos_07, 01d_10
+# lands at 01pos_08; from 01pos_09, 01d_13 lands at 01pos_07; from 01pos_06, 01d_07; from 01pos_04, only 01d_04 back to area 6's
+# start. Area 8 has no dump: its line follows the guide only.
+37 6 01eve_02 01d_01                                               # the lift down to area 13 from the south part; from the start, the second east path's warp
+37 7 01d_12 01d_02 01d_10 01d_13 01d_07 01d_04                     # warp maze: see above
+37 8 01d_08 01d_06 01d_02                                          # the guide's warp to area 7's south-west corner
