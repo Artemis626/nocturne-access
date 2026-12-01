@@ -4,7 +4,7 @@
 
 Written 30 Sep 2026, updated in session 2 after the 0.0.10 test (analysis only), for a fresh chat. Read this first (after `CLAUDE.md`), then `docs/HANDOFF.md` (full project source of truth), `docs/class-index.md` (every verified name and UI path) and `docs/KEYS.md`. `docs/TEXT-HOOKING-HANDOFF.md` holds Francesco's Suikoden Access design notes that the readers follow.
 
-**RESUME (1 Dec 2026, night): 0.0.219 built, untested: log-only Magatama probe (`[Magatama]` lines) for the Minister's Lord's Sword: his scene needs flag 2144, set only by `datAddHearts` when `cmpChkHaveNormalHeartsAll` passes. Francesco loads his 24-Magatama save; read the log. Saves backed up. `docs/HANDOFF.md` last entry.**
+**RESUME (1 Dec 2026, night): 0.0.220: Magatama probe off (Francesco found the missing one on screen: Murakumo; the Minister needs flag 2144, set by the game once Murakumo is added; no fix needed). Warp maze 0.0.216 to 0.0.218 still to test. `docs/HANDOFF.md` last entry.**
 
 **RESUME (1 Dec 2026): 0.0.218 built, untested: Doors filter lists named-room doors too. Warp maze (0.0.216, 0.0.217) still to test. `docs/HANDOFF.md` last entry.**
 
