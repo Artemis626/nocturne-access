@@ -1025,6 +1025,14 @@ namespace NocturneAccess.Systems.Navigation
             return PoiCategory.Doors;
         }
 
+        /// <summary>
+        /// Whether a point shows under a filter. A door to a named room (Rooms: Terminal, S-Terminal, Junk Shop door) is a door too,
+        /// so the Doors filter lists it as well (0.0.218; Francesco, 1 Dec 2026: Asakusa's S-Terminal door seemed reachable only from
+        /// the Junk Shop corridor, because he browsed Doors near it and Rooms only there).
+        /// </summary>
+        internal static bool InFilter(Poi q, PoiCategory f) =>
+            f == PoiCategory.All || q.Category == f || (f == PoiCategory.Doors && q.Category == PoiCategory.Rooms && q.Kind == PoiKind.Door);
+
         private static readonly string[] CategoryNames = { "All", "Doors", "Rooms", "Exits", "Warps", "Ladders", "Souls", "Demons", "Item boxes", "Actions", "Events" };
 
         /// <summary>The filter's name; on the world map the Doors filter is "Entrances" (Francesco, 23 Nov 2026, 0.0.187).</summary>
@@ -1405,7 +1413,7 @@ namespace NocturneAccess.Systems.Navigation
             }
             if (step.HasValue && log)
                 Log.Info($"[Nav:Puzzle] The next step, {step.Value.Volume}, is not among this area's points: the full list stays.");
-            IEnumerable<Poi> list = all.Where(q => q.Listed && (_filter == PoiCategory.All || q.Category == _filter));
+            IEnumerable<Poi> list = all.Where(q => q.Listed && InFilter(q, _filter));
             if (Config.PoiMapOrder?.Value ?? true)
                 list = list.OrderByDescending(q => (int)Math.Floor(q.Z / MapBand)).ThenBy(q => q.X).ThenBy(q => q.Index);
             return list.ToList();
@@ -1479,15 +1487,15 @@ namespace NocturneAccess.Systems.Navigation
             for (int k = 1; k <= count; k++)
             {
                 var c = (PoiCategory)((((int)_filter + step * k) % count + count) % count);
-                if (c == PoiCategory.All || reachable.Any(q => q.Category == c))
+                if (c == PoiCategory.All || reachable.Any(q => InFilter(q, c)))
                 {
                     next = c;
                     break;
                 }
             }
             _filter = next;
-            int n = next == PoiCategory.All ? reachable.Count : reachable.Count(q => q.Category == next);
-            if (Selected != null && next != PoiCategory.All && Selected.Category != next)
+            int n = next == PoiCategory.All ? reachable.Count : reachable.Count(q => InFilter(q, next));
+            if (Selected != null && next != PoiCategory.All && !InFilter(Selected, next))
             {
                 Selected = null;
                 _selected = -1;
