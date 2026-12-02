@@ -1241,3 +1241,7 @@ Note for log reading: this session's log holds a binary byte; `grep` stops early
 - **Cause:** `WarpMap.ZoneOf` took a warp's floor height as its box's bottom (largest y, Y pointing down). Area 8's pads `01d_04` and `01d_05` span y -250 to 250 round the floor at 0, so the ring was sought 250 under the floor (`RegionsAround` with `AtHeight`): no entry region, no route. `01d_01` (y -200 to 0) worked. 0.0.216's `AreaPoints` gave the landings but not the entry.
 - **0.0.223:** the lowest floor inside the box's height span (`CollisionCache.FloorsUnder`) is the warp's floor; none inside: the bottom as before. Bandou Shrine pads sit on their floors (box 800 to 1000, floor 980 to 1000): unchanged within 20.
 - **Test:** warp maze, area 7 `01d_07` into area 8: Shift+End names `01d_04` (warp, walked to); Home; after "Warped.", `01d_08`; then area 7 and area 6's lift.
+
+## 2 Dec 2026: all Magatama obtained (Francesco)
+
+- **Confirmed by Francesco:** with Nocturne Access the player can obtain every Magatama in the game (Masakados, the last, from the Bandou Shrine on 2 Dec 2026). The earlier Magatama-completion troubleshooting (0.0.219 probe, 0.0.220) was a miscount on his side, not a mod problem; nothing was missing or blocked.
