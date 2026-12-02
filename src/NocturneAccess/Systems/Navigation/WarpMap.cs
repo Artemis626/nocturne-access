@@ -610,6 +610,19 @@ namespace NocturneAccess.Systems.Navigation
             zone.X = sx / corners;
             zone.Z = sz / corners;
             floorY = bottom;
+            // A box can reach below the floor it stands on (0.0.223; Francesco, 2 Dec 2026: the Kagutsuchi Tower warp maze, field 37
+            // area 8: pads 01d_04 and 01d_05 span y -250 to 250 round a floor at 0, Y pointing down; their bottom, 250, sought the ring
+            // 250 under the floor, found none, and the way on said "beyond doors" from the landing 01d_04 is walked to from). The
+            // lowest floor inside the box's height span is the one it is entered on; none: the bottom as before.
+            float top = float.MaxValue;
+            for (int k = 0; k < corners; k++)
+                top = Math.Min(top, vtx[k].y);
+            float inside = float.MinValue;
+            foreach (float fy in CollisionCache.FloorsUnder(zone.X, zone.Z, groundOnly: true))
+                if (fy >= top && fy <= bottom && fy > inside)
+                    inside = fy;
+            if (inside > float.MinValue && inside < bottom)
+                floorY = inside;
             FieldData.BoxFacing(box, out float nx, out float nz);
             if (nx != 0f || nz != 0f)
             {
