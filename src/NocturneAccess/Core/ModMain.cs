@@ -20,7 +20,7 @@ namespace NocturneAccess.Core
     public sealed class ModMain : MelonMod
     {
         internal const string ModName = "Nocturne Access";
-        internal const string ModVersion = "0.0.221";
+        internal const string ModVersion = "0.0.222";
         internal const string ModAuthor = "Francesco";
 
         public override void OnInitializeMelon()
@@ -112,7 +112,7 @@ namespace NocturneAccess.Core
             ("puzzle warning", PuzzleWarning.Tick),
             ("camera cue", CameraCue.Tick),
             ("prize gifts", Systems.PrizeGifts.Tick),
-            // ("magatama probe", Capture.MagatamaProbe.Tick): off since 0.0.221 (Francesco, 1 Dec 2026: the missing Magatama is Murakumo, seen on screen; Capture/MagatamaProbe.cs kept)
+            // ("magatama probe", Capture.MagatamaProbe.Tick): off since 0.0.222 (Francesco, 1 Dec 2026: the missing Magatama is Murakumo, seen on screen; Capture/MagatamaProbe.cs kept)
             ("script warps", ScriptWarps.Tick),
             ("pipe autopilot", PipePilot.Tick),
             ("way-on tone", WayOn.Tick),
