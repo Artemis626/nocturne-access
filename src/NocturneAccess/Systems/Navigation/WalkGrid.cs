@@ -192,12 +192,14 @@ namespace NocturneAccess.Systems.Navigation
             _field = field;
             _area = area;
             LastPath.Clear();
+            _blockedBySwitch = 0;
 
             bool world = FieldState.WorldMapField(field);
             MaxStep = world ? WorldMaxStep : DungeonMaxStep;
             var floors = new List<CollisionPoly>();
             var marked = new List<CollisionPoly>();
-            var walls =new List<(float ax, float az, float bx, float bz, float lo, float hi)>();
+            var walls = new List<(float ax, float az, float bx, float bz, float lo, float hi, bool sw)>();
+            HashSet<int> switching = world ? new HashSet<int>() : FieldScript.SwitchedHojis(area);
             var worldWalls = new List<CollisionPoly>();
             float minX = float.MaxValue, minZ = float.MaxValue, maxX = float.MinValue, maxZ = float.MinValue;
             foreach (CollisionPoly p in CollisionCache.Polys)
@@ -241,7 +243,7 @@ namespace NocturneAccess.Systems.Navigation
                         hi = Math.Max(hi, v.y);
                     }
                     CollisionCache.Footprint(p, out float ax, out float az, out float bx, out float bz);
-                    walls.Add((ax, az, bx, bz, lo, hi));
+                    walls.Add((ax, az, bx, bz, lo, hi, p.HojiId > 0 && switching.Contains(p.HojiId)));
                 }
             }
 
@@ -327,7 +329,8 @@ namespace NocturneAccess.Systems.Navigation
                 seams += BridgeLayeredSeams(floors);
 
             int railed = 0;
-            foreach ((float ax, float az, float bx, float bz, float lo, float hi) in walls)
+            var bySwitch = new HashSet<int>();
+            foreach ((float ax, float az, float bx, float bz, float lo, float hi, bool sw) in walls)
             {
                 int topFloor = -1;   // -1 not looked at yet, 0 none (a railing), 1 a floor at the top (a stair riser)
                 ForCells(Math.Min(ax, bx) - NearRange, Math.Min(az, bz) - NearRange, Math.Max(ax, bx) + NearRange, Math.Max(az, bz) + NearRange,
@@ -361,6 +364,12 @@ namespace NocturneAccess.Systems.Navigation
                                 if (d < Clearance && _state[k] == 1)
                                     railed++;
                             }
+                            if (sw)
+                            {
+                                if (d < Clearance)
+                                    bySwitch.Add(k);   // a switching block: state 3 below, unless a fixed wall blocks too
+                                continue;
+                            }
                             if (d < _near[k])
                                 _near[k] = d;
                             if (d < Clearance)
@@ -368,6 +377,13 @@ namespace NocturneAccess.Systems.Navigation
                         }
                     });
             }
+            _blockedBySwitch = 0;
+            foreach (int k in bySwitch)
+                if (_state[k] == 1)
+                {
+                    _state[k] = 3;
+                    _blockedBySwitch++;
+                }
 
             int crossings = 0;
             if (world)
@@ -389,7 +405,7 @@ namespace NocturneAccess.Systems.Navigation
                      $"{floors.Count} floors, {(world ? worldWalls.Count + " world-map" : walls.Count.ToString())} walls, {(world ? crossings + " moves through walls blocked, " : "")}{walkable} walkable places, {multi} cells with more than one level" +
                      $"{(dropped > 0 ? $", {dropped} floor heights over the limit of {Layers} left out" : "")}" +
                      $"{(markedCells > 0 ? $", {markedCells} cells of marked floors standing alone" : "")}" +
-                     $"{(seams > 0 ? $", {seams} seam cells bridged" : "")}{(railed > 0 ? $", {railed} places blocked by railings" : "")}, {clock.ElapsedMilliseconds} ms.");
+                     $"{(seams > 0 ? $", {seams} seam cells bridged" : "")}{(railed > 0 ? $", {railed} places blocked by railings" : "")}{(_blockedBySwitch > 0 ? $", {_blockedBySwitch} places shut by switching blocks (held objects " + string.Join(" ", switching) + ")" : "")}, {clock.ElapsedMilliseconds} ms.");
             ApplyAvoid(world ? new List<Zone>() : WarpMap.Zones(field, area));
         }
 
@@ -1335,13 +1351,105 @@ namespace NocturneAccess.Systems.Navigation
             for (int l = 0; l < _count[c]; l++)
             {
                 int k = c * Layers + l;
-                if (_state[k] == 1 && Math.Abs(_height[k] - y) <= MaxStep && _height[k] <= lowest && !Avoided(k))
+                if (Free(k) && Math.Abs(_height[k] - y) <= MaxStep && _height[k] <= lowest && !Avoided(k))
                     StepBuf[n++] = k;
             }
             return n;
         }
 
         private const float ContinueBand = 20f;
+
+        // ---- Switching blocks (0.0.227) ----
+        // A node with state 3 is free of every wall but the switching blocks standing now: held objects (hoji) whose collision
+        // the area's own procedures turn on and off (FieldScript.SwitchedHojis: "atari_hoji_NN" with FLD_ATARI_ON / OFF). The
+        // walks and the player's flood never use them; only the "blocks open" flood does (_openBlocks), so the Pages list can
+        // tell a point that the blocks shut off now from one no walk ever reaches (Francesco, 3 Dec 2026: the Kagutsuchi
+        // Tower's 444F, field 37 area 19, a chain of tiles each dropping the next block, listed only the first tile).
+        private static bool _openBlocks;
+        private static int _blockedBySwitch;
+        private static bool[] _reachOpen = Array.Empty<bool>();
+        private static int _reachOpenStart = -1, _reachOpenBuild = -1;
+
+        private static bool Free(int k) => _state[k] == 1 || (_openBlocks && _state[k] == 3);
+
+        /// <summary>Places shut off now only by switching blocks (0 when the area has none standing).</summary>
+        internal static int BlockedBySwitch => _blockedBySwitch;
+
+        /// <summary>Whether a node in the rectangle (a volume's footprint) at height y is reached from the player with every switching block open.</summary>
+        internal static bool ReachableInRectBlocksOpen(float px, float py, float pz, float x0, float z0, float x1, float z1, float y)
+            => _blockedBySwitch > 0 && FloodOpen(px, py, pz) && AnyInRect(_reachOpen, x0, z0, x1, z1, y);
+
+        /// <summary>Whether a node within radius of (x, z) at height y is reached from the player with every switching block open.</summary>
+        internal static bool ReachableNearBlocksOpen(float px, float py, float pz, float x, float y, float z, float radius)
+            => _blockedBySwitch > 0 && FloodOpen(px, py, pz) && AnyNear(_reachOpen, x, y, z, radius);
+
+        private static bool FloodOpen(float px, float py, float pz)
+        {
+            int start = StartNode(px, py, pz);
+            if (start < 0)
+                return false;
+            if (start == _reachOpenStart && _reachOpen.Length == _state.Length && _reachOpenBuild == _builds)
+                return true;
+            bool[] saved = _reach;
+            int savedStart = _reachStart, savedBuild = _reachBuild;
+            _openBlocks = true;
+            try
+            {
+                Flood(start);
+                _reachOpen = _reach;
+            }
+            finally
+            {
+                _openBlocks = false;
+                _reach = saved;
+                _reachStart = savedStart;
+                _reachBuild = savedBuild;
+            }
+            _reachOpenStart = start;
+            _reachOpenBuild = _builds;
+            return true;
+        }
+
+        private static bool AnyInRect(bool[] reach, float x0, float z0, float x1, float z1, float y)
+        {
+            int i0 = Math.Max(0, (int)Math.Ceiling((x0 - _x0) / CellSize)), i1 = Math.Min(_w - 1, (int)Math.Floor((x1 - _x0) / CellSize));
+            int j0 = Math.Max(0, (int)Math.Ceiling((z0 - _z0) / CellSize)), j1 = Math.Min(_h - 1, (int)Math.Floor((z1 - _z0) / CellSize));
+            for (int j = j0; j <= j1; j++)
+                for (int i = i0; i <= i1; i++)
+                {
+                    int c = j * _w + i;
+                    for (int l = 0; l < _count[c]; l++)
+                    {
+                        int k = c * Layers + l;
+                        if (reach[k] && AtHeight(k, y))
+                            return true;
+                    }
+                }
+            return false;
+        }
+
+        private static bool AnyNear(bool[] reach, float x, float y, float z, float radius)
+        {
+            int r = (int)Math.Ceiling(radius / CellSize);
+            int ci = (int)Math.Round((x - _x0) / CellSize), cj = (int)Math.Round((z - _z0) / CellSize);
+            for (int j = cj - r; j <= cj + r; j++)
+                for (int i = ci - r; i <= ci + r; i++)
+                {
+                    if (i < 0 || j < 0 || i >= _w || j >= _h)
+                        continue;
+                    int c = j * _w + i;
+                    CellCentre(c, out float cx, out float cz);
+                    if ((cx - x) * (cx - x) + (cz - z) * (cz - z) > radius * radius)
+                        continue;
+                    for (int l = 0; l < _count[c]; l++)
+                    {
+                        int k = c * Layers + l;
+                        if (reach[k] && AtHeight(k, y))
+                            return true;
+                    }
+                }
+            return false;
+        }
 
         /// <summary>The walkable node of cell (i, j) reachable from a floor at height y (within MaxStep), or -1.</summary>
         private static int Step(int i, int j, float y)
@@ -1354,7 +1462,7 @@ namespace NocturneAccess.Systems.Navigation
             {
                 int k = c * Layers + l;
                 float d = Math.Abs(_height[k] - y);
-                if (_state[k] == 1 && d <= bestD && !Avoided(k))
+                if (Free(k) && d <= bestD && !Avoided(k))
                 {
                     bestD = d;
                     best = k;

@@ -4,6 +4,8 @@
 
 Written 30 Sep 2026, updated in session 2 after the 0.0.10 test (analysis only), for a fresh chat. Read this first (after `CLAUDE.md`), then `docs/HANDOFF.md` (full project source of truth), `docs/class-index.md` (every verified name and UI path) and `docs/KEYS.md`. `docs/TEXT-HOOKING-HANDOFF.md` holds Francesco's Suikoden Access design notes that the readers follow.
 
+**RESUME (3 Dec 2026, evening): 0.0.227 built, untested: points shut off by switching blocks listed ", behind switching blocks" (field 36 and 37 tile floors; wording to confirm); area 18 way on removed (side content: Soma Droplet, loop to the S-Terminal); field 37 landing points added. Area 19 chain ends at the fall to area 15, beside the door to area 13 south part and its large door out (`01d_01`, guide step 7). `docs/HANDOFF.md` last entry.**
+
 **RESUME (3 Dec 2026, afternoon): warp maze verified; 0.0.226 built, untested: field 37 area 18 tile puzzle (west lift to the north panel) and area 14. Test steps: `docs/HANDOFF.md` last entry. Next: area 13 after the fall (guide step 7), then areas 21, 22, 17, 24.**
 
 **RESUME (3 Dec 2026): 0.0.224 built, untested: optional Prism backend for other screen readers and Windows voices (`Speech/PrismBackend.cs`; NVDA still first); plan of the six Resident Access ideas in `docs/RESIDENT-ACCESS-IDEAS-PLAN.md`. 0.0.223 (warp maze area 8) still to test. `docs/HANDOFF.md` last entry.**

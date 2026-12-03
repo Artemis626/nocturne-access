@@ -489,6 +489,67 @@ namespace NocturneAccess.Systems.Navigation
             return paths;
         }
 
+        private static readonly Dictionary<int, HashSet<int>> SwitchedCache = new Dictionary<int, HashSet<int>>();
+        private static byte[] _switchedData;
+
+        /// <summary>
+        /// The held objects (hoji ids) whose collision the procedures of `area` turn on or off (0.0.227): a PUSHSTR
+        /// "atari_hoji_NN" followed within a few instructions by fldCommand_FLD_ATARI_ON or _OFF (research/gamedata/commands.txt
+        /// 0x107, 0x108). The id is NN: the Kagutsuchi Tower's 444F (f037.bf, 020_01eve_02 turns "atari_hoji_01" off and the game
+        /// sets hit flag 1 of area + 1 20, 3 Dec 2026, 17:20:22). Empty when the script cannot be read.
+        /// </summary>
+        private const int MinSwitching = 4;
+
+        internal static HashSet<int> SwitchedHojis(int area)
+        {
+            if (!Ensure() || _strAt < 0)
+                return new HashSet<int>();
+            if (!ReferenceEquals(_switchedData, _data))
+            {
+                SwitchedCache.Clear();
+                _switchedData = _data;
+            }
+            if (SwitchedCache.TryGetValue(area, out HashSet<int> known))
+                return known;
+            var on = new HashSet<int>();
+            var off = new HashSet<int>();
+            string prefix = $"{area + 1:000}_";
+            const string Name = "atari_hoji_";
+            foreach (Proc p in ProcsByIndex)
+            {
+                if (!p.Name.StartsWith(prefix, StringComparison.Ordinal))
+                    continue;
+                for (int pc = p.Start; pc < p.End && pc < _codeCount; pc++)
+                {
+                    if (OpOf(OpAt(pc)) != Op.PushSTR)
+                        continue;
+                    string s = StringAt((ushort)ArgAt(pc));
+                    if (!s.StartsWith(Name, StringComparison.Ordinal) || !int.TryParse(s.Substring(Name.Length), out int id))
+                        continue;
+                    for (int q = pc + 1; q < Math.Min(pc + 6, p.End); q++)
+                        if (OpOf(OpAt(q)) == Op.Comm)
+                        {
+                            string c = CommandName((ushort)ArgAt(q));
+                            if (c.EndsWith("FLD_ATARI_ON", StringComparison.Ordinal))
+                                on.Add(id);
+                            else if (c.EndsWith("FLD_ATARI_OFF", StringComparison.Ordinal))
+                                off.Add(id);
+                            break;
+                        }
+                }
+            }
+            // Only blocks turned both on and off, four or more: a tile puzzle. One-way gates (a barrier dropped after a fight) and
+            // single toggles are not (offline over every field script, 3 Dec 2026: the Kagutsuchi Tower's fields 36 and 37 have
+            // 4 to 15 per puzzle floor; the Diet Building, Amala Temple and Yurakucho Tunnel 1 to 3).
+            var set = new HashSet<int>(on.Where(off.Contains));
+            if (set.Count < MinSwitching)
+                set.Clear();
+            SwitchedCache[area] = set;
+            if (set.Count > 0)
+                Log.Info($"{Tag} Area {area}: switching blocks (held objects whose collision its procedures turn on and off): {string.Join(" ", set.OrderBy(i => i))}.");
+            return set;
+        }
+
         private static string StringAt(int off)
         {
             int at = _strAt + off;

@@ -89,6 +89,8 @@ namespace NocturneAccess.Systems.Navigation
             if (!WalkGrid.Ensure(gb.fieldID, gb.areaID, gb.playerX, gb.playerY, gb.playerZ))
                 return "No path.";
             List<PathRun> runs = AutoWalk.Route(gb, target, firstPerson, out float gx, out float gz, out string aim);
+            if (runs == null && target.BehindBlocks)
+                return $"Behind switching blocks, no path yet: {PointsOfInterest.Describe(gb.playerX, gb.playerY, gb.playerZ, target)}, in a straight line.";
             if (runs == null && target.Beyond)
                 return $"No known way there yet: {PointsOfInterest.Describe(gb.playerX, gb.playerY, gb.playerZ, target)}, in a straight line.";
             if (runs == null && target.Route != null)

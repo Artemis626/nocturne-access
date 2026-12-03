@@ -409,3 +409,5 @@ What made it work, in the order it matters:
   the mod. What worked: read the puzzle's progress from the game's own state (here the walls' hit flags) and look the next step
   up in a table written offline for every reachable state (`hojisim.pl TABLE=1`, `Data/TilePuzzles.txt`). When the same pattern
   fails twice, stop patching the rule and change what the choice is based on.
+
+- **Switching blocks hide the road (3 Dec 2026, 0.0.227).** Where tiles drop and raise blocks, a reachability list built from the walls standing now shows only the first tile, as if the rest of the floor did not exist. Find the switchable walls from the area's own scripts (the objects whose collision is turned both on and off), keep them apart in the walking map, and run a second flood with them open: list what only that flood reaches as "behind switching blocks" instead of leaving it out. Before giving such a floor a way on, follow its exits through the door table: a puzzle can lead only to a side treasure (field 37 area 18), and the way on is for the main objective only.

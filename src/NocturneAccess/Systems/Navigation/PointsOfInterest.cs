@@ -97,10 +97,13 @@ namespace NocturneAccess.Systems.Navigation
         public AreaRoute Route;
 
         /// <summary>", via 1 ladder", ", via 2 other areas", ", beyond doors", or "".</summary>
-        public string Via => Beyond ? ", no known way there yet" : Route != null ? $", via {Route.Phrase}" : ViaWarps == 0 ? "" : $", via {ViaLegs}";
+        public string Via => BehindBlocks ? ", behind switching blocks" : Beyond ? ", no known way there yet" : Route != null ? $", via {Route.Phrase}" : ViaWarps == 0 ? "" : $", via {ViaLegs}";
 
         /// <summary>A landmark (Terminal, exit, stairs, named door, ladder) of this map with no known way there yet: listed anyway (0.0.59).</summary>
         public bool Beyond;
+
+        /// <summary>Shut off now only by switching blocks: reached once the blocks drop (0.0.227, MarkBehindBlocks); listed.</summary>
+        public bool BehindBlocks;
 
         /// <summary>The far end of a ladder whose near end the player can walk to: left out of the list (0.0.59).</summary>
         public bool Redundant;
@@ -142,7 +145,7 @@ namespace NocturneAccess.Systems.Navigation
         internal List<Warp> Legs;   // the warps, ladders and door pairs taken on the way, when reached through them (0.0.132, WayOn)
 
         /// <summary>In the list: reachable, or a landmark listed beyond doors.</summary>
-        public bool Listed => Reachable || Beyond;
+        public bool Listed => Reachable || Beyond || BehindBlocks;
 
         /// <summary>The names of other volumes merged into this one (a door listed twice at one spot), for AreaRoutes.</summary>
         public List<string> Aliases = new List<string>();
@@ -792,6 +795,8 @@ namespace NocturneAccess.Systems.Navigation
             }
             if (world)
                 MarkSharedEntrances(gb, list);
+            if (grid && !world && WalkGrid.BlockedBySwitch > 0)
+                MarkBehindBlocks(kept, px, py, pz);
             if (grid && !world)
             {
                 ListResetWarps(gb, kept);
@@ -898,6 +903,40 @@ namespace NocturneAccess.Systems.Navigation
                 Log.Info($"[Nav:Poi] {q.ResName}: the far side of a door pair (its room, by {partner.Name}'s landing at " +
                          $"{FieldData.F(partner.BesideX)} {FieldData.F(partner.BesideZ)}, is not walkable from here).");
             }
+        }
+
+        /// <summary>
+        /// Points no walk reaches now that a walk would reach with every switching block open (0.0.227, WalkGrid state 3): listed
+        /// "behind switching blocks" instead of left out or "no known way there yet". Francesco, 3 Dec 2026: on the Kagutsuchi
+        /// Tower's 444F (field 37 area 19) each tile drops the next block, and the list held only the first tile, as if the road
+        /// did not exist until the game drew it. The same tests as the reach above, on the "blocks open" flood.
+        /// </summary>
+        private static void MarkBehindBlocks(List<Poi> kept, float px, float py, float pz)
+        {
+            int n = 0;
+            foreach (Poi q in kept.Where(q => !q.Reachable && !q.Redundant))
+            {
+                bool open;
+                if (q.AwayWarp)
+                    open = q.HasBox && WalkGrid.ReachableInRectBlocksOpen(px, py, pz, q.BoxX0 - AwayWarpRing, q.BoxZ0 - AwayWarpRing,
+                                                                          q.BoxX1 + AwayWarpRing, q.BoxZ1 + AwayWarpRing, q.FloorY);
+                else
+                {
+                    bool boxed = (q.IsDoorLike || q.Big || q.Action) && q.HasBox;
+                    open = boxed && WalkGrid.ReachableInRectBlocksOpen(px, py, pz, q.BoxX0 - Poi.VolumeMargin, q.BoxZ0 - Poi.VolumeMargin,
+                                                                       q.BoxX1 + Poi.VolumeMargin, q.BoxZ1 + Poi.VolumeMargin, q.FloorY);
+                    if (!open && !q.Warp)
+                        open = WalkGrid.ReachableNearBlocksOpen(px, py, pz, q.X, q.FloorY, q.Z, q.ReachRadius);
+                }
+                if (!open)
+                    continue;
+                q.BehindBlocks = true;
+                q.Beyond = false;
+                n++;
+            }
+            if (n > 0)
+                Log.Info($"[Nav:Poi] {n} points behind switching blocks: " +
+                         string.Join(", ", kept.Where(q => q.BehindBlocks).Select(q => q.ResName)) + ".");
         }
 
         private const float PairLandingReach = 75f;

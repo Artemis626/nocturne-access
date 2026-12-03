@@ -235,7 +235,7 @@ namespace NocturneAccess.Systems.Navigation
                     : crossings.TryGetValue(q, out int c) ? (c == 0 ? "walked to" : c < 0 ? "walked to, no route" : $"walked to through {c} story event{(c == 1 ? "" : "s")}")
                     : viaCrossings.TryGetValue(q, out int v) ? $"via {q.ViaLegs}{(v > 0 ? $" through {v} story event{(v == 1 ? "" : "s")}" : v < 0 ? ", a walk not planned" : "")}"
                     : q.Reachable ? "via " + (q.Route != null ? "other areas" : q.ViaLegs)
-                    : q.Listed ? "beyond doors" : "not reachable";
+                    : q.BehindBlocks ? "behind switching blocks" : q.Listed ? "beyond doors" : "not reachable";
                 return $"{n} {state}";
             })) + $"; chosen {pick?.ResName ?? "none"}.");
             Marked.Clear();

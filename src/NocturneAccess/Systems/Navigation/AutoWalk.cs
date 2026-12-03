@@ -408,6 +408,12 @@ namespace NocturneAccess.Systems.Navigation
                 Say($"Select a point of interest first, with {Input.Hotkeys.KeyText("next point of interest")}.");
                 return;
             }
+            if (poi.BehindBlocks)
+            {
+                // Shut off now by switching blocks (0.0.227): the tiles that drop them come first.
+                Say($"Behind switching blocks, no path yet. {TextUtil.Capitalize(poi.InSentence)}, {PointsOfInterest.Describe(gb.playerX, gb.playerY, gb.playerZ, poi)}.");
+                return;
+            }
             if (poi.Beyond)
             {
                 // A landmark listed with no known way there (0.0.59): say where it is; the player finds the doors towards it.
