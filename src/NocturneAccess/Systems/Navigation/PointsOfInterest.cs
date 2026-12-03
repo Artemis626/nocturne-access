@@ -97,7 +97,7 @@ namespace NocturneAccess.Systems.Navigation
         public AreaRoute Route;
 
         /// <summary>", via 1 ladder", ", via 2 other areas", ", beyond doors", or "".</summary>
-        public string Via => Beyond ? ", beyond doors" : Route != null ? $", via {Route.Phrase}" : ViaWarps == 0 ? "" : $", via {ViaLegs}";
+        public string Via => Beyond ? ", no known way there yet" : Route != null ? $", via {Route.Phrase}" : ViaWarps == 0 ? "" : $", via {ViaLegs}";
 
         /// <summary>A landmark (Terminal, exit, stairs, named door, ladder) of this map with no known way there yet: listed anyway (0.0.59).</summary>
         public bool Beyond;

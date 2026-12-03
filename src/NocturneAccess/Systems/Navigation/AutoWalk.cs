@@ -411,7 +411,7 @@ namespace NocturneAccess.Systems.Navigation
             if (poi.Beyond)
             {
                 // A landmark listed with no known way there (0.0.59): say where it is; the player finds the doors towards it.
-                Say($"No known way there yet. {TextUtil.Capitalize(poi.InSentence)}, {PointsOfInterest.Describe(gb.playerX, gb.playerY, gb.playerZ, poi)}, beyond doors.");
+                Say($"No known way there yet. {TextUtil.Capitalize(poi.InSentence)}, {PointsOfInterest.Describe(gb.playerX, gb.playerY, gb.playerZ, poi)}.");
                 return;
             }
             // Home on the next door of a route through other areas goes on with it; any other point ends the route.

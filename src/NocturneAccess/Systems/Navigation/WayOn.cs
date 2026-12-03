@@ -134,6 +134,12 @@ namespace NocturneAccess.Systems.Navigation
             // 15's 01d_07 (its landing inside the shadow 01eve_04: the alarm on purpose) was left out (14:34:08).
             if (WalkGrid.SoftZoneAt(w.DestX, w.DestZ) >= 0)
                 return false;
+            // The landing must lie in the player's own part, warps kept out (0.0.225; Francesco, 3 Dec 2026: the Kagutsuchi Tower warp
+            // maze, field 37 area 8, has no walls between its corridors, only warp pads; the walk test went across the pads, so
+            // 01d_04, the only way from the landing to 01d_08, was "land where the player can walk already: left out").
+            int own = WalkGrid.RegionAt(gb.playerX, gb.playerY, gb.playerZ);
+            if (own < 0 || WalkGrid.RegionAt(w.DestX, w.DestY, w.DestZ) != own)
+                return false;
             return WalkGrid.StoryCrossings(gb.playerX, gb.playerY, gb.playerZ, w.DestX, w.DestY, w.DestZ) == 0;
         }
 
