@@ -43,11 +43,17 @@ namespace NocturneAccess.Systems.Navigation
         public bool Explored;           // a generic door (no place name) the player has gone through (ExploredDoors)
         public bool Empty;              // an item box the game has opened (fld_Npc.gfldTakaraWork MotPhase, PointsOfInterest.Opened)
         public bool AwayWarp;           // a walk-on warp into another area (door table movetype 3, the Ikebukuro Tunnel, 0.0.88): "Warp", kept out of routes
+        /// <summary>
+        /// A walk-on warp into another area named as a door (01d_NN), not an event: a ledge the game expects the player to drop off
+        /// into a lower area (the Kagutsuchi Tower, fields 36 and 37: area 20 01d_01 to area 13). Said "Drop to lower floor"
+        /// (Francesco, 3 Dec 2026: "Warp" hid that the game expects a fall). Field 26's event-named walk-on warps stay "Warp".
+        /// </summary>
+        public bool Drop => AwayWarp && ResName.StartsWith("01d_", StringComparison.Ordinal);
         public bool World;              // on the world map (FieldState.WorldMap): doors are entrances to places, heights are terrain
         public bool ToWorld;            // a dungeon door that leads to the world map (DoorTable.ToField below 10): "Exit to overworld" (0.0.44), never "explored" (0.0.45)
 
         public string Mark = "";         // world map: where an entrance lies when several share its name ("10 metres south of Mifunashiro", 0.0.95)
-        public string Label => Kind == PoiKind.Door ? (Jump && Prompt.Length > 0 ? Prompt : Warp || AwayWarp ? "Warp" : Ladder ? LadderLabel : ToWorld ? "Exit to overworld" : World ? (Name.Length > 0 ? "Entrance to " + Name : "Entrance") + (Mark.Length > 0 ? ", " + Mark : "") : Name.Length > 0 ? Name + " door" : DoorWord)
+        public string Label => Kind == PoiKind.Door ? (Jump && Prompt.Length > 0 ? Prompt : Drop ? "Drop to lower floor" : Warp || AwayWarp ? "Warp" : Ladder ? LadderLabel : ToWorld ? "Exit to overworld" : World ? (Name.Length > 0 ? "Entrance to " + Name : "Entrance") + (Mark.Length > 0 ? ", " + Mark : "") : Name.Length > 0 ? Name + " door" : DoorWord)
             : Kind == PoiKind.Place ? (Detail.Length > 0 ? $"{Name}: {Detail}" : Name)
             : Kind == PoiKind.Event ? (DoorEvent ? DoorEventWords : Action ? ActionLabel : Slide ? "Slide" : Story ? (Detail.Length > 0 ? "Story event: " + Detail : "Story event") : Name.Length > 0 ? "Event, " + Name : "Event")
             : Kind == PoiKind.Person ? (Soul ? "Soul" : Demon ? "Demon" : "Person") : "Item box";
