@@ -13,7 +13,7 @@
 ## What the mod is
 
 - A screen-reader accessibility mod for Shin Megami Tensei III Nocturne HD Remaster, Steam version for PC.
-- It speaks through NVDA. Other screen readers are planned for later.
+- It speaks through NVDA, the reader it is built and tested with. Other screen readers and Windows voices can work through the optional Prism library (since 0.0.224, untested).
 - It speaks only the game's own text: text written to the screen, the game's message engine, and the game's data tables. There is no OCR. Numbers the game draws as images are read from game data.
 - License: GPL-3.0.
 

@@ -22,6 +22,13 @@ Nocturne Access is licensed under the GNU General Public License version 3 (see 
 
 ## Optional, not bundled
 
+### Prism
+
+- Speech library by Ethin Probst, for screen readers other than NVDA and Windows voices. License: Mozilla Public License 2.0.
+  Source: https://github.com/ethindp/prism
+- Used only if the player places `prism.dll` (the unmodified 64-bit release build) beside `smt3hd.exe` or in `UserLibs`. The
+  mod loads it at run time and contains none of its code.
+
 ### Tolk
 
 - Screen reader abstraction library by Davy Kager. License: GNU LGPL. Source: https://github.com/dkager/tolk

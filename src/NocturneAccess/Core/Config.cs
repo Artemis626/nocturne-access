@@ -98,7 +98,7 @@ namespace NocturneAccess.Core
             MelonPreferences_Category speech = MelonPreferences.CreateCategory("NocturneAccess_Speech", "Speech");
             speech.SetFilePath(FilePath, true, false);
             SpeechBackend = speech.CreateEntry("Backend", "auto", "Speech backend",
-                "auto, nvda, tolk or log. auto uses NVDA directly, then Tolk if Tolk.dll is present, then log only.");
+                "auto, nvda, prism, tolk or log. auto uses NVDA directly when it runs, then Prism (prism.dll beside smt3hd.exe) for other screen readers or Windows voices, then Tolk, then log only.");
             BrailleOutput = speech.CreateEntry("Braille", true, "Braille output",
                 "Also send each spoken line to the braille display.");
             DedupeWindowMs = speech.CreateEntry("DedupeWindowMs", 250, "Dedupe window (ms)",

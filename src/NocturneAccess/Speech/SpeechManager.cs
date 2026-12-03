@@ -151,6 +151,19 @@ namespace NocturneAccess.Speech
                 _backend = new LogOnlyBackend();
             }
 
+            // Players not on NVDA hear once which voice Prism chose (0.0.224); NVDA users hear nothing new.
+            if (_backend is PrismBackend prism)
+            {
+                try
+                {
+                    prism.Speak($"Nocturne Access speaking through {prism.Voice}.", false);
+                }
+                catch (Exception ex)
+                {
+                    Log.Warn("Prism start line failed: " + ex.Message);
+                }
+            }
+
             while (true)
             {
                 string text;
@@ -214,8 +227,8 @@ namespace NocturneAccess.Speech
         }
 
         /// <summary>
-        /// auto: NVDA if it is running; else Tolk if it finds a reader; else NVDA anyway if its DLL
-        /// loaded (so starting NVDA after the game still works); else log only.
+        /// auto: NVDA if it is running; else Prism if it finds a screen reader; else NVDA anyway if its DLL
+        /// loaded (so starting NVDA after the game still works); else a Prism Windows voice; else Tolk; else log only.
         /// </summary>
         private static ISpeechBackend SelectBackend(string choice)
         {
@@ -236,6 +249,10 @@ namespace NocturneAccess.Speech
                     chosen = (ISpeechBackend)TolkBackend.TryCreate() ?? new LogOnlyBackend();
                     break;
 
+                case "prism":
+                    chosen = (ISpeechBackend)PrismBackend.TryCreate() ?? new LogOnlyBackend();
+                    break;
+
                 default:
                     if (mode != "auto")
                         Log.Warn($"Unknown speech backend '{choice}', using auto.");
@@ -244,16 +261,33 @@ namespace NocturneAccess.Speech
             }
 
             string running = chosen is LogOnlyBackend ? "" : chosen.IsAvailable ? ", screen reader running" : ", screen reader NOT running yet";
-            string dll = chosen is NvdaBackend nvda ? $" via {nvda.DllPath}" : "";
+            string dll = chosen is NvdaBackend nvda ? $" via {nvda.DllPath}" : chosen is PrismBackend p ? $" via {p.DllPath}" : "";
             Log.Info($"Speech backend: {chosen.Name}{dll}{running}.");
             return chosen;
         }
 
+        /// <summary>
+        /// NVDA direct first: it is the reader the mod is built and tested with. Prism (if prism.dll is there) for
+        /// other screen readers; a Prism Windows voice only when no NVDA client is there to wait for (0.0.224).
+        /// </summary>
         private static ISpeechBackend SelectAuto()
         {
             NvdaBackend nvda = NvdaBackend.TryCreate();
             if (nvda != null && nvda.IsAvailable)
                 return nvda;
+
+            PrismBackend prism = PrismBackend.TryCreate();
+            if (prism != null && prism.IsScreenReader)
+                return prism;
+
+            if (nvda != null)
+            {
+                prism?.Shutdown();
+                return nvda;
+            }
+
+            if (prism != null)
+                return prism;
 
             TolkBackend tolk = TolkBackend.TryCreate();
             if (tolk != null)

@@ -54,7 +54,7 @@ Keys: `docs/KEYS.md`. Project state and roadmap: `docs/HANDOFF.md`.
 
 ### Screen reader support
 
-For now the mod supports **NVDA only**. It speaks by calling NV Access's 64-bit controller client, `nvdaControllerClient.dll`, directly. Other screen readers (JAWS, Narrator and others) are not supported yet. Supporting them is a goal for later.
+The mod is aimed primarily at **NVDA**, and it has been fully tested with NVDA only. It speaks by calling NV Access's 64-bit controller client, `nvdaControllerClient.dll`, directly, which is lean, fast and reliable. NVDA users need only the steps below.
 
 The controller client is not included with this mod. It is a small file from NV Access, and many players of accessibility mods already have a copy from another mod: if you do, copy that one (the 64-bit copy). Otherwise download it once from NV Access's own website, which works well with a screen reader:
 
@@ -62,6 +62,17 @@ The controller client is not included with this mod. It is a small file from NV 
 2. Download the file whose name ends in `_controllerClient.zip`, for example `nvda_2025.3_controllerClient.zip`.
 3. In the zip, open the `x64` folder and copy `nvdaControllerClient.dll`. Use the 64-bit copy, not the 32-bit one in `x86`.
 4. Paste it into the game folder, beside `smt3hd.exe` (for example `steamapps\common\smt3hd`). The mod also looks in the game's `UserLibs` folder.
+
+#### Other screen readers and Windows voices (optional, untested)
+
+Other screen readers (JAWS, Narrator, ZDSR and others) can work through **Prism**, a free speech library by Ethin Probst (MPL-2.0 licence). This support is new and **has not been tested** with any reader other than NVDA: reports are welcome. When no screen reader is running, Prism speaks with a Windows voice instead.
+
+1. Open Prism's release page: https://github.com/ethindp/prism/releases
+2. Download `prism-windows-x64.zip` from the latest release.
+3. In the zip, open `dynamic`, then `release`, then `bin`, and copy `prism.dll` (only that file).
+4. Paste it into the game folder, beside `smt3hd.exe`, or into the game's `UserLibs` folder.
+
+Prism needs Windows 10 or later. When the mod speaks through Prism, its first line says which voice it chose, for example "Nocturne Access speaking through JAWS." NVDA, when it is running and its controller client is there, always comes first; Prism is used only when NVDA is not. To force one, set `Backend` under `[NocturneAccess_Speech]` in `UserData\NocturneAccess.cfg` to `nvda`, `prism`, `tolk` or `log` (default `auto`).
 
 The mod works alongside other MelonLoader mods for this game, such as Nocturne Graphics Configurator.
 
