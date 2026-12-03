@@ -4,6 +4,8 @@
 
 Written 30 Sep 2026, updated in session 2 after the 0.0.10 test (analysis only), for a fresh chat. Read this first (after `CLAUDE.md`), then `docs/HANDOFF.md` (full project source of truth), `docs/class-index.md` (every verified name and UI path) and `docs/KEYS.md`. `docs/TEXT-HOOKING-HANDOFF.md` holds Francesco's Suikoden Access design notes that the readers follow.
 
+**RESUME (3 Dec 2026, 21:00): 0.0.231 built, untested: field 37 area 22 way on (six tiles to the south lift, Baal Avatar; pit maze side content). Test steps: `docs/HANDOFF.md` last entry.**
+
 **RESUME (3 Dec 2026, 20:20): 0.0.230 VERIFIED (area 23 door, area 21 west door). Area 22 (magic blocks) dumped twice, no way on built: `docs/HANDOFF.md` last entry. Francesco suspended on area 22's arrival tile.**
 
 **RESUME (3 Dec 2026, 19:00): 0.0.228 and 0.0.229 VERIFIED to area 23. 0.0.230 built, untested: field 37 area 23 way on (block 1 up, the slope to `01d_02`; rides back from blocks 4 and 3), area 21 (`01d_02` west), floorless seams up to 90 over a lower floor bridged (`WalkGrid.SeamGap`: area 23 door platform), stacked rides without auto-map arrows say lift up / down (`LiftIcons.Stacked`). Area 20 `01d_01` keeps "Drop to lower floor" (Francesco). Next: area 22 dump on arrival, then its way on. Test steps: `docs/HANDOFF.md` last entry.**

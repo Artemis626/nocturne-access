@@ -116,7 +116,13 @@ sub run { my ($name, $dirv, $offh, $flagh) = @_; my %off = %$offh; my %fl = %$fl
   return (\%off, \%fl, join(', ', @did) || 'nothing') }
 
 # ---- Flood ----
-sub free { my ($k, $off) = @_; return 0 if $static[$k] || !$floor[$k]; if (my $h = $near[$k]) { for (keys %$h) { return 0 unless $off->{$_} } } 1 }
+# BLOCK="x0 z0 x1 z1;..." (3 Dec 2026, field 37 area 22): rectangles no walk enters, as WalkGrid keeps walk-on warps (falls,
+# door table movetype 3) out of routes; give the volume plus 45. A fall on a magic block is live whenever its block is down.
+my @block = map { [split ' '] } grep { /\S/ } split /;/, ($ENV{BLOCK} // '');
+my %blocked;
+for my $i (0 .. $NI - 1) { for my $j (0 .. $NJ - 1) { my ($x, $z) = (cx($i), cz($j));
+  for my $r (@block) { $blocked{$i * $NJ + $j} = 1 if $x >= $r->[0] && $x <= $r->[2] && $z >= $r->[1] && $z <= $r->[3] } } }
+sub free { my ($k, $off) = @_; return 0 if $static[$k] || !$floor[$k] || $blocked{$k}; if (my $h = $near[$k]) { for (keys %$h) { return 0 unless $off->{$_} } } 1 }
 sub flood { my ($start, $off, $allow) = @_; my %seen = ($start => 1); my @q = ($start);
   while (@q) { my $k = shift @q; my ($i, $j) = (int($k / $NJ), $k % $NJ);
     for ([1, 0], [-1, 0], [0, 1], [0, -1]) { my ($a, $b) = ($i + $_->[0], $j + $_->[1]); next if $a < 0 || $b < 0 || $a >= $NI || $b >= $NJ;
@@ -189,6 +195,12 @@ if ($ENV{TABLE}) {
   my @swl = sort { $a <=> $b } keys %sw;
   printf "# %d states, %d reach the goal, %d dead ends\nhojis %s\n", scalar keys %node, scalar grep({ defined $dist{$_} } keys %node),
     scalar grep({ !defined $dist{$_} } keys %node), join(' ', @swl);
+  # PASS=1 (3 Dec 2026, field 37 area 22): a row whose crossing changes no wall and no flag is a pass-through; it gets a 13th
+  # token "pass". The mod (0.0.231) drops such a row when the player is on its plane's other side (just walked through it:
+  # crossing back is another effect, 01eve_15 raising block 8 again) and prefers rows that change a wall.
+  my $Pass = $ENV{PASS};
+  my $isPass = sub { my ($k, $e) = @_; my ($no, $nf) = run($e->[0], $e->[1], $node{$k}{off}, $node{$k}{fl});
+    return key($no, $nf) eq key($node{$k}{off}, $node{$k}{fl}) ? 1 : 0 };
   my %row;
   for my $k (sort keys %edges) { next unless defined $dist{$k} && $dist{$k} > 0;
     my ($best) = sort { $dist{$a->[2]} <=> $dist{$b->[2]} || $a->[0] cmp $b->[0] } grep { defined $dist{$_->[2]} } @{$edges{$k}};
@@ -196,7 +208,8 @@ if ($ENV{TABLE}) {
     my $fl = join(',', sort keys %{$node{$k}{fl}});
     # a standing point: the region's cell nearest the tile's centre (the mod checks the player is in the same walkable part)
     my ($sc) = sort { (cx(int($a / $NJ)) - $t->{x}) ** 2 + (cz($a % $NJ) - $t->{z}) ** 2 <=> (cx(int($b / $NJ)) - $t->{x}) ** 2 + (cz($b % $NJ) - $t->{z}) ** 2 } keys %{$node{$k}{reg}};
-    $row{sprintf "%s %s %s %d %.0f %.0f %.3f %.3f %.0f %.0f", $o, $fl ne '' ? $fl : '-', $best->[0], $best->[1], $t->{x}, $t->{z}, $t->{nx}, $t->{nz}, cx(int($sc / $NJ)), cz($sc % $NJ)} = $dist{$k} }
+    $row{sprintf("%s %s %s %d %.0f %.0f %.3f %.3f %.0f %.0f", $o, $fl ne '' ? $fl : '-', $best->[0], $best->[1], $t->{x}, $t->{z}, $t->{nx}, $t->{nz}, cx(int($sc / $NJ)), cz($sc % $NJ))
+      . ($Pass && $isPass->($k, $best) ? ' pass' : '')} = $dist{$k} }
   print "$_  # $row{$_} to go\n" for sort { $row{$b} <=> $row{$a} || $a cmp $b } keys %row;
   # Replay of the mod's rule (TilePuzzle.Next, 0.0.211) along the best way from each start, in the worst case where every row
   # of a wall state lies in the player's walkable part: rows whose plane side the player is on first, then the nearest plane.
@@ -204,15 +217,18 @@ if ($ENV{TABLE}) {
   my %byKey; my %bestOf;
   for my $k (keys %edges) { next unless defined $dist{$k} && $dist{$k} > 0;
     my ($best) = sort { $dist{$a->[2]} <=> $dist{$b->[2]} || $a->[0] cmp $b->[0] } grep { defined $dist{$_->[2]} } @{$edges{$k}};
-    $bestOf{$k} = $best; push @{$byKey{key($node{$k}{off}, $node{$k}{fl})}}, $best }
+    $best->[4] = $Pass ? $isPass->($k, $best) : 0; $bestOf{$k} = $best; push @{$byKey{key($node{$k}{off}, $node{$k}{fl})}}, $best }
   for my $s (@starts) { my ($cell, $off) = @$s; my $reg = flood($cell, $off, undef); my $min = (sort { $a <=> $b } keys %$reg)[0];
     my $k = key($off, \%fl0) . "|$min"; my ($px, $pz) = (cx(int($cell / $NJ)), cz($cell % $NJ)); my @way;
     unless (defined $dist{$k}) { printf "# replay from %.0f %.0f: no way to the goal (the mod names no tile there if the part differs)\n", $px, $pz; next }
     while ($dist{$k} > 0) { my $best = $bestOf{$k}; my %u; my @c = grep { !$u{"$_->[0]/$_->[1]"}++ } @{$byKey{key($node{$k}{off}, $node{$k}{fl})}};
+      my $sideOk = sub { my $e = shift; my $t = $tile{$e->[0]}; ((($px - $t->{x}) * $t->{nx} + ($pz - $t->{z}) * $t->{nz}) > 0 ? 1 : 0) == $e->[1] };
+      @c = grep { !$_->[4] || $sideOk->($_) } @c;
+      unless (@c) { print "# CHECK at $px $pz: no row left\n"; last }
       my ($pick) = sort { my ($ta, $tb) = ($tile{$a->[0]}, $tile{$b->[0]});
           my $sa = ((($px - $ta->{x}) * $ta->{nx} + ($pz - $ta->{z}) * $ta->{nz}) > 0 ? 1 : 0) == $a->[1] ? 0 : 1;
           my $sb = ((($px - $tb->{x}) * $tb->{nx} + ($pz - $tb->{z}) * $tb->{nz}) > 0 ? 1 : 0) == $b->[1] ? 0 : 1;
-          $sa <=> $sb || (($px - $ta->{x}) ** 2 + ($pz - $ta->{z}) ** 2) <=> (($px - $tb->{x}) ** 2 + ($pz - $tb->{z}) ** 2) } @c;
+          $sa <=> $sb || $a->[4] <=> $b->[4] || (($px - $ta->{x}) ** 2 + ($pz - $ta->{z}) ** 2) <=> (($px - $tb->{x}) ** 2 + ($pz - $tb->{z}) ** 2) } @c;
       print "# CHECK at $px $pz, walls off ", join(',', sort { $a <=> $b } keys %{$node{$k}{off}}), ": the rule picks $pick->[0], the way is $best->[0]\n" if $pick->[0] ne $best->[0];
       push @way, $best->[0]; my $t = $tile{$best->[0]}; my $cc = $best->[3]; my $sg = $best->[1] ? -1 : 1;
       ($px, $pz) = (cx(int($cc / $NJ)) + $t->{nx} * 40 * $sg, cz($cc % $NJ) + $t->{nz} * 40 * $sg); $k = $best->[2] }

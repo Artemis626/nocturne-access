@@ -28,6 +28,7 @@ namespace NocturneAccess.Systems.Navigation
             public string Off = "", Flags = "", Tile = "";
             public int Side;
             public float X, Z, NX, NZ, SX, SZ;   // SX, SZ: a point of the walkable part the row holds for (the player must be in it)
+            public bool Pass;                    // crossing changes no wall: only a way through (0.0.231, the 13th token "pass")
         }
 
         private static Dictionary<(int, int), List<int>> _hojis;
@@ -56,7 +57,14 @@ namespace NocturneAccess.Systems.Navigation
             // The side of the plane's line only breaks ties between rows of one part (area 12's {1,2}: tile 02 north of it, 03
             // between 02 and 03). It is no test on its own (0.0.211; 20:41 session: area 14's walk reaches 01eve_10 round its
             // end, so from 01pos_02 the player stands on the line's other side, and the only row was thrown away).
-            Row pick = inPart.OrderBy(r => ((px - r.X) * r.NX + (pz - r.Z) * r.NZ > 0f ? 1 : 0) == r.Side ? 0 : 1)
+            // 0.0.231 (field 37 area 22): a pass-through row (its crossing changes no wall) holds only from its own side. On the
+            // other side the player has just walked through it, and crossing back is another tile's effect (01eve_15 raises block
+            // 8 again: the nearest row would have undone the step). Among the rest, rows that change a wall come first (01eve_03
+            // in state {3} would cost a needless tile before 01eve_07).
+            bool OnSide(Row r) => ((px - r.X) * r.NX + (pz - r.Z) * r.NZ > 0f ? 1 : 0) == r.Side;
+            inPart = inPart.Where(r => !r.Pass || OnSide(r)).ToList();
+            Row pick = inPart.OrderBy(r => OnSide(r) ? 0 : 1)
+                             .ThenBy(r => r.Pass ? 1 : 0)
                              .ThenBy(r => (px - r.X) * (px - r.X) + (pz - r.Z) * (pz - r.Z)).FirstOrDefault();
             state = $"walls off {offKey}, {rows.Count} row{(rows.Count == 1 ? "" : "s")} for it" +
                     (rows.Count > 0 && inPart.Count == 0 ? ", none in the player's walkable part" : "") +
@@ -115,6 +123,7 @@ namespace NocturneAccess.Systems.Navigation
                         NZ = float.Parse(p[9], System.Globalization.CultureInfo.InvariantCulture),
                         SX = float.Parse(p[10], System.Globalization.CultureInfo.InvariantCulture),
                         SZ = float.Parse(p[11], System.Globalization.CultureInfo.InvariantCulture),
+                        Pass = p.Length > 12 && p[12] == "pass",
                     };
                     if (row.Flags != "-")
                         foreach (string f in row.Flags.Split(','))
