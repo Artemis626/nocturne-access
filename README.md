@@ -10,6 +10,8 @@ The game is being played through with the mod in Chronicle mode, in long session
 
 The source code is public, but there is no easy-to-download release yet. A packaged release will come once that playthrough is finished.
 
+Bugs, questions and suggestions are welcome as GitHub issues: https://github.com/Artemis626/nocturne-access/issues
+
 ### What you can do in game right now
 
 - **Story and menus:** dialogue with speaker names, choices, prompts, every menu, saving and loading, config, name entry.
@@ -65,7 +67,7 @@ The controller client is not included with this mod. It is a small file from NV 
 
 #### Other screen readers and Windows voices (optional, untested)
 
-Other screen readers (JAWS, Narrator, ZDSR and others) can work through **Prism**, a free speech library by Ethin Probst (MPL-2.0 licence). This support is new and **has not been tested** with any reader other than NVDA: reports are welcome. When no screen reader is running, Prism speaks with a Windows voice instead.
+Other screen readers (JAWS, Narrator, ZDSR and others) can work through **Prism**, a free speech library by Ethin Probst (MPL-2.0 licence). This support is new and **has not been tested** with any reader other than NVDA: reports are welcome as GitHub issues. When no screen reader is running, Prism speaks with a Windows voice instead.
 
 1. Open Prism's release page: https://github.com/ethindp/prism/releases
 2. Download `prism-windows-x64.zip` from the latest release.
