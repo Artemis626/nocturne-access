@@ -404,4 +404,6 @@
 37 13 01d_01 01d_09 01d_12                                         # north part: the door out; main part: east door to area 15; the pocket: the pad back
 37 15 01eve_01                                                     # the east lift up to area 20
 37 20 01d_01 @tiles                                                # the switching wall, then the fall to area 13's north part
+37 21 01d_02                                                     # Terminal corridor: the west door to area 22 (straight walk from the arrival)
+37 23 01d_02 01eve_01 01eve_08 01eve_06                          # riding blocks: round the outer edge, block 1 up (01eve_01), the slope to the door to area 21; blocks 2 to 4 are side rides (guide steps 7, 8); from their far ends: block 4 back south (01eve_08), block 3 back west (01eve_06)
 38 0 01eve_22+1813 01eve_10-1811 01eve_11-1812 01eve_12-1810 01eve_13-1809 01d_05-1809 01d_02-1809 01d_06 01d_01 01d_07 01d_04   # Bandou Shrine (0.0.222, f038.flow.txt): pillars still up (flags 1811, 1812, 1810), the north-east one (1809) last via the entrance and 01d_05; after 1813 the Inner Sanctum. 01eve_09 (a skip of the four kings, sets 1813) is never named; west parts D/E lead back by 01d_07 / 01d_04

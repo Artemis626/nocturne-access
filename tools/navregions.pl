@@ -178,19 +178,23 @@ if (($ENV{NAVSEAMLAYER} // 1) && $MaxStep > 55) {   # dungeons only, as WalkGrid
     for my $f (@floors) {
         my ($fx0, $fz0, $fx1, $fz1) = (1e9, 1e9, -1e9, -1e9);
         for (@{ $f->{p} }) { $fx0 = $_->[0] if $_->[0] < $fx0; $fx1 = $_->[0] if $_->[0] > $fx1; $fz0 = $_->[2] if $_->[2] < $fz0; $fz1 = $_->[2] if $_->[2] > $fz1; }
-        my ($i0, $i1, $j0, $j1) = cells($fx0 - $p, $fz0 - $p, $fx1 + $p, $fz1 + $p);
+        my $g = $ENV{NAVSEAMGAP} // 2 * $p;   # 0.0.230: the gap a body spans (90), probed outward in steps of 5 from the centre
+        my ($i0, $i1, $j0, $j1) = cells($fx0 - $g, $fz0 - $g, $fx1 + $g, $fz1 + $g);
         for my $j ($j0 .. $j1) { for my $i ($i0 .. $i1) {
             my $c = $j * $W + $i; next unless $cnt[$c];
             my ($x, $z) = ($gx + $i * $C, $gz + $j * $C);
-            my @probe = ([$x, $z - $p], [$x, $z + $p], [$x - $p, $z], [$x + $p, $z]);
-            for my $s (0 .. 3) { my ($sx, $sz) = @{ $probe[$s] }; push @{ $side{$c}[$s] }, planey($f, $sx, $sz) if inside($f->{p}, $sx, $sz); }
+            for my $s (0 .. 3) { for (my $d = 5; $d <= $g; $d += 5) {
+                my ($sx, $sz) = $s == 0 ? ($x, $z - $d) : $s == 1 ? ($x, $z + $d) : $s == 2 ? ($x - $d, $z) : ($x + $d, $z);
+                next unless inside($f->{p}, $sx, $sz);
+                push @{ $side{$c}[$s] }, [planey($f, $sx, $sz), $d]; last; } }
         } }
     }
     for my $c (keys %side) {
         my $best;
         for my $axis (0, 1) {
-            for my $ya (@{ $side{$c}[2 * $axis] // [] }) { for my $yb (@{ $side{$c}[2 * $axis + 1] // [] }) {
-                next if abs($ya - $yb) > $Step;
+            for my $pa (@{ $side{$c}[2 * $axis] // [] }) { for my $pb (@{ $side{$c}[2 * $axis + 1] // [] }) {
+                my ($ya, $da, $yb, $db) = (@$pa, @$pb);
+                next if abs($ya - $yb) > $Step || $da + $db > ($ENV{NAVSEAMGAP} // 2 * $p);
                 my $y = $ya < $yb ? $ya : $yb;
                 next if grep { abs($hgt[$c * $layers + $_] - $y) <= $Step } 0 .. $cnt[$c] - 1;
                 $best = $y if !defined $best || $y < $best;

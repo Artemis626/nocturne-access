@@ -533,9 +533,14 @@ namespace NocturneAccess.Systems.Navigation
         // landing (x -2000) and the first step (x -1950), over 186F's floor, cut 189F off from 187F; Francesco walked across it.
         private const float BodyProbe = 45f;
 
+        // 0.0.230: the gap a body of radius 45 spans is up to 90 wide, wherever in it the cell centre falls. Probing exactly 45 from the
+        // centre missed an 80-unit band unless a centre sat in its middle: field 37 area 23 (dump 3 Dec 2026 18:36:53), the band between
+        // the slope's top (z 7500) and the door platform (z 7580) to area 21, over the -3000 sheet, cut the door 01d_02 off.
+        private const float SeamGap = 2 * BodyProbe, SeamProbeStep = 5f;
+
         private static int BridgeLayeredSeams(List<CollisionPoly> floors)
         {
-            var sides = new Dictionary<int, List<float>[]>();
+            var sides = new Dictionary<int, List<(float y, float d)>[]>();
             foreach (CollisionPoly f in floors)
             {
                 float fx0 = float.MaxValue, fz0 = float.MaxValue, fx1 = float.MinValue, fz1 = float.MinValue;
@@ -544,24 +549,29 @@ namespace NocturneAccess.Systems.Navigation
                     fx0 = Math.Min(fx0, v.x); fx1 = Math.Max(fx1, v.x);
                     fz0 = Math.Min(fz0, v.z); fz1 = Math.Max(fz1, v.z);
                 }
-                ForCells(fx0 - BodyProbe, fz0 - BodyProbe, fx1 + BodyProbe, fz1 + BodyProbe, (c, x, z) =>
+                ForCells(fx0 - SeamGap, fz0 - SeamGap, fx1 + SeamGap, fz1 + SeamGap, (c, x, z) =>
                 {
                     if (_count[c] == 0)
                         return;
                     for (int s = 0; s < 4; s++)
                     {
-                        float sx = s == 2 ? x - BodyProbe : s == 3 ? x + BodyProbe : x;
-                        float sz = s == 0 ? z - BodyProbe : s == 1 ? z + BodyProbe : z;
-                        if (!CollisionCache.ContainsXZ(f.Points, sx, sz))
-                            continue;
-                        if (!sides.TryGetValue(c, out List<float>[] lists))
-                            sides[c] = lists = new List<float>[4];
-                        (lists[s] ??= new List<float>()).Add(PlaneY(f, sx, sz));
+                        // The nearest point of this floor on side s, probed outward in steps of 5 up to the gap the body spans.
+                        for (float d = SeamProbeStep; d <= SeamGap; d += SeamProbeStep)
+                        {
+                            float sx = s == 2 ? x - d : s == 3 ? x + d : x;
+                            float sz = s == 0 ? z - d : s == 1 ? z + d : z;
+                            if (!CollisionCache.ContainsXZ(f.Points, sx, sz))
+                                continue;
+                            if (!sides.TryGetValue(c, out List<(float y, float d)>[] lists))
+                                sides[c] = lists = new List<(float, float)>[4];
+                            (lists[s] ??= new List<(float, float)>()).Add((PlaneY(f, sx, sz), d));
+                            break;
+                        }
                     }
                 });
             }
             int added = 0;
-            foreach (KeyValuePair<int, List<float>[]> kv in sides)
+            foreach (KeyValuePair<int, List<(float y, float d)>[]> kv in sides)
             {
                 int c = kv.Key, n = _count[c];
                 if (n >= Layers)
@@ -569,13 +579,13 @@ namespace NocturneAccess.Systems.Navigation
                 float best = float.MaxValue;
                 for (int axis = 0; axis < 2; axis++)
                 {
-                    List<float> a = kv.Value[2 * axis], b = kv.Value[2 * axis + 1];
+                    List<(float y, float d)> a = kv.Value[2 * axis], b = kv.Value[2 * axis + 1];
                     if (a == null || b == null)
                         continue;
-                    foreach (float ya in a)
-                        foreach (float yb in b)
+                    foreach ((float ya, float da) in a)
+                        foreach ((float yb, float db) in b)
                         {
-                            if (Math.Abs(ya - yb) > StepHeight)
+                            if (Math.Abs(ya - yb) > StepHeight || da + db > SeamGap)
                                 continue;
                             float y = Math.Min(ya, yb);   // Y points down: the higher floor
                             bool near = false;

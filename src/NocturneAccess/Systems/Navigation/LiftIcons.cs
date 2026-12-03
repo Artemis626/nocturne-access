@@ -43,7 +43,7 @@ namespace NocturneAccess.Systems.Navigation
                 Load(gb);
                 var here = Icons.Where(c => Math.Abs(c.X - p.x) <= SpotReach && Math.Abs(c.Z - p.z) <= SpotReach).OrderBy(c => c.Y).ToList();
                 if (here.Count == 0)
-                    return "";
+                    return Stacked(gb, name, p, others);
                 uint type;
                 if (here.All(c => c.Type == here[0].Type))
                     type = here[0].Type;
@@ -69,6 +69,26 @@ namespace NocturneAccess.Systems.Navigation
                 return "";
             }
         }
+
+        /// <summary>
+        /// 0.0.230: a Ride with no arrow on the auto-map whose spot holds exactly two event volumes, one high above the other, is the
+        /// top or the bottom of one riding block's shaft: the lower goes up, the upper goes down. The Kagutsuchi Tower's field 37
+        /// area 23 (dumps 3 Dec 2026): block 1 rides between 01eve_01 (y -600) and 01eve_02 (y -3100) at 250 2250, the map draws
+        /// no arrow on any of the area's four blocks (Francesco: "these elevators lack tags"). Blocks that move sideways say nothing.
+        /// </summary>
+        private static string Stacked(fldGlobalWork_t gb, string name, Vector4 p, IList<float> others)
+        {
+            if (others == null || others.Count != 2)
+                return "";
+            float other = Math.Abs(others[0] - p.y) < 0.5f ? others[1] : others[0];
+            if (Math.Abs(other - p.y) < MinShaft)
+                return "";
+            string words = other < p.y ? UpWords : DownWords;   // y grows downwards: a smaller y is higher
+            LogOnce(gb, name, $"no auto-map arrow; the other end of the shaft at y {other}, this end at {p.y}: \"{words}\"");
+            return ", " + words;
+        }
+
+        private const float MinShaft = 300f;
 
         private static void Load(fldGlobalWork_t gb)
         {
