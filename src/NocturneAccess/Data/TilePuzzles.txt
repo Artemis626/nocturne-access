@@ -190,3 +190,8 @@
 36 14 2,4,5,6,7 1650 01eve_15 1 0 -3050 0.000 1.000 45 -3025  # 1 to go
 36 14 2,4,5,6,7,12,13 1650 01eve_15 1 0 -3050 0.000 1.000 45 -3025  # 1 to go
 36 14 2,4,5,6,7,13 1650 01eve_15 1 0 -3050 0.000 1.000 45 -3025  # 1 to go
+# Field 37 area 20 (0.0.228): from area 15's east lift (01pos_01, 1250 250) to the fall 01d_01 (-4250 1250). Regenerate with:
+#   TABLE=1 perl tools/unity/hojisim.pl f037_021.f2 f037.flow.txt 021 1250 250 -4250 1250
+# 2 states, 2 reach the goal, 0 dead ends
+37 20 hojis 6
+37 20 - - 01eve_09 1 -1000 250 1.000 0.000 -975 255  # 1 to go

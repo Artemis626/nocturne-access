@@ -394,4 +394,14 @@
 37 6 01eve_02 01d_01                                               # the lift down to area 13 from the south part; from the start, the second east path's warp
 37 7 01d_12 01d_02 01d_10 01d_13 01d_07 01d_04                     # warp maze: see above
 37 8 01d_08 01d_04 01d_06 01d_02                                  # landing part (from area 7): 01d_04 lands at 01pos_06 by 01d_08 (dumps 30 Nov 21:23, 21:25, NAVBLOCK pads)
+# Field 37 main route from the S-Terminal (0.0.228; Francesco, 3 Dec 2026: the way on for the path onward only, side rooms stay
+# exploration). Read offline (door table, area files, hojisim, dump 18:05:00 of area 13 flooded with its pads as walls): area 13's
+# main part (the S-Terminal, 01pos_16) takes 01d_09 to area 15 01pos_07, whose part holds the east lift 01eve_01 (id 18) to area
+# 20; area 20's one switching wall (hoji 6) opens by tile 01eve_09 crossed westward (TilePuzzles.txt), then the fall 01d_01
+# (movetype 3, 021_gimick_rst) lands in area 13's north part (01pos_03), where the large door 01d_01 leads to area 23 (the
+# riding blocks, guide step 7). Area 13's pocket at 01pos_15 (area 15 01d_03, area 19's chain) is a loop: its pad 01d_12 goes
+# back to the S-Terminal. Areas 14, 18, 19 are side content (no line). Area 23 onward waits for nav dumps (gimmick gates).
+37 13 01d_01 01d_09 01d_12                                         # north part: the door out; main part: east door to area 15; the pocket: the pad back
+37 15 01eve_01                                                     # the east lift up to area 20
+37 20 01d_01 @tiles                                                # the switching wall, then the fall to area 13's north part
 38 0 01eve_22+1813 01eve_10-1811 01eve_11-1812 01eve_12-1810 01eve_13-1809 01d_05-1809 01d_02-1809 01d_06 01d_01 01d_07 01d_04   # Bandou Shrine (0.0.222, f038.flow.txt): pillars still up (flags 1811, 1812, 1810), the north-east one (1809) last via the entrance and 01d_05; after 1813 the Inner Sanctum. 01eve_09 (a skip of the four kings, sets 1813) is never named; west parts D/E lead back by 01d_07 / 01d_04
