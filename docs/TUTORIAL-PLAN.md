@@ -155,3 +155,147 @@ one key.
 - Whether to mention Shift+End, blobber mode and first person (V) at all.
 - The closing line in field 15 for an unfinished tutorial.
 - The tutorial goes into the first release: it is step 1 of the release plan (Francesco, 4 Dec 2026).
+
+## 8. Francesco's additions (4 Dec 2026, later): findings and proposed strategies
+
+Francesco read the 13 draft steps and approved them as a base, with five additions. **Study only: nothing built; he gives the
+go-ahead once the plan feels in order.** Facts below were checked in the mod's code and the prologue's data on 4 Dec 2026;
+"to verify" marks what only the test run can settle.
+
+### 8.1 The very first step: first person, blobber mode, and the compass
+
+**His request:** a very brief explanation, at the start, that the mod plays in the game's first-person, blobber style, and the
+player uses the arrow keys to hear the cardinal directions. This becomes step 0, before F2.
+
+**What the code does today:**
+
+- The game starts in **third person**. V (the game's Toggle POV) switches to first person; on a first playthrough the game locks
+  it, and the mod opens it in memory only (`FirstPersonView`, `UnlockFirstPerson` on by default) and says "First person" /
+  "Third person".
+- **Blobber mode** (on by default) acts only in first person: steps snapped to squares, and after every turn the facing and what
+  is ahead, for example "North, wall ahead." (`BlobberMode`, `GridSense.FacingName`). In third person and fixed-camera rooms it
+  says nothing.
+- A / D turn 90 degrees in first person. **The arrow keys** move the player too (log of 1 Oct 2026: Francesco walked with W or
+  the arrows), so Left / Right should turn like A / D. **To verify:** that the arrows turn in first person exactly as A / D, and
+  that V works in the station (field 11).
+
+**Strategy:**
+
+- Step 0, line (draft): "Nocturne Access plays best in first person, square by square, like a dungeon crawler. Press V for first
+  person, then turn with the left and right arrows: each turn says the direction you face and what is ahead."
+- Done-check: first person on, then two turns that each produced a facing line (the facing spoken twice, two different
+  directions). Reacting: if the player is already in first person, the V part is skipped; if V is pressed but no turn follows in
+  about 20 seconds, the turning half is said again once.
+- If the station refuses first person (to verify), step 0 waits for the first area that allows it, and the station starts with F2.
+- **Wording to agree:** "blobber" is jargon; Francesco chooses whether the line says it.
+
+### 8.2 Using a Pages list point: talking to someone
+
+**His request:** interacting with a point in the Pages list, such as the station's ticket seller, as a goal of its own.
+
+**Findings:** the station's script has staff lines (`EKIIN_01`, `EKIIN_02` with a yes / no) and a vending machine (`JIHAN`).
+People are listed as "Person" in the Pages list; Home walks until the game's own "Talk" prompt is up, and never presses confirm
+(`AutoWalk`, `docs/KEYS.md`). **To verify:** which station people the list shows, and where.
+
+**Strategy:**
+
+- A step after Home: "Choose a person with Page Up and Page Down, walk there with Home, then press Enter to talk." Done-check: a
+  dialogue page opens (`DialogueReader`) within a few seconds of a walk that arrived at a Person point.
+- The tutorial names no person and no place: the player picks one, so nothing points to the story. Pressing the game's confirm key
+  is the one game key it names. That doesn't teach the game: the mod's walk stops at the prompt and leaves confirm to the player,
+  and the step says so.
+- The lesson waits until the conversation ends and the player is exploring again, then goes on.
+- Hint after a walk "Near the person" with no talk: "The game's prompt is up: Enter talks." (once).
+
+### 8.3 The hospital: the mod's sounds, each with its moment, and one way-on sample
+
+**His request:** in the Shinjuku Medical Center, a very brief, single way-on sample, and the mod's other sounds; each explains
+itself, even if the player meets it much later.
+
+**The mod's sounds today (`Speech/Earcons.cs`):** wall thud; door tone (knock); camera tones, into a fixed view and back to the
+free camera; way-on tone; secret tone; section exit tone; alarm on and alarm off; chase pulse. (The damage floor tone of 0.0.201
+was removed in 0.0.202.) Each is played through one queue, and the switches in the settings window are checked by the callers,
+not by `Earcons` itself, so the tutorial and a sound library (8.4) can play any sound whatever its switch.
+
+**Strategy, in two parts:**
+
+- **Live sounds, explained when they happen** (already steps 8 and 9): the thud, the door tone and the camera tones come up
+  naturally in the hospital (it has fixed-camera rooms: door rows with camera mode 1). The first time each one plays, the tutorial
+  says what it means, right after the sound.
+- **Samples for the sounds of later places, in one short lesson** at a quiet moment in the hospital (exploring, no dialogue, after
+  the live sounds or after a time): each sample played, then one line, for example the way-on tone, then "This means the area has
+  a way on: Shift+End names it. It is only used in the hardest dungeons." The same for the secret tone, the section exit tone, the
+  alarm on and off tones, and the chase pulse. F7 replays the last sample; a double press skips the lesson.
+- **The way-on sample, two options:**
+  - **A (recommended): the tone and one key press.** The tone plays with its line; the player presses Shift+End and hears the
+    mod's real answer in the hospital ("None known for this area."), which shows the key works and is not for ordinary places.
+    Nothing points the way.
+  - **B: a real way on, once.** A tutorial-only way-on entry for one hospital room, naming a nearby door. It shows the full
+    behaviour (tone on entering, "Way on." and the directions), but any target it names hints at a route, against the "never says
+    where to go" rule, unless it points somewhere meaningless. Not recommended.
+- The lesson also says where all of them can be heard again: the sound library (8.4).
+
+### 8.4 A sound library in the settings window
+
+**His request:** a menu in the settings where each of the mod's sounds is listed by meaning, and Enter plays it ("Way on
+available", "Fixed camera section in", "out", and so on).
+
+**Fits the existing window:** `ModSettings` is a list of categories, each a list of rows; W / S move, Enter acts. A new category
+"Sound library" (name to choose) with one row per sound; Enter, Space, A or D play it (no value to change); F2 repeats the row.
+
+**Draft rows (labels are mod wording, his to choose):** Wall bump. Door ahead. Fixed camera section in. Free camera, back out.
+Way on available. Secret area reached. Challenge section left. Alarm on. Alarm off. Chase: pursuer near.
+
+**Details:**
+
+- Each row plays even when that sound is switched off in Sounds, so a player can hear it before choosing.
+- Rows speak first, then play on Enter only, so moving through the list stays quiet.
+- Small (one category, about ten rows, no saved value); it can be built before the tutorial and tested alone; the tutorial's
+  sound lesson (8.3) ends by pointing to it.
+- Keep the library current: every new sound gets a row (rule for later work).
+
+### 8.5 How the game works, where it matters for a blind player
+
+**His request:** a couple of aspects of the game that are essential for accessibility, not for gameplay: how the game works, not
+how it is played. His examples: the game takes control of the camera (fixed-camera areas); the overworld switches to an overhead
+camera. He may add more.
+
+**Candidates found in the prologue's data and the mod's notes, each a one-line lesson triggered when it first happens:**
+
+- **Fixed-camera rooms** (he named it; the hospital has them, door rows with camera mode 1): the game picks the camera, the keys
+  move by the screen (up is away from the camera), first person is not available there, and End says "up", "left" instead of
+  compass words. Trigger: the first camera change to a fixed view (`CameraCue`), after its tone.
+- **The overworld's overhead map** (he named it; Tokyo, field 1): a map seen from above, the arrow keys move north, south, east and
+  west, places are entered at their entrances with the game's "Enter" prompt, the Pages list holds entrances. Trigger: first
+  arrival in field 1.
+- **Places entered from the map show a scene, not a room** (field 1 door rows to area 2 with `002_bg01` to `05`): in the
+  prologue some places are only a background with text, then the map comes back. Trigger: the first such scene ending. To verify
+  how it sounds in game.
+- **The game takes control in story scenes:** walking into some spots starts a scene; movement stops until it ends ("Story event"
+  in the Pages list marks them). Trigger: the first story event after the offer.
+- **Location banners:** the place name shown on arriving in an area, which the mod speaks; Delete repeats it. Possibly merged with
+  step 2.
+- **Lifts with a floor choice** (the hospital's elevator: `elvstart` procedure in field 14): the game asks for a floor as a menu.
+  To verify in the test run.
+- **First person locked by the game on a first playthrough, opened by the mod** (part of step 0).
+
+Each stays one sentence, said once, never over a scene. Francesco chooses which to keep and adds his own; any that belongs to
+battles or menus after the Conception is out of scope.
+
+### 8.6 The steps, revised (draft order)
+
+1. **Step 0:** first person and blobber mode, turns with the arrows (8.1).
+2. Station: F2, Delete, Page Up / Down, End, Home (steps 1 to 5), then **talk to a person** (8.2).
+3. Tokyo map: **the overhead map** lesson (8.5) on arrival, then the filters (step 6); a place scene, if one comes (8.5).
+4. Hospital: live sounds and their lines (steps 8, 9), **fixed-camera rooms** (8.5) at the first camera change, explored doors,
+   F6, F3, Shift+F (steps 10 to 12), **the sound lesson with the way-on sample** (8.3), story scenes and lifts when they first
+   happen (8.5), F1 and the end (step 13).
+
+About 20 short moments in all, most reacting to what happens, still skippable with one key.
+
+### 8.7 New open decisions for Francesco
+
+- Step 0's wording; whether it says "blobber".
+- The way-on sample: A (tone and a Shift+End press) or B (a real one-off way on).
+- The sound library's category name and row labels; whether to build it first, apart from the tutorial.
+- Which "how the game works" lessons to keep, and the others he has in mind.

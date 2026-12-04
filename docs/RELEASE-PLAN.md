@@ -14,6 +14,9 @@ says so. The study further down (format, packaging, checks) is the background fo
 ### Step 1: the tutorial (first)
 
 - The optional, interactive tutorial before the Conception, teaching the mod only: `docs/TUTORIAL-PLAN.md`.
+- Francesco's additions (4 Dec 2026, later), studied in its section 8: step 0 (first person, blobber mode, arrows), talking to a
+  person, every sound explained with a way-on sample, a sound library in the settings window, short lessons on how the game works
+  (fixed cameras, the overhead map, scenes). Waiting for his go-ahead.
 - Open there: his choices (key, offer or auto-start, every line's wording, the field 15 closing line), then the build and a
   new-game test run to the rooftop.
 

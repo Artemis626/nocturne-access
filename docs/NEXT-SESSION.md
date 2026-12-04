@@ -6,6 +6,8 @@ Written 30 Sep 2026, updated in session 2 after the 0.0.10 test (analysis only),
 
 **RELEASE PLAN (4 Dec 2026, Francesco): the release waits on five steps, in order: the tutorial, a performance check, a copyright check, debug logging off by default, his rundown of future work. `docs/RELEASE-PLAN.md`, top section. He works on them in the following days.**
 
+**Tutorial additions (4 Dec 2026, later):** Francesco approved the 13 draft steps and added five points (step 0 first person and arrows, talking to a person, every sound explained with a way-on sample, a sound library in the settings window, lessons on how the game works). Studied in `docs/TUTORIAL-PLAN.md` section 8; waiting for his go-ahead.
+
 **RESUME (4 Dec 2026, evening): THE GAME IS FINISHED WITH THE MOD.** Francesco beat Kagutsuchi and Lucifer (Chronicle mode, eyes closed) and saved a New Cycle file for New Game+. 0.0.232 verified (way on after Baal to area 25; the summit solved by ear). Two studies wait for his choices: the first downloadable release (`docs/RELEASE-PLAN.md`) and the optional pre-Conception tutorial (`docs/TUTORIAL-PLAN.md`). `docs/HANDOFF.md` last entry.
 
 **RESUME (4 Dec 2026, 15:30): (0.0.233 later: ally targets say HP and MP; "MP after actions" setting, off.) Baal Avatar beaten. 0.0.232 built, untested: way on after Baal (area 24 stairs and drop, area 13 lift up, area 25 second lift; the summit, area 26, not mapped), the "Say totals with HP and MP" setting. Test steps: `docs/HANDOFF.md` last entry.**
