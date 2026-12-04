@@ -82,7 +82,9 @@ Every change is saved at once and takes effect straight away. Blobber mode is al
   - Say totals with HP and MP: on (default), "HP 38 of 65"; off, only "HP 38". Everywhere the mod says HP or MP: battle lines, F2, F3, F5, party lists, the Fountain, the Stats screen.
 - **Battle:**
   - Speak HP changes: the HP of a unit after each hit or heal.
-  - Speak HP and MP left after actions: also the HP left ("27 damage, HP 38 of 65"), and the MP left when MP is restored or drained ("83 MP restored, MP 233 of 294").
+  - Speak HP left after actions: also the HP left ("27 damage, HP 38 of 65").
+  - MP after actions: also the MP left when MP is restored or drained ("83 MP restored, MP 233 of 294").
+  - Not a setting: an ally picked as a target always says HP and MP ("Raidou, HP 390 of 390, MP 131 of 171"); an enemy only HP.
 - **Navigation:**
   - Blobber mode: on or off now, and kept for the next start.
   - Falling minigame autopilot: the mod steers the Labyrinth's falling minigame; a direction key still takes over at once.

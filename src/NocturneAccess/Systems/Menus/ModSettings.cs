@@ -102,7 +102,8 @@ namespace NocturneAccess.Systems.Menus
                 Bool(Config.SpeakTotals));
             Cat("Battle",
                 Bool(Config.SpeakHpChanges),
-                Bool(Config.SpeakHpLeft));
+                Bool(Config.SpeakHpLeft),
+                Bool(Config.SpeakMpLeft));
             Cat("Navigation",
                 Bool(Config.BlobberOnAtStart, changed: on => BlobberMode.Set(on)),
                 Bool(Config.PipeAutopilot),

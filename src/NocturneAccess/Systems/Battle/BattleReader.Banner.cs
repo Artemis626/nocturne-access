@@ -129,8 +129,17 @@ namespace NocturneAccess.Systems.Battle
             if (matches.Count != 1)
                 return "";
             Unit u = matches[0];
-            return TextUtil.Points("HP", u.Hp, u.MaxHp);
+            return TargetPoints(u);
         }
+
+        /// <summary>
+        /// A target's HP, and for an ally its MP too (0.0.233; Francesco, 4 Dec 2026: picking Raidou for a Chakra item said his HP
+        /// but not his MP; MP-restoring skills alike). Always, no setting: "Raidou, HP 390 of 390, MP 131 of 171".
+        /// </summary>
+        private static string TargetPoints(Unit u)
+            => u.Form < PartySlots
+                ? $"{TextUtil.Points("HP", u.Hp, u.MaxHp)}, {TextUtil.Points("MP", u.Mp, u.MaxMp)}"
+                : TextUtil.Points("HP", u.Hp, u.MaxHp);
 
         /// <summary>
         /// While the target cursor is shown (nbDispText with a name is being called), reads the target from
@@ -221,7 +230,7 @@ namespace NocturneAccess.Systems.Battle
             _lastTargetByBanner = now - _targetCallAt <= TargetWindowMs;
             string race = _targetName == u.Name && _targetRace.Length > 0 ? _targetRace + " " : "";
             Log.Info($"{Tag} Target formindex {form} ({u.Name}){(now - _targetCallAt > TargetWindowMs ? ", no help banner: from the cursor's process" : "")}.");
-            SpeechManager.Say($"{race}{DisplayName(u)}, {TextUtil.Points("HP", u.Hp, u.MaxHp)}{StatusOf(u)}", interrupt: true, force: true);
+            SpeechManager.Say($"{race}{DisplayName(u)}, {TargetPoints(u)}{StatusOf(u)}", interrupt: true, force: true);
         }
     }
 }

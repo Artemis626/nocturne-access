@@ -118,7 +118,7 @@ namespace NocturneAccess.Systems.Battle
             {
                 string mp = u.Mp < oldMp ? $"{DisplayName(u)}: {oldMp - u.Mp} MP drained" : $"{DisplayName(u)}: {u.Mp - oldMp} MP restored";
                 string full = $"{mp}, {TextUtil.Points("MP", u.Mp, u.MaxMp)}.";
-                SpeechManager.Say((Config.SpeakHpLeft?.Value ?? true) ? full : mp + ".", interrupt: false, force: true);
+                SpeechManager.Say((Config.SpeakMpLeft?.Value ?? false) ? full : mp + ".", interrupt: false, force: true);
                 BattleLog.Add(full);
             }
             if (u.Hp < oldHp)

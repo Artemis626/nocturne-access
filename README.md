@@ -95,7 +95,7 @@ Press **Shift+F** in the field, on the overworld or in battle to open the mod's 
 Every change is saved at once to `UserData/NocturneAccess.cfg` and takes effect straight away, except where the window says otherwise.
 
 - **Speech:** speaker on every page; braille output; say totals with HP and MP ("HP 38 of 65", or only "HP 38").
-- **Battle:** speak HP changes; speak HP and MP left after actions.
+- **Battle:** speak HP changes; speak HP left after actions; MP after actions. An ally picked as a target always says its HP and MP.
 - **Navigation:** blobber mode (switched at once, and kept for the next start); falling minigame autopilot; door kinds; points of interest in map order; routes through other areas; the way on (off: Shift+End only says it is off, and its tone is not played).
 - **Sounds:** wall bump; door tone; way-on tone; alarm tones; camera change tones (0.0.212: a swish and a low note into a fixed-camera room, a higher note back to the free camera); secret area and section exit tones; chase pulse.
 - **Keys** (0.0.213): every player key. Enter on a row, then press the new key (with Shift, Ctrl or Alt if wanted); Escape cancels. A key another action has: Enter swaps the two. Game keys (W, A, S, D, Q, E, C, F, V, M, H, I, J, K, L, Tab, Escape, plus), the window's own keys (Enter, Space, Backspace, arrows), F9 to F12 and P (other software) and the debug keys are refused. The settings key must be pressed twice to confirm. "Reset all keys" (Enter twice) puts every key back to its default.
