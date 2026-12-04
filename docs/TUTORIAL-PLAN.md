@@ -154,4 +154,4 @@ one key.
 - The wording of every line; whether "done early" is silent or says so.
 - Whether to mention Shift+End, blobber mode and first person (V) at all.
 - The closing line in field 15 for an unfinished tutorial.
-- Whether the tutorial goes into the first release or follows in 1.1 (`docs/RELEASE-PLAN.md`).
+- The tutorial goes into the first release: it is step 1 of the release plan (Francesco, 4 Dec 2026).

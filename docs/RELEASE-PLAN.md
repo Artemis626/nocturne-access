@@ -6,6 +6,58 @@ Francesco's request (4 Dec 2026, the day he finished the game with the mod): stu
 downloadable release, and its format. **Study only: nothing here is built or published.** Every choice marked "Francesco" is his.
 Earlier history of the public source: `docs/PUBLIC-RELEASE-PLAN.md` (silent public repository, 26 Nov 2026).
 
+## The release plan (Francesco, 4 Dec 2026)
+
+**The release waits on these five steps, in this order.** Francesco works on them in the following days; each is done when he
+says so. The study further down (format, packaging, checks) is the background for the release itself, after the five steps.
+
+### Step 1: the tutorial (first)
+
+- The optional, interactive tutorial before the Conception, teaching the mod only: `docs/TUTORIAL-PLAN.md`.
+- Open there: his choices (key, offer or auto-start, every line's wording, the field 15 closing line), then the build and a
+  new-game test run to the rooftop.
+
+### Step 2: a general performance check
+
+- The per-frame cost of every reader and system ticked from `ModMain` (several ticks per game frame: time in milliseconds,
+  never in ticks), the walking map's rebuilds (moving collision rebuilds the map every second while a block moves, log of
+  4 Dec 15:53), route plans per second (0.0.159 found 375 a second once), the speech and earcon threads, allocations per frame.
+- Method to agree with Francesco: a timing probe (log only, switched off after), read on a session in a heavy area (the
+  Kagutsuchi Tower, the Labyrinth, the overworld), then fixes, behaviour unchanged. 0.0.113 was the last such pass.
+
+### Step 3: a general copyright check
+
+- `tools/copyright-check.pl` again over every tracked file and the whole history (method in `docs/PUBLIC-RELEASE-PLAN.md`,
+  sections 1 and 2: runs of six words or more against the game's text corpus), plus the commit messages.
+- The README's sources, the way-on table and the guide links checked; `THIRD_PARTY_NOTICES.md` matched to whatever the
+  release bundles (MelonLoader, NVDA controller client: section 2 below).
+
+### Step 4: logging and debug tools off by default
+
+- One switch for all debug output, off by default for players, on in Francesco's own config (memory "debug logging at
+  release"): the navigation trace (`NavProbe`, config `Diagnostics`, on today), `GameFlagWatch`, the `[Battle:Data]` lines,
+  `Probes`, the text probe, the `[Nav:Poi]` / `[Nav:WayOn]` detail lines.
+- Debug keys (Ctrl+F3, Ctrl+F6, Ctrl+Shift+F6, Ctrl+F7: dumps and probe) kept but inert unless the switch is on, or kept for
+  bug reports: Francesco chooses. Probes already switched off in code (`FadeWatch`, `ChaseProbe`, `PipeProbe`,
+  `MagatamaProbe`) removed or left dormant. The log archive keeps 20 sessions (`LogArchive.Keep`): fine for players.
+- A fresh-config check: every default as a new player should have it.
+
+### Step 5: Francesco's rundown of future work
+
+- His own list of what must be implemented after the release, so it is public and on record. Items he named: **cutscene
+  descriptions** (his own text per cutscene, the mod gives the event ids), **controller support** (mod actions on a held
+  button), **audio beacons** as an alternative to auto-walking.
+- Already studied and waiting there (`docs/RESIDENT-ACCESS-IDEAS-PLAN.md`): other screen readers step 2 (choose the backend
+  in the settings window), the self-installing batch file, self-updating; from `docs/SETTINGS-TUTORIAL-PLAN.md`: the same
+  long-term wishes. Others from the notes: an accessible version of the Third Kalpa chase (off by default today), the Manikin
+  Kid's puzzle in Asakusa, custom waypoints (`docs/EXPLORED-DOORS-PLAN.md` item 4), key help pages for the remaining screens.
+- Where it lives: a section of the README ("Planned") or its own file, his choice; it is his rundown, so the wording is his.
+
+### After the five steps
+
+The release itself: format, packaging and the last checks in the sections below (all-in-one zip recommended, version 1.0.0
+proposed, untested features, New Game+ from the New Cycle file, guide chapters, GitHub Releases, website links on his word).
+
 ## 1. What a player needs today
 
 - The game (Steam), with the free Chronicle Pack DLC recommended.
@@ -124,9 +176,9 @@ To test in a short session before release, or to list as "not yet tested" in the
   Francesco's go-ahead for that change. His own presentation can come with it or later.
 - Announcements (forums, communities) are Francesco's choice and his to post.
 
-## 5. Proposed order
+## 5. Proposed order (after the five steps above)
 
-1. Francesco's choices: format (B plus A?), version number, the tutorial in or out of the first release (`docs/TUTORIAL-PLAN.md`).
+1. Francesco's choices: format (B plus A?), version number. The tutorial is in the first release (step 1).
 2. Code: debug switch off by default, the ">" fix, fresh-config defaults.
 3. Short test session: untested features above, the New Cycle file, a New Game start.
 4. Documents: README install section, guide chapters 1, 2 and 11, release notes, copyright check, notices.
@@ -141,5 +193,4 @@ To test in a short session before release, or to list as "not yet tested" in the
 - Format: all-in-one (B), mod only (A), or both.
 - Bundle the NVDA controller client, or keep it a separate download.
 - Version number of the first release (1.0.0 proposed).
-- Whether the tutorial must be in the first release, or follows in 1.1.
 - Which guide chapters must be written before the release.
