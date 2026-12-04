@@ -2,6 +2,8 @@
 
 **Spoiler warning:** this document names places, bosses and events of the game that some players may consider spoilers.
 
+**4 Dec 2026: the tutorial part of this file is replaced by `docs/TUTORIAL-PLAN.md`** (before the Conception only, optional, interactive; Francesco). The settings window below is done.
+
 ## Change of plan (25 Nov 2026): a simple window, built now
 
 Francesco replaced the settings-menu decision below:

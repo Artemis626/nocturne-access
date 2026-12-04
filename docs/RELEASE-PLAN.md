@@ -1,0 +1,145 @@
+# First downloadable release: format and final touches (study, 4 Dec 2026)
+
+**Spoiler warning:** this document names places and events of the game that some players may consider spoilers.
+
+Francesco's request (4 Dec 2026, the day he finished the game with the mod): study the final touches before the first public,
+downloadable release, and its format. **Study only: nothing here is built or published.** Every choice marked "Francesco" is his.
+Earlier history of the public source: `docs/PUBLIC-RELEASE-PLAN.md` (silent public repository, 26 Nov 2026).
+
+## 1. What a player needs today
+
+- The game (Steam), with the free Chronicle Pack DLC recommended.
+- **MelonLoader 0.6.1** (Apache 2.0), installed into the game folder. It needs the **.NET 6 Desktop Runtime (x64)** and, on its
+  first start, generates the game's assemblies (the log line `RemoteAPI.DumperVersion` belongs to that step). The first start
+  takes much longer and is silent: the mod cannot speak before MelonLoader has finished.
+- **The mod: one file**, `Mods/NocturneAccess.dll`. Its data (`WayOn.txt`, `AreaPoints.txt`, `ScriptNames.txt`,
+  `TilePuzzles.txt`) is embedded in the DLL, so nothing else has to be copied. It writes `UserData/NocturneAccess.cfg` and
+  `UserData/NocturneAccess/` (explored doors, logs, dumps) by itself.
+- **`nvdaControllerClient.dll`** (64-bit, NV Access, LGPL 2.1) beside `smt3hd.exe`; or `prism.dll` for other readers.
+- The Steam launch option `--melonloader.hideconsole`, or NVDA reads the console.
+
+So the mod itself is already as small as a release can be. The work is in getting MelonLoader and the speech DLL into place
+without sighted help.
+
+## 2. Release format: options
+
+### Option A: the mod alone (one small zip)
+
+- Zip: `Mods/NocturneAccess.dll`, `README.txt` (install steps), `LICENSE`, `THIRD_PARTY_NOTICES.md`, the player's guide.
+- The player installs MelonLoader 0.6.1 and the NVDA client separately, as the README says now.
+- **Pro:** nothing third-party redistributed; tiny; also the right package for updates.
+- **Con:** three downloads and a folder layout to get right, by ear. MelonLoader's GUI installer has not been checked with a
+  screen reader, and it offers newer versions by default (the mod is built and tested against 0.6.1 only).
+
+### Option B: all-in-one zip (recommended for the first release)
+
+- One zip that is extracted straight into the game folder (`steamapps\common\smt3hd`):
+  - MelonLoader 0.6.1 x64, unmodified, exactly as in its official release zip (`version.dll`, the `MelonLoader` folder), with its
+    licence and notice files;
+  - `Mods\NocturneAccess.dll`;
+  - `nvdaControllerClient.dll`, 64-bit, unmodified, from NV Access's controller client package;
+  - a `Nocturne Access` folder with the README, the player's guide, `LICENSE`, `THIRD_PARTY_NOTICES.md` and the licence texts of
+    the two bundled components.
+- Player steps: download, extract into the game folder (overwrite yes), set the launch option, start the game, wait for
+  "Nocturne Access loaded" (the first start is slow).
+- **Licences allow it:** MelonLoader is Apache 2.0 (redistribution with its licence and notices), the NVDA controller client is
+  LGPL 2.1 (an unmodified library may be redistributed with its licence text and a pointer to its source). `THIRD_PARTY_NOTICES.md`
+  already says "if a release ever bundles it, its full license text goes here": that becomes true. Prism stays a separate,
+  optional download (MPL 2.0 would allow bundling too, but it is untested).
+- **Con:** about 10 to 20 MB instead of a few hundred KB; the zip must be rebuilt if MelonLoader is ever changed.
+- Many accessibility mods for Unity games ship this way, because it removes the hardest step for a blind player.
+
+### Option C: an installer program
+
+- Not recommended: an installer needs its own accessibility testing, may trip antivirus software, and adds code to maintain. A
+  zip extracted into the game folder is what screen-reader users of game mods already know.
+
+### Recommendation
+
+**Option B as the main download, Option A as a second file of the same release** (for players who already have MelonLoader, and
+for later updates). Francesco chooses.
+
+## 3. Things to check or decide before packaging
+
+### To verify, offline or on a clean install
+
+- **The console without the launch option:** whether MelonLoader 0.6.1 can hide its console from a file in the game folder (newer
+  MelonLoader versions have a loader configuration file; whether 0.6.1 has one must be read from its own files, not assumed). If it
+  can, the zip ships that setting and the Steam step disappears.
+- **.NET 6:** whether MelonLoader 0.6.1 asks for the runtime, downloads it, or fails silently when it is missing. The README must
+  say exactly what the player hears or sees in that case.
+- **First start:** whether it needs an internet connection (assembly generation), and how long it takes. The README warns of it.
+- **A clean install test:** a second copy of the game folder (or another person's PC) with nothing but the zip, played to the first
+  dialogue. Only this proves the package.
+
+### Release hygiene (code)
+
+- **Debug logging behind one switch, off by default** (decided earlier, memory "debug logging at release"): the navigation trace
+  (`NavProbe`, `Diagnostics = true` today), `GameFlagWatch`, the `[Battle:Data]` lines and `Probes`. A session log is about 1.7 MB
+  today. Ask players for logs with the switch on only when they report a bug. Francesco keeps it on for his own testing.
+- **Fresh-config check:** start with no `NocturneAccess.cfg` and confirm every default is the one a new player should have (way on
+  on, blobber mode on, chase off, Geis gift on, sounds on, debug off).
+- **Version number:** the dev builds count 0.0.x. Proposal: the first release is **1.0.0** (the game is completable), later builds
+  1.0.1 and so on. Francesco chooses; `Core/ModMain.cs` and the csproj change together, and the GitHub tag matches (`v1.0.0`).
+- **Small fix seen in the last log:** the title screen's exit question is spoken "> End the game?"; the ">" should go, as it
+  does for narration since 0.0.137.
+
+### Features still marked untested
+
+To test in a short session before release, or to list as "not yet tested" in the release notes:
+
+- 0.0.213 key remapping in the settings window;
+- 0.0.218 the Doors filter with named-room doors;
+- 0.0.224 Prism (other screen readers): stays "untested, reports welcome", as the README says;
+- 0.0.227's wording ", behind switching blocks";
+- 0.0.232 "Say totals with HP and MP" off; 0.0.233 MP in ally target lines and "MP after actions".
+
+### Other game modes and New Game+
+
+- **New Game+ from the New Cycle save:** the playthrough never ran it. In a new cycle the game unlocks first person itself (flags
+  2208 / 2225), while the mod answers the view flag (2800) in memory: start the New Cycle file and check V, blobber mode and the
+  first area. A short check, since the mod never writes those flags.
+- **New Game and Maniax:** the data was compared offline (README "Game modes"); a start of each to the first save would be
+  enough to say "tested to the first save" in the README.
+
+### Documents
+
+- **README:** an "Installing" section written for the zip (steps only, in the order they are done), the status line, a link to the
+  release; the requirements section kept for Option A.
+- **Player's guide (`docs/USER-GUIDE.md`):** chapters 1 to 8, 10 and 11 still say "To write". Chapters 1 (installing), 2 (first
+  steps) and 11 (when something goes wrong) are the minimum for a release; the rest can follow in updates. Shipped as a text or
+  Markdown file in the zip, and readable on GitHub.
+- **Key help:** F1 on every screen (memory "key help"): the screens without a page yet need at least the mod's keys.
+- **Release notes:** what the mod does (the README's list), what is changed for accessibility (the README section, verbatim),
+  known limits (untested modes and readers), how to report bugs (GitHub issues, with the log from
+  `UserData\NocturneAccess\Logs`).
+- **Copyright check again** before the release (`tools/copyright-check.pl`, as on 26 Nov 2026), and `THIRD_PARTY_NOTICES.md`
+  updated for whatever is bundled.
+
+## 4. Where it is published
+
+- **GitHub Releases** on `Artemis626/nocturne-access`: tag `v1.0.0`, the zip(s) as release assets, the release notes as the
+  description. Players get a stable download link, and every later release keeps its own.
+- **Website:** the Projects page (19) gets a "Download" link and the technical overview (13) its release line, each only with
+  Francesco's go-ahead for that change. His own presentation can come with it or later.
+- Announcements (forums, communities) are Francesco's choice and his to post.
+
+## 5. Proposed order
+
+1. Francesco's choices: format (B plus A?), version number, the tutorial in or out of the first release (`docs/TUTORIAL-PLAN.md`).
+2. Code: debug switch off by default, the ">" fix, fresh-config defaults.
+3. Short test session: untested features above, the New Cycle file, a New Game start.
+4. Documents: README install section, guide chapters 1, 2 and 11, release notes, copyright check, notices.
+5. Package: a script (`tools/package-release.ps1`) that builds Release, copies the DLL and the documents, and zips Option A; for
+   Option B it adds the unmodified MelonLoader 0.6.1 and NVDA client files from a local folder Francesco downloads once (the
+   script never downloads anything by itself).
+6. Clean install test with the zip.
+7. Publish on GitHub Releases, then the website links, on his word.
+
+## 6. Open decisions for Francesco
+
+- Format: all-in-one (B), mod only (A), or both.
+- Bundle the NVDA controller client, or keep it a separate download.
+- Version number of the first release (1.0.0 proposed).
+- Whether the tutorial must be in the first release, or follows in 1.1.
+- Which guide chapters must be written before the release.
