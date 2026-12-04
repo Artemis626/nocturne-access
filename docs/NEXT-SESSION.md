@@ -4,6 +4,8 @@
 
 Written 30 Sep 2026, updated in session 2 after the 0.0.10 test (analysis only), for a fresh chat. Read this first (after `CLAUDE.md`), then `docs/HANDOFF.md` (full project source of truth), `docs/class-index.md` (every verified name and UI path) and `docs/KEYS.md`. `docs/TEXT-HOOKING-HANDOFF.md` holds Francesco's Suikoden Access design notes that the readers follow.
 
+**RESUME (4 Dec 2026, evening): THE GAME IS FINISHED WITH THE MOD.** Francesco beat Kagutsuchi and Lucifer (Chronicle mode, eyes closed) and saved a New Cycle file for New Game+. 0.0.232 verified (way on after Baal to area 25; the summit solved by ear). Two studies wait for his choices: the first downloadable release (`docs/RELEASE-PLAN.md`) and the optional pre-Conception tutorial (`docs/TUTORIAL-PLAN.md`). `docs/HANDOFF.md` last entry.
+
 **RESUME (4 Dec 2026, 15:30): (0.0.233 later: ally targets say HP and MP; "MP after actions" setting, off.) Baal Avatar beaten. 0.0.232 built, untested: way on after Baal (area 24 stairs and drop, area 13 lift up, area 25 second lift; the summit, area 26, not mapped), the "Say totals with HP and MP" setting. Test steps: `docs/HANDOFF.md` last entry.**
 
 **RESUME (3 Dec 2026, 21:00): 0.0.231 built, untested: field 37 area 22 way on (six tiles to the south lift, Baal Avatar; pit maze side content). Test steps: `docs/HANDOFF.md` last entry.**
