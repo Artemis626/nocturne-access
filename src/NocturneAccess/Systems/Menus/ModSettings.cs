@@ -98,7 +98,8 @@ namespace NocturneAccess.Systems.Menus
             Categories.Clear();
             Cat("Speech",
                 Bool(Config.SpeakerEveryPage),
-                Bool(Config.BrailleOutput));
+                Bool(Config.BrailleOutput),
+                Bool(Config.SpeakTotals));
             Cat("Battle",
                 Bool(Config.SpeakHpChanges),
                 Bool(Config.SpeakHpLeft));

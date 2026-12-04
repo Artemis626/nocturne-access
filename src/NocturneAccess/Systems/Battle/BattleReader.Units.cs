@@ -117,7 +117,7 @@ namespace NocturneAccess.Systems.Battle
             if (speakChanges && form < PartySlots && u.Mp != oldMp && (u.Mp > oldMp || (_sideKnown && _sideEnemy)))
             {
                 string mp = u.Mp < oldMp ? $"{DisplayName(u)}: {oldMp - u.Mp} MP drained" : $"{DisplayName(u)}: {u.Mp - oldMp} MP restored";
-                string full = $"{mp}, MP {u.Mp} of {u.MaxMp}.";
+                string full = $"{mp}, {TextUtil.Points("MP", u.Mp, u.MaxMp)}.";
                 SpeechManager.Say((Config.SpeakHpLeft?.Value ?? true) ? full : mp + ".", interrupt: false, force: true);
                 BattleLog.Add(full);
             }
@@ -138,7 +138,7 @@ namespace NocturneAccess.Systems.Battle
                 {
                     what = u.Hp < oldHp ? $"{oldHp - u.Hp} damage" : $"{u.Hp - oldHp} healed";
                 }
-                string text = u.Hp == 0 ? $"{who}: {what}, 0 HP." : $"{who}: {what}, HP {u.Hp} of {u.MaxHp}.";
+                string text = u.Hp == 0 ? $"{who}: {what}, 0 HP." : $"{who}: {what}, {TextUtil.Points("HP", u.Hp, u.MaxHp)}.";
                 // Francesco (3 Oct 2026): the HP left after every hit is too chatty; F8 turns it on and off (Config.SpeakHpLeft,
                 // off by default). A unit brought to 0 still says "0 HP"; the battle log (F5) and F2 / F3 always keep HP.
                 string spoken = u.Hp == 0 || (Config.SpeakHpLeft?.Value ?? true) ? text : $"{who}: {what}.";
@@ -264,7 +264,7 @@ namespace NocturneAccess.Systems.Battle
                 return "";
             datUnitWork_t w = nbMainProcess.nbGetUnitWorkFromFormindex(unit.Form);
             string level = w != null ? $"Level {w.level}. " : "";
-            return $"{level}HP {unit.Hp} of {unit.MaxHp}. MP {unit.Mp} of {unit.MaxMp}.";
+            return $"{level}{TextUtil.Points("HP", unit.Hp, unit.MaxHp)}. {TextUtil.Points("MP", unit.Mp, unit.MaxMp)}.";
         }
     }
 }

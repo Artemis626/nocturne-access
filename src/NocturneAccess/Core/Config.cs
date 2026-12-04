@@ -19,6 +19,7 @@ namespace NocturneAccess.Core
         // Speech
         internal static MelonPreferences_Entry<string> SpeechBackend { get; private set; }
         internal static MelonPreferences_Entry<bool> BrailleOutput { get; private set; }
+        internal static MelonPreferences_Entry<bool> SpeakTotals { get; private set; }
         internal static MelonPreferences_Entry<int> DedupeWindowMs { get; private set; }
 
         // Dialogue
@@ -103,6 +104,9 @@ namespace NocturneAccess.Core
                 "Also send each spoken line to the braille display.");
             DedupeWindowMs = speech.CreateEntry("DedupeWindowMs", 250, "Dedupe window (ms)",
                 "An identical line repeated within this many milliseconds is spoken once. Hotkeys always speak.");
+            // Francesco, 4 Dec 2026: the total after HP and MP is a choice (0.0.232); on by default, as before.
+            SpeakTotals = speech.CreateEntry("SpeakTotals", true, "Say totals with HP and MP",
+                "On: \"HP 38 of 65\" (the total too). Off: \"HP 38\". Battle lines, F2, F3, F5, party lists, the Fountain and the Stats screen.");
 
             MelonPreferences_Category dialogue = MelonPreferences.CreateCategory("NocturneAccess_Dialogue", "Dialogue");
             dialogue.SetFilePath(FilePath, true, false);
@@ -124,8 +128,8 @@ namespace NocturneAccess.Core
                 "Speaks the battle start with the enemies, actions, targets and results, and HP changes. Needs a restart.");
             SpeakHpChanges = battle.CreateEntry("SpeakHpChanges", true, "Speak HP changes",
                 "After each hit or heal, say the unit's HP (from game data).");
-            SpeakHpLeft = battle.CreateEntry("SpeakHpLeft", false, "Speak HP left after actions",
-                "After each hit or heal, also say the HP left (\"Zhen 1: 27 damage, HP 38 of 65.\"); off: \"Zhen 1: 27 damage.\" A unit brought to 0 says \"0 HP\" either way. F8 toggles it in game. F2, F3 and F5 always give HP.");
+            SpeakHpLeft = battle.CreateEntry("SpeakHpLeft", false, "Speak HP and MP left after actions",
+                "After each hit or heal, also say the HP left (\"Zhen 1: 27 damage, HP 38 of 65.\"), and the MP left after MP is restored or drained (\"Rangda: 83 MP restored, MP 233 of 294.\"); off: \"Zhen 1: 27 damage.\" A unit brought to 0 says \"0 HP\" either way. F8 toggles it in game. F2, F3 and F5 always give HP.");
 
             MelonPreferences_Category navigation = MelonPreferences.CreateCategory("NocturneAccess_Navigation", "Navigation");
             navigation.SetFilePath(FilePath, true, false);

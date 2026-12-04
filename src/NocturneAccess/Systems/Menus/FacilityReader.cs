@@ -305,9 +305,9 @@ namespace NocturneAccess.Systems.Menus
                 if (PathsLogged.Add("fountain:" + (row != null ? row.name : "")))
                     Log.Info($"{Tag} Fountain row {(row != null ? row.name : "?")}: {string.Join("; ", names)}.");
                 if (hp.HasValue && max.HasValue)
-                    parts.Add($"HP {hp.Value} of {max.Value}");
+                    parts.Add(TextUtil.Points("HP", hp.Value, max.Value));
                 if (mp.HasValue && mpMax.HasValue)
-                    parts.Add($"MP {mp.Value} of {mpMax.Value}");
+                    parts.Add(TextUtil.Points("MP", mp.Value, mpMax.Value));
                 if (Clock.ElapsedMilliseconds - _feeAt <= DrawnWithinMs && _fee >= 0)
                     parts.Add($"{_fee.ToString(CultureInfo.InvariantCulture)} Macca");
             }

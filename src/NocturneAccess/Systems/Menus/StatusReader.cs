@@ -721,7 +721,7 @@ namespace NocturneAccess.Systems.Menus
         private static void AddPair(List<string> parts, string label, int? now, int? max)
         {
             if (now.HasValue && max.HasValue)
-                parts.Add($"{label} {now.Value} of {max.Value}");
+                parts.Add(TextUtil.Points(label, now.Value, max.Value));
             else if (now.HasValue)
                 parts.Add($"{label} {now.Value}");
         }

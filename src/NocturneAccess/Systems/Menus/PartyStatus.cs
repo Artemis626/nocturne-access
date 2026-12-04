@@ -268,7 +268,7 @@ namespace NocturneAccess.Systems.Menus
                         words.Add("Dead");
                     words.AddRange(WordsFor(w.badstatus));
                     string status = words.Count > 0 ? ", " + string.Join(", ", words) : "";
-                    parts.Add($"{name}: HP {w.hp} of {w.maxhp}, MP {w.mp} of {w.maxmp}{status}.");
+                    parts.Add($"{name}: {TextUtil.Points("HP", w.hp, w.maxhp)}, {TextUtil.Points("MP", w.mp, w.maxmp)}{status}.");
                 }
             }
             catch (Exception ex)

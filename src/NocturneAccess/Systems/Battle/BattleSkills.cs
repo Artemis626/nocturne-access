@@ -76,7 +76,7 @@ namespace NocturneAccess.Systems.Battle
                         continue;
                     }
                     if (n == name)
-                        return $"level {w.level}, HP {w.hp} of {w.maxhp}, MP {w.mp} of {w.maxmp}";
+                        return $"level {w.level}, {TextUtil.Points("HP", w.hp, w.maxhp)}, {TextUtil.Points("MP", w.mp, w.maxmp)}";
                 }
             }
             catch (Exception ex)

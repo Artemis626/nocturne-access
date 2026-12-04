@@ -14,6 +14,10 @@ namespace NocturneAccess.Core
     /// </summary>
     internal static class TextUtil
     {
+        /// <summary>"HP 38 of 65", or "HP 38" when the totals are switched off (Config.SpeakTotals, 0.0.232).</summary>
+        internal static string Points(string label, int now, int max)
+            => Config.SpeakTotals?.Value ?? true ? $"{label} {now} of {max}" : $"{label} {now}";
+
         private const string HiddenPlaceholderText = "あああああ";
         private const string TypewriterTag = "<alpha=#00>";
 

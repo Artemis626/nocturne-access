@@ -129,7 +129,7 @@ namespace NocturneAccess.Systems.Battle
             if (matches.Count != 1)
                 return "";
             Unit u = matches[0];
-            return $"HP {u.Hp} of {u.MaxHp}";
+            return TextUtil.Points("HP", u.Hp, u.MaxHp);
         }
 
         /// <summary>
@@ -221,7 +221,7 @@ namespace NocturneAccess.Systems.Battle
             _lastTargetByBanner = now - _targetCallAt <= TargetWindowMs;
             string race = _targetName == u.Name && _targetRace.Length > 0 ? _targetRace + " " : "";
             Log.Info($"{Tag} Target formindex {form} ({u.Name}){(now - _targetCallAt > TargetWindowMs ? ", no help banner: from the cursor's process" : "")}.");
-            SpeechManager.Say($"{race}{DisplayName(u)}, HP {u.Hp} of {u.MaxHp}{StatusOf(u)}", interrupt: true, force: true);
+            SpeechManager.Say($"{race}{DisplayName(u)}, {TextUtil.Points("HP", u.Hp, u.MaxHp)}{StatusOf(u)}", interrupt: true, force: true);
         }
     }
 }

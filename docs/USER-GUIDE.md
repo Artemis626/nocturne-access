@@ -79,9 +79,10 @@ Every change is saved at once and takes effect straight away. Blobber mode is al
 - **Speech:**
   - Speaker on every page: the speaker's name before every dialogue page; off, only when the speaker changes.
   - Braille output: every spoken line also goes to your braille display.
+  - Say totals with HP and MP: on (default), "HP 38 of 65"; off, only "HP 38". Everywhere the mod says HP or MP: battle lines, F2, F3, F5, party lists, the Fountain, the Stats screen.
 - **Battle:**
   - Speak HP changes: the HP of a unit after each hit or heal.
-  - Speak HP left after actions: also the HP left ("27 damage, HP 38 of 65").
+  - Speak HP and MP left after actions: also the HP left ("27 damage, HP 38 of 65"), and the MP left when MP is restored or drained ("83 MP restored, MP 233 of 294").
 - **Navigation:**
   - Blobber mode: on or off now, and kept for the next start.
   - Falling minigame autopilot: the mod steers the Labyrinth's falling minigame; a direction key still takes over at once.
