@@ -1418,3 +1418,5 @@ Read afterwards: `[Tutorial]` (cut, resumed), `[Name] Button cursor`, `[Difficul
 **5 Dec 2026, night: 0.0.244 (built and pushed, not yet tested).** Francesco: the battle log (F5) is too verbose. F5 never spoke the whole battle: it said the last two side turns with lines (and kept only 8); no `[Battle] Log:` line appears in any archived session, so it was barely used. Now: by default the latest "Player turn" and the latest "Enemy turn" (in the order they came; the battle's opening lines when neither has any); setting "Full battle log" (`Config.BattleLogFull`, Battle, off) gives every turn of the battle (kept up to 400 side turns). The enemy-HP gate of 0.0.243 applies to both.
 
 **Test:** in a battle after a few turns, F5: your last turn and the enemies' last turn only. Shift+F, Battle, Full battle log on: F5 gives the whole battle from the start.
+
+**5 Dec 2026, night: 0.0.245.** Francesco dropped the whole-battle option (confusing, too much output): the setting is now "Longer battle log" (key `BattleLogFull` kept), F5 the last 8 side turns (`KeepRounds` 8 again). Default unchanged: the latest turn of each side.

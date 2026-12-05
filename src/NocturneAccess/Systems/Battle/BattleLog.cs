@@ -13,7 +13,7 @@ namespace NocturneAccess.Systems.Battle
     /// </summary>
     internal static class BattleLog
     {
-        private const int KeepRounds = 400;   // 0.0.244: the whole battle, for the "Full battle log" setting
+        private const int KeepRounds = 8;   // 0.0.245: the "Longer battle log" setting says these, the last 8 side turns (Francesco: no whole-battle log)
 
         private sealed class Round
         {
@@ -56,7 +56,7 @@ namespace NocturneAccess.Systems.Battle
                 return;
             }
             // 0.0.244 (Francesco, 5 Dec 2026): by default the latest turn of each side (the player's and the enemies', in the order
-            // they came, with the battle's opening lines when no turn has any yet); "Full battle log" on: every turn of the battle.
+            // they came, with the battle's opening lines when no turn has any yet); "Longer battle log" on (0.0.245): the last 8 side turns kept.
             List<Round> said;
             if (Config.BattleLogFull?.Value ?? false)
                 said = recent;

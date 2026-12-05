@@ -144,9 +144,10 @@ namespace NocturneAccess.Core
             SpeakEnemyHp = battle.CreateEntry("SpeakEnemyHp", false, "Enemy HP",
                 "Say an enemy's HP when it is picked as a target and in the enemy list (F4). Off: the name and status only. An assist: the game shows no numbers for enemies.");
 
-            // Francesco, 5 Dec 2026: F5 by default gives the latest turn of each side; this gives the whole battle (0.0.244).
-            BattleLogFull = battle.CreateEntry("BattleLogFull", false, "Full battle log",
-                "F5 says every turn of the battle so far. Off: only the latest turn of each side, yours and the enemies'.");
+            // Francesco, 5 Dec 2026: F5 by default gives the latest turn of each side; this gives the last 8 side turns (0.0.245; 0.0.244
+            // gave the whole battle, which he dropped: too much output).
+            BattleLogFull = battle.CreateEntry("BattleLogFull", false, "Longer battle log",
+                "F5 says the last 8 turns of the battle (yours and the enemies', 4 each). Off: only the latest turn of each side.");
 
             MelonPreferences_Category navigation = MelonPreferences.CreateCategory("NocturneAccess_Navigation", "Navigation");
             navigation.SetFilePath(FilePath, true, false);
