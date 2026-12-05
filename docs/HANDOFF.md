@@ -1420,3 +1420,5 @@ Read afterwards: `[Tutorial]` (cut, resumed), `[Name] Button cursor`, `[Difficul
 **Test:** in a battle after a few turns, F5: your last turn and the enemies' last turn only. Shift+F, Battle, Full battle log on: F5 gives the whole battle from the start.
 
 **5 Dec 2026, night: 0.0.245.** Francesco dropped the whole-battle option (confusing, too much output): the setting is now "Longer battle log" (key `BattleLogFull` kept), F5 the last 8 side turns (`KeepRounds` 8 again). Default unchanged: the latest turn of each side.
+
+**5 Dec 2026, night: VERIFIED by Francesco:** 0.0.237 to 0.0.245 (tutorial offered per new game, difficulty heading, opening movie line once per run, tutorial pause line, the summary with F7 pause and resume, Enemy HP and its gates, the battle log modes). Release plan step 1, the tutorial, is done; next: step 2, a general performance check (`docs/RELEASE-PLAN.md`).
