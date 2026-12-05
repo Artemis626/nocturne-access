@@ -117,7 +117,7 @@ namespace NocturneAccess.Systems.Menus
                 if (Tutorial.Running)
                     Add("tutorial", "repeat the tutorial step, twice to skip it");
                 else if (!Tutorial.InOpening)
-                    Add("tutorial", "the tutorial summary");
+                    Add("tutorial", "pause or resume the tutorial summary");
             }
             else if (WhereAmI.GameLoaded)
             {

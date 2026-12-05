@@ -343,3 +343,5 @@ Francesco played half the tutorial on 0.0.235 (`docs/HANDOFF.md`, 09:49 session)
 ## 12. Outside the opening: the summary (0.0.239, Francesco, 5 Dec 2026)
 
 Restart stays as it is in the opening. Anywhere else (Francesco's option 2 of two; option 1 was no restart at all) the tutorial is a spoken, non-interactive summary: the steps rewritten as explanations in ten sections, opened by a line saying it is the incomplete version and that the full one needs the opening of a new game. F7 or the settings row ("Tutorial summary") plays it; any key pauses it, F7 continues.
+
+0.0.240: the summary starts only from the settings row (which closes the window); F7 pauses and resumes it; it is said only in free exploration, and a battle, dialogue or scene holds the cut section until exploring resumes. Both modes say that mod keys follow the player's remapping and game keys are named by their defaults.

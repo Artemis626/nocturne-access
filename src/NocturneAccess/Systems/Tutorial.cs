@@ -524,7 +524,8 @@ namespace NocturneAccess.Systems
         private static List<string> SummarySections() => new List<string>
         {
             "Nocturne Access tutorial, summary version. This is the incomplete version: it only explains. The full, interactive tutorial "
-                + "runs in the opening of a new game. Any key pauses this summary, and " + K("tutorial") + " continues it.",
+                + "runs in the opening of a new game. " + K("tutorial") + " pauses and resumes this summary. The mod's keys are named as "
+                + "you have set them; the game's own keys by their defaults.",
             "Nocturne Access plays best in first person, square by square, like a dungeon crawler: this is blobber mode, on by default. "
                 + "Turn with the left and right arrows, or A and D: each turn says the way you face and what is ahead. "
                 + "V switches between first person and the game's third person; in third person the mod's square-by-square moves "
@@ -552,56 +553,117 @@ namespace NocturneAccess.Systems
                 + $"{K("key help")} says the keys of the screen you are on, in menus and battles too. That's the end of the summary.",
         };
 
-        private static List<string> _summary;
-        private static int _section = -1;       // the section being said, or -1 when none is playing
-        private static int _pausedAt = -1;      // the section a key cut, continued by F7
+        // 0.0.240 (Francesco, 5 Dec 2026): F7 never starts the summary by accident; it is started from the settings row (which closes
+        // the window first), and F7 then pauses and resumes it. Sections are said only in free exploration (the game's movement
+        // routine running, no key held, the mod's last line said); a battle, dialogue box, event or scene that cuts a section only
+        // holds it: the section is said again once free exploration is back. A key the player presses while exploring pauses it
+        // (NVDA stops speech on a key), and F7 resumes.
+        private enum SumState { Off, Waiting, Playing, Cut, Paused }
 
-        /// <summary>Starts the summary, or continues it from a paused section.</summary>
+        private const long SummaryKeyQuietMs = 400;
+        private const long CutSettleMs = 1000;   // a cut becomes a pause only if the player keeps control this long after it
+
+        private static List<string> _summary;
+        private static SumState _sum = SumState.Off;
+        private static int _section;
+        private static long _cutMs;
+        private static bool _cutByGame;
+
+        /// <summary>The settings row: starts the summary from its first section once the player is free to listen.</summary>
         internal static void Summary()
         {
-            int from = _section >= 0 ? _section : _pausedAt >= 0 ? _pausedAt : 0;
             _summary = SummarySections();
-            _pausedAt = -1;
-            Log.Info($"{Tag} Summary from section {from + 1} of {_summary.Count}.");
-            SaySection(from, interrupt: true);
+            _section = 0;
+            _sum = SumState.Waiting;
+            _line = null;
+            Log.Info($"{Tag} Summary started from the settings.");
         }
 
-        private static void SaySection(int i, bool interrupt)
+        /// <summary>F7 outside the opening: pauses a playing summary, resumes a paused or held one.</summary>
+        private static void SummaryKey()
         {
-            _section = i;
-            SayLine(_summary[i], interrupt, () => false);
+            switch (_sum)
+            {
+                case SumState.Playing:
+                case SumState.Cut:
+                    _sum = SumState.Paused;
+                    _line = null;
+                    Log.Info($"{Tag} Summary paused by {K("tutorial")} at section {_section + 1}.");
+                    SpeechManager.Say("Summary paused.", interrupt: true, force: true);
+                    break;
+                case SumState.Paused:
+                case SumState.Waiting:
+                    _sum = SumState.Waiting;
+                    Log.Info($"{Tag} Summary resumed at section {_section + 1}.");
+                    SpeechManager.Say("Summary resumed.", interrupt: true, force: true);
+                    break;
+                default:
+                    SpeechManager.Say("No tutorial summary is playing. The settings' Tutorial category starts it.", interrupt: true, force: true);
+                    break;
+            }
         }
 
-        /// <summary>Every frame while the summary plays: the next section after this one, or a pause when a key cut it.</summary>
+        private static bool SummaryReady(long now)
+            => FieldState.ControlMs >= ControlSettleMs && now - _keyMs >= SummaryKeyQuietMs && !ModSettings.IsOpen && !AutoWalk.Active
+               && !DialogueReader.PageDue && !AnnouncementReader.AnyDue && SpeechManager.MsSinceLastLine >= QuietAfterLineMs;
+
+        /// <summary>Every frame while the summary is on: true while it runs (the opening's tutorial then stays quiet).</summary>
         private static bool TickSummary(long now)
         {
-            if (_section < 0 || _summary == null)
+            if (_sum == SumState.Off || _summary == null)
                 return false;
             WatchKeys(now);
-            Line l = _line;
-            if (l == null)
+            switch (_sum)
             {
-                _section = -1;
-                return true;
+                case SumState.Waiting:
+                    if (SummaryReady(now))
+                    {
+                        _sum = SumState.Playing;
+                        SayLine(_summary[_section], interrupt: false, () => false);
+                    }
+                    break;
+                case SumState.Playing:
+                    Line l = _line;
+                    if (l == null)
+                    {
+                        _sum = SumState.Waiting;
+                        break;
+                    }
+                    if (l.CutPart >= 0)
+                    {
+                        _sum = SumState.Cut;
+                        _cutMs = now;
+                        _cutByGame = FieldState.ControlMs == 0;
+                        break;
+                    }
+                    if (now - l.Ms >= l.Ends[l.Ends.Length - 1] + 600)
+                    {
+                        if (++_section >= _summary.Count)
+                        {
+                            Log.Info($"{Tag} Summary finished.");
+                            _sum = SumState.Off;
+                            _line = null;
+                        }
+                        else
+                            _sum = SumState.Waiting;
+                    }
+                    break;
+                case SumState.Cut:
+                    // The game took control (battle, dialogue, event, scene): hold, the section comes again when exploring.
+                    if (_cutByGame || FieldState.ControlMs == 0)
+                    {
+                        Log.Info($"{Tag} Summary held at section {_section + 1}: the game took control.");
+                        _sum = SumState.Waiting;
+                        _line = null;
+                    }
+                    else if (now - _cutMs >= CutSettleMs)
+                    {
+                        Log.Info($"{Tag} Summary paused by a key at section {_section + 1}.");
+                        _sum = SumState.Paused;
+                        _line = null;
+                    }
+                    break;
             }
-            if (l.CutPart >= 0)
-            {
-                _pausedAt = _section;
-                Log.Info($"{Tag} Summary paused at section {_section + 1}.");
-                _section = -1;
-                _line = null;
-                return true;
-            }
-            if (now - l.Ms < l.Ends[l.Ends.Length - 1] + 600)
-                return true;
-            if (_section + 1 >= _summary.Count)
-            {
-                Log.Info($"{Tag} Summary finished.");
-                _section = -1;
-                _line = null;
-                return true;
-            }
-            SaySection(_section + 1, interrupt: false);
             return true;
         }
 
@@ -728,7 +790,8 @@ namespace NocturneAccess.Systems
             _announced = "";
             Save();
             Log.Info($"{Tag} Started.");
-            SpeechManager.Say($"Tutorial started. {K("tutorial")} repeats a step; pressed twice, it skips the step.", interrupt: true, force: true);
+            SpeechManager.Say($"Tutorial started. {K("tutorial")} repeats a step; pressed twice, it skips the step. "
+                + "The mod's keys are named as you have set them; the game's own keys by their defaults.", interrupt: true, force: true);
         }
 
         /// <summary>A field after the Conception: the tutorial is over for good, finished or not.</summary>
@@ -759,7 +822,7 @@ namespace NocturneAccess.Systems
             bool prologue = gb != null && Prologue(gb.fieldID);
             if (!prologue)
             {
-                Summary();   // 0.0.239: outside the opening, the spoken summary (continued from where a key paused it)
+                SummaryKey();   // 0.0.240: outside the opening F7 only pauses and resumes a summary started from the settings
                 return;
             }
             if (_state == State.Done)

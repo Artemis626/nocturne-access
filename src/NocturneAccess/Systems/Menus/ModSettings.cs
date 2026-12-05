@@ -152,6 +152,7 @@ namespace NocturneAccess.Systems.Menus
                     {
                         if (!Tutorial.InOpening)
                         {
+                            CloseWindow();
                             Tutorial.Summary();
                             return;
                         }
@@ -234,6 +235,13 @@ namespace NocturneAccess.Systems.Menus
             Log.Info($"{Tag} Opened.");
             Tutorial.Event("settings opened");
             SpeechManager.Say($"Mod settings. W and S: move. Enter: open. C: back. {RowLine()}", interrupt: true, force: true);
+        }
+
+        /// <summary>Closes the window from a row's action (0.0.240: "Tutorial summary" closes it, then the summary starts).</summary>
+        internal static void CloseWindow()
+        {
+            if (_open)
+                Close();
         }
 
         private static void Close()
