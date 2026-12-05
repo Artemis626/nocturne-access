@@ -29,7 +29,7 @@ only reader it is tested with. Other readers are an optional extra that Francesc
 
 An optional sound placed at the next corner of the route to the selected point (Page Up / Down), so the player can walk to it
 by ear instead of by spoken directions. Stereo panning first (NAudio or the mod's own `winmm` output), 3D sound (OpenAL Soft
-with HRTF) only if panning is not enough. Direction relative to the camera on the world map and free camera, to the character
+with HRTF) only if panning is not enough. Third person is kept available partly for this: its free 360-degree movement suits a beacon better than grid steps (Francesco, 5 Dec 2026). Direction relative to the camera on the world map and free camera, to the character
 in fixed-camera rooms. A setting, off by default, with a free key (F7 or F8) if Francesco wants one. Never moves the player.
 
 ## 3. Self-installing batch file

@@ -330,3 +330,4 @@ About 20 short moments in all, most reacting to what happens, still skippable wi
   Keys gets "Tutorial" (F7). Config `[NocturneAccess_Tutorial] Offer`, `[NocturneAccess_Keys] Tutorial`.
 - Every line is a draft for Francesco's wording; the test run decides the timing.
 - 0.0.235: a step for V after the turns (Francesco): the game already starts in first person where the camera is free; the step asks for V twice (third person, then back). 14 steps in all.
+- 0.0.235 V step wording (Francesco, 5 Dec): first person + blobber mode is the default and tested mode; third person left for players who may prefer it; no square-by-square compass moves there.

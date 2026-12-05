@@ -158,8 +158,9 @@ namespace NocturneAccess.Systems
             Steps.Add(new Step
             {
                 Id = "v",
-                Line = () => "V switches between first person, where the mod's square-by-square moves and cues work, and the game's third person. "
-                    + "Press V twice: once to try third person, once to come back.",
+                Line = () => "V switches between first person and the game's third person. First person with blobber mode is the mod's default, "
+                    + "and the mode it was tested in. Third person is left available for players who may prefer it, but there the mod's "
+                    + "square-by-square moves along the compass directions do not work. Press V twice: once to try third person, once to come back.",
                 Where = gb => !FieldState.WorldMap(gb) && gb.cammode == 0,
                 Counts = e => e == "view toggled",
                 Need = 2,
