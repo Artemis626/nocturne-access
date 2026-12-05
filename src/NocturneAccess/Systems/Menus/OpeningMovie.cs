@@ -23,6 +23,7 @@ namespace NocturneAccess.Systems.Menus
         private static readonly Stopwatch Clock = Stopwatch.StartNew();
         private static long _nextPoll;
         private static bool _playing;
+        private static bool _said;
         private static int _errors;
 
         internal static void Tick()
@@ -45,8 +46,9 @@ namespace NocturneAccess.Systems.Menus
                 }
                 bool title = !WhereAmI.GameLoaded;
                 Log.Info($"{Tag} Playing (movie {mviManager.PlayingNo}, {(title ? "no save loaded: the opening" : "in a game: not said")}).");
-                if (title)
+                if (title && !_said)
                 {
+                    _said = true;   // 0.0.241: once per run (Francesco: said four times; logo videos 23, 18 and movie 13 twice each count as a start)
                     SpeechManager.Say(Line, interrupt: true, force: true);
                     RepeatBuffer.Record(Line);
                 }

@@ -1404,3 +1404,5 @@ Read afterwards: `[Tutorial]` (cut, resumed), `[Name] Button cursor`, `[Difficul
 - **Interruptions by the game hold, not end, the summary:** sections are said only in free exploration (`FieldState.ControlMs` 1.5 s, 0.4 s with no key, the mod's last line said, no dialogue or prompt due, no walk, settings closed). A section cut while the game takes control (within 1 s of the cut: battle, dialogue box, event, scene) is held and said again once exploring resumes; a key cut with control kept is a pause, F7 resumes. States in `Tutorial` (`SumState` Waiting, Playing, Cut, Paused).
 
 **Test:** later save; Shift+F, Tutorial, "Tutorial summary": the window closes, then the summary. F7: "Summary paused."; F7: "Summary resumed." and the section again. Walk into a battle mid-section: after the battle, back in the field, the section comes again. F7 with nothing playing: the "No tutorial summary is playing" line.
+
+**5 Dec 2026, night: 0.0.241.** The opening movie line was said four times (20:51 session: videos 23, 18, then 13 twice before the menu, each a new VideoPlayer start). Now once per run (`OpeningMovie._said`).
