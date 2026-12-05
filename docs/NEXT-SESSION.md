@@ -1,5 +1,7 @@
 # Nocturne Access: next session handoff
 
+**NEXT (5 Dec 2026, night): new chat for the performance, stability and copyright check (release plan steps 2 and 3), behaviour unchanged. 0.0.245 verified; docs current.**
+
 **Spoiler warning:** this document names places, bosses and events of the game that some players may consider spoilers.
 
 Written 30 Sep 2026, updated in session 2 after the 0.0.10 test (analysis only), for a fresh chat. Read this first (after `CLAUDE.md`), then `docs/HANDOFF.md` (full project source of truth), `docs/class-index.md` (every verified name and UI path) and `docs/KEYS.md`. `docs/TEXT-HOOKING-HANDOFF.md` holds Francesco's Suikoden Access design notes that the readers follow.

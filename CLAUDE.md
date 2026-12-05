@@ -20,6 +20,7 @@ Screen reader accessibility mod for Shin Megami Tensei III Nocturne HD Remaster 
 
 ## Current state (4 Dec 2026: game finished with the mod) and focus
 
+- **NEXT CHAT (5 Dec 2026, night): release plan steps 2 and 3, a general performance, stability and copyright check, with no change to any behaviour.** Step 1 (tutorial) DONE and verified (0.0.234 to 0.0.245). Current build 0.0.245, everything verified, docs current (website page 13 too). Plan: `docs/RELEASE-PLAN.md` steps 2 and 3; method of the last pass: `docs/HANDOFF.md` 0.0.113 entry; copyright tools: `tools/copyright-check.pl`, `docs/PUBLIC-RELEASE-PLAN.md` sections 1 and 2. Back up saves first (`bash tools/backup-saves.sh before-perf-check`, game closed).
 - **21 Nov 2026: first formal publication on Francesco's website done** (his go-ahead): letsaccessit.wordpress.com/projects/ (page 19) and /projects/nocturne-access-technical-overview/ (page 13, content = `docs/TECHNICAL-OVERVIEW.md`, 0.0.179) are live; the menu (wp_navigation id 4) has About and Projects. Next on the site: his own presentation, published as he writes it. Game state: next bullet.
 
 - **RESUME HERE (5 Dec 2026, night): 0.0.237 to 0.0.245 VERIFIED by Francesco (tutorial, summary, opening movie line, Enemy HP, battle log modes). Release plan step 1 done; next: step 2, a general performance check (`docs/RELEASE-PLAN.md`).**
