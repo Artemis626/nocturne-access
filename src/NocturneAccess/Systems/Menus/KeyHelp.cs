@@ -116,6 +116,8 @@ namespace NocturneAccess.Systems.Menus
                 Add("mod settings", "mod settings");
                 if (Tutorial.Running)
                     Add("tutorial", "repeat the tutorial step, twice to skip it");
+                else if (!Tutorial.InOpening)
+                    Add("tutorial", "the tutorial summary");
             }
             else if (WhereAmI.GameLoaded)
             {

@@ -97,7 +97,7 @@ Every change is saved at once and takes effect straight away. Blobber mode is al
 - **Sound library:** every sound the mod makes, named by what it means: "Wall bump: you walked into a wall", "Door: a door can be gone through from here", "Fixed camera room: entering", "Free camera: back from a fixed camera room", "Way on available in this area", and the rarer ones. Enter plays the sound, even when it is switched off under Sounds.
 - **Tutorial:**
   - Offer the tutorial: on, a new game offers the tutorial before the Conception (F7 starts it); off, it is never offered.
-  - Restart tutorial: Enter, and the tutorial is offered again in the next new game, from the start.
+  - Restart tutorial (in the opening of a new game): Enter, and the tutorial is offered again there, from the start. Anywhere else this row is "Tutorial summary": Enter plays a spoken summary of the tutorial (any key pauses it, F7 continues it; F7 also starts it).
 
 ### Keys
 

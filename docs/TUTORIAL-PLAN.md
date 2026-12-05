@@ -339,3 +339,7 @@ Francesco played half the tutorial on 0.0.235 (`docs/HANDOFF.md`, 09:49 session)
 - **When it speaks:** only after the game has given the player control for 1.5 s (the offer 3 s): `FieldState.ControlMs`, the movement routine running. Scenes, the train announcements, phone messages and dialogue boxes no longer let a line through. Also 1 s after any key held and 0.9 s after an event the tutorial heard, so the mod's own answer (a turn's facing) goes first.
 - **Cut lines:** NVDA stops all speech on a key press (volume keys too) and gives no feedback the mod can use (speech marks tested, none reported). A cut is inferred from a key going down or another interrupting line while the line is likely still spoken; the line resumes from that sentence when the player is quiet, while its step has not moved on, at most twice.
 - Outside the tutorial: the difficulty screen opens with "Choose a difficulty." and the name entry's four image buttons are spoken.
+
+## 12. Outside the opening: the summary (0.0.239, Francesco, 5 Dec 2026)
+
+Restart stays as it is in the opening. Anywhere else (Francesco's option 2 of two; option 1 was no restart at all) the tutorial is a spoken, non-interactive summary: the steps rewritten as explanations in ten sections, opened by a line saying it is the incomplete version and that the full one needs the opening of a new game. F7 or the settings row ("Tutorial summary") plays it; any key pauses it, F7 continues.

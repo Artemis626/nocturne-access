@@ -52,9 +52,10 @@ namespace NocturneAccess.Systems.Menus
             public bool ResetKeys;                            // the "Reset all keys" row
             public Action Act;                                // a row that does something on Enter (0.0.234: a sound of the library, the tutorial restart)
             public string ActName = "";
+            public Func<string> ActNameOf;                    // a row whose name follows the game (0.0.239: the tutorial row)
             public string Note = "";          // said after a change ("Takes effect at the next start.")
             public Action<bool> Changed;      // what the game needs besides the new value (routes: cancel a journey)
-            public string Label => ResetKeys ? "Reset all keys" : Act != null ? ActName : KeyEntry != null ? KeyName
+            public string Label => ResetKeys ? "Reset all keys" : Act != null ? (ActNameOf?.Invoke() ?? ActName) : KeyEntry != null ? KeyName
                 : string.IsNullOrEmpty(Entry.DisplayName) ? Entry.Identifier : Entry.DisplayName;
             public string Value => ResetKeys || Act != null ? "" : KeyEntry != null ? Hotkeys.Spoken(KeyEntry.Value) : Entry.Value ? "On" : "Off";
             public string Line => Value.Length > 0 ? $"{Label}, {Value}" : Label;
@@ -141,11 +142,23 @@ namespace NocturneAccess.Systems.Menus
             // 0.0.234: the tutorial before the Conception (docs/TUTORIAL-PLAN.md).
             Cat("Tutorial",
                 Bool(Config.TutorialOffer, changed: Tutorial.OfferChanged),
-                Do("Restart tutorial", () =>
+                // 0.0.239 (Francesco, 5 Dec 2026): in the opening the row restarts the interactive tutorial; anywhere else it plays the
+                // spoken summary, since the opening's places cannot be reached again outside a new game.
+                new Item
                 {
-                    Tutorial.Restart();
-                    SpeechManager.Say("Tutorial restarted: it is offered again in a new game, before the Conception.", interrupt: true, force: true);
-                }));
+                    ActName = "Restart tutorial",
+                    ActNameOf = () => Tutorial.InOpening ? "Restart tutorial" : "Tutorial summary",
+                    Act = () =>
+                    {
+                        if (!Tutorial.InOpening)
+                        {
+                            Tutorial.Summary();
+                            return;
+                        }
+                        Tutorial.Restart();
+                        SpeechManager.Say("Tutorial restarted: it is offered again here.", interrupt: true, force: true);
+                    },
+                });
             // 0.0.213: the player's keys, remapped here (debug keys stay in the cfg file only).
             Cat("Keys",
                 KeyRow(Config.KeyHelp, "Key help"),

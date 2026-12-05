@@ -333,6 +333,8 @@ namespace NocturneAccess.Systems
                 events = Events.ToList();
                 Events.Clear();
             }
+            if (TickSummary(now))
+                return;
             if (gb == null)
                 return;
 
@@ -504,6 +506,105 @@ namespace NocturneAccess.Systems
             return true;
         }
 
+        // ---- The spoken summary, outside the opening ----
+
+        /// <summary>The player is in the opening (fields 11, 1, 14): the interactive tutorial's places.</summary>
+        internal static bool InOpening
+        {
+            get
+            {
+                fldGlobalWork_t gb = fldGlobal.fldGb;
+                return gb != null && Prologue(gb.fieldID);
+            }
+        }
+
+        // 0.0.239 (Francesco, 5 Dec 2026): outside the opening, restarting gave a tutorial that could never run (its places cannot be
+        // reached again but in a new game). There it is a non-interactive summary instead, the steps rewritten as explanations, said
+        // section by section. Any key cuts a section (NVDA stops speech on a key): it pauses, and F7 continues from that section.
+        private static List<string> SummarySections() => new List<string>
+        {
+            "Nocturne Access tutorial, summary version. This is the incomplete version: it only explains. The full, interactive tutorial "
+                + "runs in the opening of a new game. Any key pauses this summary, and " + K("tutorial") + " continues it.",
+            "Nocturne Access plays best in first person, square by square, like a dungeon crawler: this is blobber mode, on by default. "
+                + "Turn with the left and right arrows, or A and D: each turn says the way you face and what is ahead. "
+                + "V switches between first person and the game's third person; in third person the mod's square-by-square moves "
+                + "along the compass directions do not work.",
+            $"{K("repeat")} repeats the last thing the mod said. {K("where am I")} says where you are, which way you face, "
+                + "and the nearest thing around you.",
+            $"{K("next point of interest")} and {K("previous point of interest")} go through the things around you: doors, people, items. "
+                + $"This is the Pages list. {K("next point of interest filter")} and {K("previous point of interest filter")} filter it: "
+                + "only doors, only people, and so on.",
+            $"{K("directions to point of interest")} names the point you chose, and tells you how to walk there yourself. "
+                + $"{K("walk to point of interest")} walks there for you; any movement key stops the walk. At a person, the walk stops "
+                + "at the game's prompt and leaves Enter to you.",
+            $"{K("party status")} says your HP and MP, also outside battle. In first person, {K("centre on the square")} puts you back "
+                + "in the middle of your square, and says what is around you.",
+            $"{K("way on")} is the way on: in the hardest dungeons it names the way forward, and its sound plays when an area has one. "
+                + "It is optional, nearly every area that has one comes from about halfway through the game, and it can be switched "
+                + "off in the settings, Navigation, Way on.",
+            "Some rooms have a fixed camera: the game holds the view, the keys move by the screen, up is away from the camera, and "
+                + $"{K("directions to point of interest")} gives up, down, left and right. A swish and a low note mark the way into such "
+                + "a room, a higher note the way back. The overworld map is seen from above: the arrow keys move north, south, east "
+                + "and west, and the Pages list holds the entrances.",
+            "A thud means you walked into a wall. A knock means a door can be gone through from where you stand. Doors you have "
+                + "been through are called explored in the Pages list.",
+            $"{K("mod settings")} opens the mod's settings. Its Sound library plays every sound the mod makes, with its meaning. "
+                + $"{K("key help")} says the keys of the screen you are on, in menus and battles too. That's the end of the summary.",
+        };
+
+        private static List<string> _summary;
+        private static int _section = -1;       // the section being said, or -1 when none is playing
+        private static int _pausedAt = -1;      // the section a key cut, continued by F7
+
+        /// <summary>Starts the summary, or continues it from a paused section.</summary>
+        internal static void Summary()
+        {
+            int from = _section >= 0 ? _section : _pausedAt >= 0 ? _pausedAt : 0;
+            _summary = SummarySections();
+            _pausedAt = -1;
+            Log.Info($"{Tag} Summary from section {from + 1} of {_summary.Count}.");
+            SaySection(from, interrupt: true);
+        }
+
+        private static void SaySection(int i, bool interrupt)
+        {
+            _section = i;
+            SayLine(_summary[i], interrupt, () => false);
+        }
+
+        /// <summary>Every frame while the summary plays: the next section after this one, or a pause when a key cut it.</summary>
+        private static bool TickSummary(long now)
+        {
+            if (_section < 0 || _summary == null)
+                return false;
+            WatchKeys(now);
+            Line l = _line;
+            if (l == null)
+            {
+                _section = -1;
+                return true;
+            }
+            if (l.CutPart >= 0)
+            {
+                _pausedAt = _section;
+                Log.Info($"{Tag} Summary paused at section {_section + 1}.");
+                _section = -1;
+                _line = null;
+                return true;
+            }
+            if (now - l.Ms < l.Ends[l.Ends.Length - 1] + 600)
+                return true;
+            if (_section + 1 >= _summary.Count)
+            {
+                Log.Info($"{Tag} Summary finished.");
+                _section = -1;
+                _line = null;
+                return true;
+            }
+            SaySection(_section + 1, interrupt: false);
+            return true;
+        }
+
         // ---- Lines that survive a cut ----
 
         /// <summary>A step's line: resumed after a cut only while that step is still current and nothing counted for it since.</summary>
@@ -658,7 +759,7 @@ namespace NocturneAccess.Systems
             bool prologue = gb != null && Prologue(gb.fieldID);
             if (!prologue)
             {
-                SpeechManager.Say("The tutorial runs only in a new game, before the Conception. The settings' Tutorial category can restart it.", interrupt: true, force: true);
+                Summary();   // 0.0.239: outside the opening, the spoken summary (continued from where a key paused it)
                 return;
             }
             if (_state == State.Done)
