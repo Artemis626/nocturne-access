@@ -32,6 +32,14 @@ namespace NocturneAccess.Speech
         private static bool _cancelRequested;
         private static bool _rejectionReported;
 
+        private static int _interrupts;
+
+        /// <summary>Lines queued with interrupt since start (0.0.236: the tutorial knows one of them cut its own line).</summary>
+        internal static int InterruptCount
+        {
+            get { lock (Gate) return _interrupts; }
+        }
+
         private static string _lastText;
         private static long _lastTimeMs;
 
@@ -96,6 +104,7 @@ namespace NocturneAccess.Speech
                 {
                     Pending.Clear();
                     _cancelRequested = true;
+                    _interrupts++;
                 }
                 // A screen reader that stops taking lines must not make the queue grow without end: the oldest go first.
                 while (Pending.Count >= MaxPending)

@@ -81,8 +81,7 @@ namespace NocturneAccess.Systems.Menus
         private static bool _confirmSpoken;
         private static long _confirmAt;
         private static bool _confirmWasVisible;
-        private static long _lastBlink;
-        private static string _buttonData = "";
+        private static int _button = -1;
 
         /// <summary>The confirmation summary is written but not spoken yet: its Yes/No waits behind it.</summary>
         internal static bool ConfirmDue => _confirmPending && Clock.ElapsedMilliseconds - _confirmAt < SpeechOrder.MaxHoldMs;
@@ -173,6 +172,7 @@ namespace NocturneAccess.Systems.Menus
             _cursorComponent = null;
             _cursorText = "";
             _cursorAnnounced = false;
+            _button = -1;
             _mode = -1;
             _confirmPending = false;
             _confirmSpoken = false;
@@ -184,7 +184,6 @@ namespace NocturneAccess.Systems.Menus
             if (!raw.Contains(Cursor))
                 return;
             Opened();
-            _lastBlink = Clock.ElapsedMilliseconds;
             string text = TextUtil.Clean(raw);
             if (text.Length == 0)
                 return;
@@ -206,6 +205,7 @@ namespace NocturneAccess.Systems.Menus
             long now = Clock.ElapsedMilliseconds;
             try
             {
+                PollButtons();
                 if (_pendingCursor != null && now - _pendingCursorAt >= SettleMs)
                     AnnounceCursor(now);
 
@@ -214,7 +214,6 @@ namespace NocturneAccess.Systems.Menus
                     _lastLetterPoll = now;
                     PollLetters(now);
                     PollMode(now);
-                    LogButtonData(now);
                     bool confirmVisible = UiUtil.IsVisible(_confirmTitle);
                     if (confirmVisible && !_confirmWasVisible && !_confirmPending && !_confirmSpoken)
                     {
@@ -283,40 +282,41 @@ namespace NocturneAccess.Systems.Menus
         }
 
         /// <summary>
-        /// Diagnostic for the control buttons (forward, back, delete, done): image buttons that write no text
-        /// (22:05 session). Logs the name-entry data whenever it changes, to find which value says which button
-        /// has the cursor: funccursorPos, box_num, letter_num, cursor_str of Nme_Draw_EFGIS (the Western
-        /// variant) and Nme_Draw, each button's active state and scale, and whether the letter grid still
-        /// blinks (it should stop while a button has the cursor). All names: proxy Nme_Draw, Nme_Draw_EFGIS.
+        /// The four image buttons right of the letter grid (0.0.236; Francesco, 5 Dec 2026: silent, and the screen needs them).
+        /// They write no text (22:05 session), so the cursor comes from the game's own data, read offline in
+        /// Nme_Draw_EFGIS.nmeDrawFuncIcon (RVA 0x10D5C50): while GBWK.FuncFlag is set and GBWK.CfmFlag is not, it lights the button
+        /// at cmpMisc.cmpGetCursorIndex(GBWK.FuncCursor) (CursorPos.Index + Shift): 0 namelist_buttonAnim_r (forward), 1 _l (back),
+        /// 2 _del (delete), 3 _end (done). The game has no words for them but the button guide's "Done" (GUIDE_L0034): the rest are
+        /// the mod's words (drafts for Francesco).
         /// </summary>
-        private static void LogButtonData(long now)
-        {
-            string data;
-            try
-            {
-                data = $"blink {(now - _lastBlink < 300 ? "yes" : "no")}; "
-                     + $"EFGIS func {Nme_Draw_EFGIS.funccursorPos} box {Nme_Draw_EFGIS.box_num} letter {Nme_Draw_EFGIS.letter_num} str \"{Nme_Draw_EFGIS.cursor_str}\" "
-                     + $"right {Button(Nme_Draw_EFGIS.namelist_rightbutton)} left {Button(Nme_Draw_EFGIS.namelist_leftbutton)} "
-                     + $"delete {Button(Nme_Draw_EFGIS.namelist_deletebutton)} end {Button(Nme_Draw_EFGIS.namelist_endbutton)} "
-                     + $"func image {Button(Nme_Draw_EFGIS.functionImage)}; "
-                     + $"Draw func {Nme_Draw.funccursorPos} box {Nme_Draw.box_num} letter {Nme_Draw.letter_num} str \"{Nme_Draw.cursor_str}\"";
-            }
-            catch (Exception ex)
-            {
-                data = "error " + ex.Message;
-            }
-            if (data == _buttonData)
-                return;
-            _buttonData = data;
-            Log.Info($"{Tag} Data: {data}");
-        }
+        private static readonly string[] ButtonWords = { "Cursor forward button", "Cursor back button", "Delete button", "Done button" };
 
-        private static string Button(UnityEngine.GameObject obj)
+        private static void PollButtons()
         {
-            if (obj == null)
-                return "none";
-            UnityEngine.Transform t = obj.transform;
-            return $"({(obj.activeInHierarchy ? "on" : "off")} scale {t.localScale.x:0.00} at {t.position.x:0},{t.position.y:0})";
+            int button = -1;
+            Il2Cppname_H.nmeData_t gb = Nme_Draw_EFGIS.GBWK;
+            if (gb != null && gb.FuncFlag != 0 && gb.CfmFlag == 0)
+            {
+                Il2Cppcamp_H.cmpCursorPos_t pos = gb.FuncCursor?.CursorPos;
+                if (pos != null)
+                    button = pos.Index + pos.Shift;
+            }
+            if (button == _button)
+                return;
+            int was = _button;
+            _button = button;
+            if (button < 0)
+            {
+                // Back on the letter grid: its next blink is said even on the letter left before.
+                _cursorComponent = null;
+                _cursorText = "";
+                Log.Info($"{Tag} Button cursor left (was {was}).");
+                return;
+            }
+            string word = button < ButtonWords.Length ? ButtonWords[button] : $"Button {button + 1}";
+            Log.Info($"{Tag} Button cursor {button}: {word}.");
+            _pendingCursor = null;
+            Say(word, interrupt: true);
         }
 
         /// <summary>Reads the known typed-letter components: a new letter is echoed, a vanished one said as deleted.</summary>

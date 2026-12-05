@@ -18,7 +18,8 @@ namespace NocturneAccess.Systems.Menus
     /// Reading: while titlemode/titlemodeselect is shown, the note's text and the cursor are polled; on a change the level is named
     /// by the description the game shows for it, matched to its localization lines (ETC_EN TSELHELP_L0000 the standard level =
     /// NORMAL L0020, L0001 = HARD L0021, L0009 a very forgiving level = MERCIFUL L0019; checked in game data 5 Dec 2026), then the
-    /// description is said. Never a mod word but the screen heading "DIFFICULTY" (the game's own Config row name, CONFIG_L0013).
+    /// description is said. On opening the line starts "Choose a difficulty." (Francesco's words, 5 Dec 2026: the level alone gave
+    /// no context; the game's heading CONFIG_L0013 was planned there but never resolved in game).
     /// Cursor and note values are logged, so the first run in game confirms the mapping.
     /// </summary>
     internal static class DifficultyReader
@@ -84,10 +85,7 @@ namespace NocturneAccess.Systems.Menus
             Log.Info($"{Tag} Cursor {cursor}, level \"{name}\", note \"{note}\".");
             string line = (name.Length > 0 ? name + ". " : "") + note;
             if (opening)
-            {
-                string heading = Localized("CONFIG_L0013");
-                line = (heading.Length > 0 ? heading + ". " : "") + line;
-            }
+                line = "Choose a difficulty. " + line;   // Francesco, 5 Dec 2026: context before the level, once per opening
             SpeechManager.Say(line, interrupt: true, force: true);
             RepeatBuffer.Record(line);
         }

@@ -4,6 +4,8 @@
 
 Written 30 Sep 2026, updated in session 2 after the 0.0.10 test (analysis only), for a fresh chat. Read this first (after `CLAUDE.md`), then `docs/HANDOFF.md` (full project source of truth), `docs/class-index.md` (every verified name and UI path) and `docs/KEYS.md`. `docs/TEXT-HOOKING-HANDOFF.md` holds Francesco's Suikoden Access design notes that the readers follow.
 
+**RESUME (5 Dec 2026, afternoon): 0.0.236 built, untested: his six tutorial points and the difficulty line fixed (name entry image buttons spoken from `Nme_Draw_EFGIS.GBWK.FuncCursor`; tutorial waits for real control, `FieldState.ControlMs`, and for quiet; cut lines resume). Test steps: `docs/HANDOFF.md` last entry.**
+
 **RESUME (5 Dec 2026, later): Francesco played half the tutorial (0.0.235): many issues, his list comes after the compact; read the newest logs ([Tutorial], [Difficulty]) first. `docs/HANDOFF.md` last entry.**
 
 **RESUME (5 Dec 2026): 0.0.234 built, untested: the tutorial (`Systems/Tutorial.cs`), the Sound library and Tutorial categories in the settings window, the difficulty screen read (`DifficultyReader`). Francesco tests on a Chronicle new game; test steps in `docs/HANDOFF.md` last entry.**

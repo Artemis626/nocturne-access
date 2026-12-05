@@ -331,3 +331,11 @@ About 20 short moments in all, most reacting to what happens, still skippable wi
 - Every line is a draft for Francesco's wording; the test run decides the timing.
 - 0.0.235: a step for V after the turns (Francesco): the game already starts in first person where the camera is free; the step asks for V twice (third person, then back). 14 steps in all.
 - 0.0.235 V step wording (Francesco, 5 Dec): first person + blobber mode is the default and tested mode; third person left for players who may prefer it; no square-by-square compass moves there.
+
+## 11. First test and fixes: 0.0.236 (5 Dec 2026, untested)
+
+Francesco played half the tutorial on 0.0.235 (`docs/HANDOFF.md`, 09:49 session). Fixed:
+
+- **When it speaks:** only after the game has given the player control for 1.5 s (the offer 3 s): `FieldState.ControlMs`, the movement routine running. Scenes, the train announcements, phone messages and dialogue boxes no longer let a line through. Also 1 s after any key held and 0.9 s after an event the tutorial heard, so the mod's own answer (a turn's facing) goes first.
+- **Cut lines:** NVDA stops all speech on a key press (volume keys too) and gives no feedback the mod can use (speech marks tested, none reported). A cut is inferred from a key going down or another interrupting line while the line is likely still spoken; the line resumes from that sentence when the player is quiet, while its step has not moved on, at most twice.
+- Outside the tutorial: the difficulty screen opens with "Choose a difficulty." and the name entry's four image buttons are spoken.

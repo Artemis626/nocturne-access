@@ -42,6 +42,24 @@ namespace NocturneAccess.Systems
         private const long DoublePressMs = 700;
         private const long TalkAfterWalkMs = 30000, TalkAfterEnterMs = 4000;
 
+        // 0.0.236 (Francesco's test of 5 Dec 2026, session 09:49): the offer came during the opening train's announcements, before the
+        // player could move, and a step was said over the station staff's dialogue box. The game's movement routine is the sign of
+        // control (FieldState.ControlMs): no line before the player has had it this long, the offer a little longer.
+        private const long ControlSettleMs = 1500;
+        private const long OfferControlMs = 3000;
+        // No line while the player presses keys, nor right after an event the tutorial heard: the mod's own line about that action
+        // (a turn's "North, open ahead.") is queued in the same frame and would cut the step's line (the V step was never heard).
+        private const long KeyQuietMs = 1000;
+        private const long EventQuietMs = 900;
+
+        // Cut lines (Francesco: "any interaction through NVDA cut it, even the Windows volume"). NVDA cancels all speech on a key
+        // press, and its speech marks did not report back on this machine (NVDA 2026.3.2, tested 5 Dec 2026), so the cut is
+        // inferred: a key going down (read from Windows, volume keys included) or a later interrupting line of the mod, while the
+        // line is likely still being spoken (an estimate from its length). A cut line resumes from the sentence it was in, once the
+        // player is quiet again, while its step has not moved on; at most twice.
+        private const long LineStartMs = 400, MsPerChar = 55, KeyGraceMs = 200;
+        private const int MaxResumes = 2;
+
         private enum State { None, Offered, Running, Done }
 
         private sealed class Step
@@ -62,7 +80,25 @@ namespace NocturneAccess.Systems
             public long SoundMs = -1;           // when the sound was played; the text waits SoundGapMs after it
         }
 
+        /// <summary>The tutorial's last line, kept to resume it if something cut it.</summary>
+        private sealed class Line
+        {
+            public string[] Parts;
+            public long[] Ends;                 // estimated end of each part, from the moment the line was queued
+            public long Ms;
+            public int Interrupts;              // SpeechManager.InterruptCount right after it was queued
+            public int Resumes;
+            public int CutPart = -1;
+            public Func<bool> StillNeeded;
+        }
+
         private const long SoundGapMs = 800;
+        private static Line _line;
+        private static long _keyMs = long.MinValue / 2, _eventMs = long.MinValue / 2;
+        private static readonly bool[] KeyWasDown = new bool[256];
+
+        [System.Runtime.InteropServices.DllImport("user32.dll")]
+        private static extern short GetAsyncKeyState(int vKey);
         private static readonly Stopwatch Clock = Stopwatch.StartNew();
         private static readonly List<Step> Steps = new List<Step>();
         private static readonly HashSet<string> Done = new HashSet<string>();
@@ -335,6 +371,9 @@ namespace NocturneAccess.Systems
                 _activityMs = now;
             }
 
+            if (_state != State.Done || _line != null)
+                WatchKeys(now);
+
             if (_state != State.Running)
             {
                 Offer(gb, now);
@@ -344,6 +383,7 @@ namespace NocturneAccess.Systems
             foreach (string e in events)
             {
                 _activityMs = now;
+                _eventMs = now;
                 string reaction = Reaction(e, gb);
                 if (reaction != null)
                     Queue.Enqueue(new Pending { Text = reaction });
@@ -367,6 +407,8 @@ namespace NocturneAccess.Systems
 
             if (!Ready(now))
                 return;
+            if (Resume())
+                return;
             if (Deliver(now))
                 return;
 
@@ -388,14 +430,14 @@ namespace NocturneAccess.Systems
                 _hinted = false;
                 _activityMs = now;
                 Log.Info($"{Tag} Step {current.Id}.");
-                SpeechManager.Say(current.Line());
+                SayStep(current, interrupt: false);
                 return;
             }
             if (!_hinted && now - _activityMs > IdleHintMs)
             {
                 _hinted = true;
                 Log.Info($"{Tag} Step {current.Id}: idle, said again.");
-                SpeechManager.Say(current.Line());
+                SayStep(current, interrupt: false);
             }
         }
 
@@ -423,7 +465,8 @@ namespace NocturneAccess.Systems
 
         /// <summary>The player has control, no scene or prompt is due, and the mod's own line about the last action has gone first.</summary>
         private static bool Ready(long now)
-            => FieldState.IsExploring && now - _changedMs >= SettleMs
+            => FieldState.IsExploring && FieldState.ControlMs >= ControlSettleMs && now - _changedMs >= SettleMs
+               && now - _keyMs >= KeyQuietMs && now - _eventMs >= EventQuietMs
                && !DialogueReader.PageDue && !DialogueReader.SpokeWithin(QuietAfterDialogueMs) && !AnnouncementReader.AnyDue
                && !ModSettings.IsOpen && !AutoWalk.Active && SpeechManager.MsSinceLastLine >= QuietAfterLineMs;
 
@@ -445,7 +488,99 @@ namespace NocturneAccess.Systems
                 return true;
             Queue.Dequeue();
             Log.Info($"{Tag} Said: {p.Text}");
-            SpeechManager.Say(p.Text);
+            SayLine(p.Text, interrupt: false, () => true);
+            return true;
+        }
+
+        // ---- Lines that survive a cut ----
+
+        /// <summary>A step's line: resumed after a cut only while that step is still current and nothing counted for it since.</summary>
+        private static void SayStep(Step s, bool interrupt)
+        {
+            Counts.TryGetValue(s.Id, out int at);
+            SayLine(s.Line(), interrupt, () =>
+            {
+                Counts.TryGetValue(s.Id, out int n);
+                return _state == State.Running && !Done.Contains(s.Id) && _announced == s.Id && n == at;
+            });
+        }
+
+        private static void SayLine(string text, bool interrupt, Func<bool> stillNeeded, int resumes = 0)
+        {
+            string[] parts = System.Text.RegularExpressions.Regex.Split(text.Trim(), @"(?<=[.!?:])\s+");
+            var ends = new long[parts.Length];
+            long t = LineStartMs;
+            for (int i = 0; i < parts.Length; i++)
+            {
+                t += parts[i].Length * MsPerChar;
+                ends[i] = t;
+            }
+            SpeechManager.Say(text, interrupt, force: true);
+            _line = new Line
+            {
+                Parts = parts,
+                Ends = ends,
+                Ms = Clock.ElapsedMilliseconds,
+                Interrupts = SpeechManager.InterruptCount,
+                Resumes = resumes,
+                StillNeeded = stillNeeded,
+            };
+        }
+
+        /// <summary>
+        /// Every frame: any key held (the tutorial waits for quiet) and keys going down while the last line is likely still spoken
+        /// (a cut). Windows' own key state, so keys the game never sees count too (volume, other windows). Modifiers alone, and
+        /// NVDA's own modifier keys (Insert, Caps Lock), cancel no speech and are left out.
+        /// </summary>
+        private static void WatchKeys(long now)
+        {
+            bool pressed = false, held = false;
+            for (int vk = 0x08; vk <= 0xFE; vk++)
+            {
+                if ((vk >= 0x10 && vk <= 0x12) || vk == 0x14 || vk == 0x2D || (vk >= 0x5B && vk <= 0x5C) || (vk >= 0xA0 && vk <= 0xA5))
+                    continue;
+                bool down = (GetAsyncKeyState(vk) & 0x8000) != 0;
+                if (down)
+                {
+                    held = true;
+                    if (!KeyWasDown[vk])
+                        pressed = true;
+                }
+                KeyWasDown[vk] = down;
+            }
+            if (held)
+                _keyMs = now;
+
+            Line l = _line;
+            if (l == null || l.CutPart >= 0)
+                return;
+            long t = now - l.Ms;
+            if (t >= l.Ends[l.Ends.Length - 1])
+                return;   // likely spoken in full
+            string by = pressed && t >= KeyGraceMs ? "a key" : SpeechManager.InterruptCount != l.Interrupts ? "another line" : null;
+            if (by == null)
+                return;
+            int part = 0;
+            while (part < l.Ends.Length - 1 && t >= l.Ends[part])
+                part++;
+            l.CutPart = part;
+            Log.Info($"{Tag} Line cut by {by} {t} ms in, at part {part + 1} of {l.Parts.Length}.");
+        }
+
+        /// <summary>A cut line, said again from the part it was in once the player is quiet; true when it was.</summary>
+        private static bool Resume()
+        {
+            Line l = _line;
+            if (l == null || l.CutPart < 0)
+                return false;
+            if (l.Resumes >= MaxResumes || !l.StillNeeded())
+            {
+                _line = null;
+                return false;
+            }
+            string rest = string.Join(" ", l.Parts.Skip(l.CutPart));
+            Log.Info($"{Tag} Resumed from part {l.CutPart + 1} (resume {l.Resumes + 1}).");
+            SayLine(rest, interrupt: false, l.StillNeeded, l.Resumes + 1);
             return true;
         }
 
@@ -458,7 +593,7 @@ namespace NocturneAccess.Systems
             // Once per place: at the first free moment in the session, then once more on reaching another field.
             if (_offersThisSession == 1 && _field == _offerField)
                 return;
-            if (!Ready(now) || now - _changedMs < SettleMs + 1000)
+            if (!Ready(now) || now - _changedMs < SettleMs + 1000 || FieldState.ControlMs < OfferControlMs)
                 return;
             _offersThisSession++;
             _offerField = _field;
@@ -468,7 +603,8 @@ namespace NocturneAccess.Systems
                 Save();
             }
             Log.Info($"{Tag} Offered in field {gb.fieldID} area {gb.areaID}.");
-            SpeechManager.Say($"Nocturne Access tutorial: it teaches the mod's keys, not the game. Press {K("tutorial")} to start it, or just play on to skip it.");
+            SayLine($"Nocturne Access tutorial: it teaches the mod's keys, not the game. Press {K("tutorial")} to start it, or just play on to skip it.",
+                interrupt: false, () => _state == State.Offered);
         }
 
         private static int _offerField = -1;
@@ -536,13 +672,14 @@ namespace NocturneAccess.Systems
                 _lastKeyMs = long.MinValue / 2;
                 Log.Info($"{Tag} Step {current.Id} skipped.");
                 Done.Add(current.Id);
+                _line = null;
                 Save();
                 SpeechManager.Say("Step skipped.", interrupt: true, force: true);
                 return;
             }
             _announced = current.Id;
             _hinted = false;
-            SpeechManager.Say(current.Line(), interrupt: true, force: true);
+            SayStep(current, interrupt: true);
         }
 
         /// <summary>The settings window: switched off (ends it now) or restarted (offered again in the prologue).</summary>
@@ -555,6 +692,7 @@ namespace NocturneAccess.Systems
             Counts.Clear();
             Queue.Clear();
             _announced = "";
+            _line = null;
             _offersThisSession = 0;
             _offerField = -1;
             _closingSaid = false;

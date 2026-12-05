@@ -125,11 +125,49 @@ namespace NocturneAccess.Systems.Navigation
             }
         }
 
-        private static void BeforeSyukan() => SyukanCount++;
+        private static void BeforeSyukan()
+        {
+            SyukanCount++;
+            Moved();
+        }
 
-        private static void BeforeNml() => NmlCount++;
+        private static void BeforeNml()
+        {
+            NmlCount++;
+            Moved();
+        }
 
-        private static void BeforeWm() => WmCount++;
+        private static void BeforeWm()
+        {
+            WmCount++;
+            Moved();
+        }
+
+        private const long ControlGapMs = 250;
+        private static long _lastMoveMs = long.MinValue / 2, _controlSinceMs;
+
+        private static void Moved()
+        {
+            long now = Clock.ElapsedMilliseconds;
+            if (now - _lastMoveMs > ControlGapMs)
+                _controlSinceMs = now;
+            _lastMoveMs = now;
+        }
+
+        /// <summary>
+        /// How long the player has had control without a break, or 0 (0.0.236, the tutorial: Francesco, 5 Dec 2026). The game runs a
+        /// movement routine (_Nml_syukan, _Nml, _Wm2) only while the player may move: never in scenes, dialogue boxes, menus or
+        /// phone messages, although fldPlayerCalc and IsExploring go on through some of them (the opening train: exploring from
+        /// 09:55:24, the routine first ran 09:56:33).
+        /// </summary>
+        internal static long ControlMs
+        {
+            get
+            {
+                long now = Clock.ElapsedMilliseconds;
+                return now - _lastMoveMs <= ControlGapMs ? now - _controlSinceMs : 0;
+            }
+        }
 
         private static void AfterCalc()
         {
