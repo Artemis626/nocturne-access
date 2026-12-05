@@ -329,3 +329,4 @@ About 20 short moments in all, most reacting to what happens, still skippable wi
 - Settings window: categories "Sound library" (ten sounds, Enter plays) and "Tutorial" (Offer the tutorial, Restart tutorial);
   Keys gets "Tutorial" (F7). Config `[NocturneAccess_Tutorial] Offer`, `[NocturneAccess_Keys] Tutorial`.
 - Every line is a draft for Francesco's wording; the test run decides the timing.
+- 0.0.235: a step for V after the turns (Francesco): the game already starts in first person where the camera is free; the step asks for V twice (third person, then back). 14 steps in all.

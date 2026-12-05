@@ -153,6 +153,17 @@ namespace NocturneAccess.Systems
                 Counts = e => e == "turn",
                 Need = 2,
             });
+            // Francesco, 5 Dec 2026: a step for V (the mod starts the game in first person wherever the camera is free; V is the way
+            // between the two views, and after V to third person the mod leaves the choice to the player).
+            Steps.Add(new Step
+            {
+                Id = "v",
+                Line = () => "V switches between first person, where the mod's square-by-square moves and cues work, and the game's third person. "
+                    + "Press V twice: once to try third person, once to come back.",
+                Where = gb => !FieldState.WorldMap(gb) && gb.cammode == 0,
+                Counts = e => e == "view toggled",
+                Need = 2,
+            });
             Steps.Add(new Step
             {
                 Id = "repeat",

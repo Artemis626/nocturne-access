@@ -108,6 +108,7 @@ namespace NocturneAccess.Systems.Navigation
             On = !On;
             UserTurnedOff = !On;
             Log.Info($"[Nav] First person {(On ? "on" : "off")} (by {(key ? "key V" : "pad R3 trigger")}).");
+            Tutorial.Event("view toggled");
             SpeechManager.Say(On ? "First person" : "Third person", interrupt: true);
         }
 
