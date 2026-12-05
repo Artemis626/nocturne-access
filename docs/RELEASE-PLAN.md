@@ -29,6 +29,13 @@ says so. The study further down (format, packaging, checks) is the background fo
   4 Dec 15:53), route plans per second (0.0.159 found 375 a second once), the speech and earcon threads, allocations per frame.
 - Method to agree with Francesco: a timing probe (log only, switched off after), read on a session in a heavy area (the
   Kagutsuchi Tower, the Labyrinth, the overworld), then fixes, behaviour unchanged. 0.0.113 was the last such pass.
+- **Started 5 Dec 2026 (night):** rule: nothing the mod does may change; a fix that could is a proposal. 0.0.246 adds the
+  probe (`Capture/PerfProbe.cs`, details in `docs/HANDOFF.md`, last entry). Next: Francesco plays about an hour across the
+  heavy places, then the logs are read and only measured hot spots fixed; then the probe goes off (`PerfProbe.On = false`).
+- **Stability review done (same night):** no mod error in 20 sessions; four proposals, none changes behaviour outside an
+  error: S1 guard two hooks (`BattleReader.AfterDispText`, `ExploredDoors.AfterTitleInit`), S2 write the explored-doors and
+  tutorial files through a temporary file, S3 clear the escalator cache per collision version, S4 guard the earcon loop.
+  Waiting for Francesco's go-ahead.
 
 ### Step 3: a general copyright check
 
@@ -36,6 +43,20 @@ says so. The study further down (format, packaging, checks) is the background fo
   sections 1 and 2: runs of six words or more against the game's text corpus), plus the commit messages.
 - The README's sources, the way-on table and the guide links checked; `THIRD_PARTY_NOTICES.md` matched to whatever the
   release bundles (MelonLoader, NVDA controller client: section 2 below).
+- **Done 5 Dec 2026 (night), findings in `docs/HANDOFF.md` (last entry):** files, history since 26 Nov and commit messages
+  clean of anything but short interface and narration lines; two short dialogue fragments to paraphrase (C1); no personal
+  data; all links answer; the way-on table complete. Proposals: C1 paraphrase the fragments (normal commit, no history
+  rewrite recommended), C2 credit the Diet Building guides in the Acknowledgements, C3 the notices below.
+- **What `THIRD_PARTY_NOTICES.md` must cover for the all-in-one zip (option B), to write with the package:**
+  - MelonLoader 0.6.1 (Apache 2.0): ship its `MelonLoader/Documentation` folder unmodified (`LICENSE.md`, `NOTICE.txt`, and
+    `README.md` with its credits list); the notices name the version and say the files are unmodified.
+  - Inside MelonLoader: Il2CppInterop (LGPL 3.0): its licence text in the zip (the GPL 3.0 text is already `LICENSE`);
+    Dobby (`dobby.dll`, Apache 2.0); HarmonyX, MonoMod, Mono.Cecil, Tomlet and the other MIT libraries, and Microsoft's .NET
+    libraries in `MelonLoader/net6` (MIT): named, with a pointer to MelonLoader's credits.
+  - NVDA controller client (LGPL 2.1), if bundled: its full licence text, "unmodified", the package version and the source link.
+  - The mod (GPL 3.0): `LICENSE` and the link to the source at the release tag.
+  - **Never package from the game folder:** it holds `MelonLoader/Il2CppAssemblies` (generated from the game's code), logs
+    and `UserData`. MelonLoader comes only from its official 0.6.1 zip.
 
 ### Step 4: logging and debug tools off by default
 

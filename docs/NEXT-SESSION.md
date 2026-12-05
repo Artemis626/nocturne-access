@@ -1,6 +1,6 @@
 # Nocturne Access: next session handoff
 
-**NEXT (5 Dec 2026, night): new chat for the performance, stability and copyright check (release plan steps 2 and 3), behaviour unchanged. 0.0.245 verified; docs current.**
+**NEXT (5 Dec 2026, late night): 0.0.246 built, not yet run: the timing probe (`Capture/PerfProbe.cs`, log only). Francesco plays about an hour across heavy places (overworld, Kagutsuchi Tower, Labyrinth, a long battle, menus), then read the `[Perf]` lines. Stability review and copyright check done: proposals S1 to S4 and C1 to C3 wait for his choice (`docs/HANDOFF.md` last entry, `docs/RELEASE-PLAN.md` steps 2 and 3).**
 
 **Spoiler warning:** this document names places, bosses and events of the game that some players may consider spoilers.
 
