@@ -110,9 +110,10 @@ namespace NocturneAccess.Systems.Menus
                 Bool(Config.SpeakTotals));
             Cat("Battle",
                 Bool(Config.SpeakHpChanges),
-                Bool(Config.SpeakHpLeft),
-                Bool(Config.SpeakMpLeft),
-                Bool(Config.SpeakEnemyHp));
+                // 0.0.243: Enemy HP first; while it is off, the settings below apply to allies only (Francesco, 5 Dec 2026).
+                Bool(Config.SpeakEnemyHp, "Off: no enemy HP anywhere, whatever the settings below say. On: they apply to enemies too."),
+                Bool(Config.SpeakHpLeft, "Enemies too only while Enemy HP is on."),
+                Bool(Config.SpeakMpLeft));
             Cat("Navigation",
                 Bool(Config.BlobberOnAtStart, changed: on => BlobberMode.Set(on)),
                 Bool(Config.PipeAutopilot),

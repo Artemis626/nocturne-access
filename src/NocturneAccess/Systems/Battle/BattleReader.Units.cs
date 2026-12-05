@@ -141,9 +141,13 @@ namespace NocturneAccess.Systems.Battle
                 string text = u.Hp == 0 ? $"{who}: {what}, 0 HP." : $"{who}: {what}, {TextUtil.Points("HP", u.Hp, u.MaxHp)}.";
                 // Francesco (3 Oct 2026): the HP left after every hit is too chatty; F8 turns it on and off (Config.SpeakHpLeft,
                 // off by default). A unit brought to 0 still says "0 HP"; the battle log (F5) and F2 / F3 always keep HP.
-                string spoken = u.Hp == 0 || (Config.SpeakHpLeft?.Value ?? true) ? text : $"{who}: {what}.";
+                // 0.0.243 (Francesco, 5 Dec 2026): with "Enemy HP" off an enemy's HP left is never said nor logged (F5), whatever
+                // "Speak HP left after actions" says; the damage amount and "0 HP" stay (the game shows both).
+                bool hpShown = form < PartySlots || (Config.SpeakEnemyHp?.Value ?? false);
+                string bare = $"{who}: {what}.";
+                string spoken = u.Hp == 0 || (hpShown && (Config.SpeakHpLeft?.Value ?? true)) ? text : bare;
                 SpeechManager.Say(spoken, interrupt: false, force: true);
-                BattleLog.Add(text);
+                BattleLog.Add(u.Hp == 0 || hpShown ? text : bare);
             }
             // Statuses (0.0.133; after the HP line since 0.0.135, "Art: 51 damage." then "Art: Stun."): the battle draws them only as icons, and after "Girimekhala: Panic Voice" nothing said who was
             // struck (Francesco, 29 Oct 2026: "status effects are almost uncommunicated during battle"). A status that appears is
