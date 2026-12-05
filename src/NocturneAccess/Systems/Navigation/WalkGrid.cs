@@ -186,6 +186,7 @@ namespace NocturneAccess.Systems.Navigation
 
         private static void Build(int field, int area, float px, float py, float pz)
         {
+            using var probe = Capture.PerfProbe.Time(Capture.PerfProbe.GridBuild);
             var clock = Stopwatch.StartNew();
             _builds++;
             _version = CollisionCache.Version;
@@ -1055,6 +1056,7 @@ namespace NocturneAccess.Systems.Navigation
         /// </summary>
         internal static void Lattice(int field, int area, float px, float py, float pz, float cell, out float ox, out float oz)
         {
+            using var probe = Capture.PerfProbe.Time(Capture.PerfProbe.Lattice);
             ox = oz = 0f;
             if (!Ensure(field, area, px, py, pz, everyFrame: true))
                 return;
@@ -1169,6 +1171,7 @@ namespace NocturneAccess.Systems.Navigation
         {
             // 0.0.159: kept per grid build and story volumes, and quiet (Francesco, 6 Nov 2026: after 0.0.157's chain search the
             // Pages list and NVDA slowed down; the log held 3535 plans in three minutes, 375 in one second, each one logged).
+            using var probe = Capture.PerfProbe.Time(Capture.PerfProbe.StoryCrossings);
             string key = $"{px:0} {py:0} {pz:0} {tx:0} {ty:0} {tz:0}";
             if (_crossBuild != _builds || _crossSoft != _softKey)
             {
@@ -1178,6 +1181,7 @@ namespace NocturneAccess.Systems.Navigation
             }
             if (_crossCache.TryGetValue(key, out int known))
                 return known;
+            Capture.PerfProbe.Count(Capture.PerfProbe.StoryCrossingsPlanned);
             _quiet = true;
             List<PathRun> runs;
             try
@@ -1222,6 +1226,7 @@ namespace NocturneAccess.Systems.Navigation
         private static List<PathRun> PlanAllowing(float px, float py, float pz, float tx, float ty, float tz, float minDist, bool fourWay,
             out float goalX, out float goalZ)
         {
+            using var probe = Capture.PerfProbe.Time(Capture.PerfProbe.RoutePlan);
             goalX = goalZ = 0;
             LastPath.Clear();
             int start = StartNode(px, py, pz);
@@ -1395,6 +1400,7 @@ namespace NocturneAccess.Systems.Navigation
 
         private static bool FloodOpen(float px, float py, float pz)
         {
+            using var probe = Capture.PerfProbe.Time(Capture.PerfProbe.Flood);
             int start = StartNode(px, py, pz);
             if (start < 0)
                 return false;
@@ -1599,6 +1605,7 @@ namespace NocturneAccess.Systems.Navigation
 
         private static void Flood(int start)
         {
+            using var probe = Capture.PerfProbe.Time(Capture.PerfProbe.Flood);
             _reach = new bool[_state.Length];
             _reachStart = start;
             _reachBuild = _builds;

@@ -521,6 +521,8 @@ Sources: read-only disassembly of `GameAssembly.dll` (`tools/native/dis.sh`, `co
 | `fldPlayer.fldPlayerCalc_Nml_syukan`, `_Nml`, `_Wm2` (movement routines) | Log, 5 Dec 2026 09:49 session (`[Nav:Trace] calc nml N syukan N`) | Run only while the player may move: 0 calls on the opening train and through phone messages (exploring true), 0 in a dialogue box (station staff). `FieldState.ControlMs` (0.0.236): time since they began running without a gap over 250 ms; the tutorial waits for it. |
 | `mviManager.video` (`UnityEngine.Video.VideoPlayer`), `mviManager.PlayingNo` | Proxy, `Il2Cpp.mviManager` | The game's movie player. `OpeningMovie` (0.0.237): `video.isPlaying` with no save loaded is the opening movie. `dds3TitleMain.titleMovePlayCheck` (RVA 0x1E03390) is protected code, unreadable offline. |
 | `Transform.Find(string)`, `Transform.childCount`, `GetChild(int)`, `UnityEngine.UI.Image.sprite` (`Sprite.name`) | Proxy, UnityEngine.CoreModule, UnityEngine.UI | `FusionReader` (rows, icons, legend), `StatusReader` (fusion tabs), 0.0.50 |
+| `Il2CppSystem.GC.GetTotalMemory(bool)` | Il2Cppmscorlib (`_dlls`, compiled 5 Dec 2026) | `Capture/PerfProbe` (0.0.246, log only): the Il2Cpp heap in the `[Perf]` line; a failure switches the figure off. .NET's own `GC.GetAllocatedBytesForCurrentThread`, `GC.GetTotalAllocatedBytes`, `GC.CollectionCount` for the mod's managed side. |
+| HarmonyX `__originalMethod` (a patch parameter) | 0Harmony (MelonLoader 0.6.1) | `PerfProbe.CountHook` (0.0.246): one counting prefix per hooked game method, keyed by the method it reports |
 
 ## Screen reader DLLs
 

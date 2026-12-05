@@ -61,6 +61,7 @@ namespace NocturneAccess.Systems.Navigation
         /// <summary>The current area's warps with a destination in this area, rebuilt when the area or its volumes change.</summary>
         internal static List<Warp> All(int field, int area)
         {
+            using var probe = Capture.PerfProbe.Time(Capture.PerfProbe.WarpList);
             Il2CppReferenceArray<fldResHead_t> ranges = fldEveHit.gEvnRng;
             IntPtr ptr = ranges == null ? IntPtr.Zero : ranges.Pointer;
             int n = ranges == null ? 0 : Math.Min(fldEveHit.gEvnRngNum, ranges.Length);

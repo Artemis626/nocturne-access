@@ -12,11 +12,24 @@ namespace NocturneAccess.Core
 
         internal static void Init(MelonLogger.Instance logger) => _logger = logger;
 
-        internal static void Info(string message) => _logger?.Msg(message);
+        // 0.0.246: each write timed by the timing probe (log only), so the cost of the debug lines is known before step 4.
+        internal static void Info(string message)
+        {
+            using var probe = Capture.PerfProbe.Time(Capture.PerfProbe.LogWrite);
+            _logger?.Msg(message);
+        }
 
-        internal static void Warn(string message) => _logger?.Warning(message);
+        internal static void Warn(string message)
+        {
+            using var probe = Capture.PerfProbe.Time(Capture.PerfProbe.LogWrite);
+            _logger?.Warning(message);
+        }
 
-        internal static void Error(string message) => _logger?.Error(message);
+        internal static void Error(string message)
+        {
+            using var probe = Capture.PerfProbe.Time(Capture.PerfProbe.LogWrite);
+            _logger?.Error(message);
+        }
 
         /// <summary>Only written when VerboseLogging is on in NocturneAccess.cfg.</summary>
         internal static void Debug(string message)
@@ -26,6 +39,10 @@ namespace NocturneAccess.Core
         }
 
         /// <summary>Mirror of an utterance. Grep Latest.log for [SPEECH] to see what the player heard.</summary>
-        internal static void Speech(string text) => _logger?.Msg("[SPEECH] " + text);
+        internal static void Speech(string text)
+        {
+            using var probe = Capture.PerfProbe.Time(Capture.PerfProbe.LogWrite);
+            _logger?.Msg("[SPEECH] " + text);
+        }
     }
 }

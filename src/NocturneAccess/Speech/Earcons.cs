@@ -271,22 +271,26 @@ namespace NocturneAccess.Speech
             while (true)
             {
                 IntPtr sound;
+                double waited;
                 lock (Queue)
                 {
                     while (Queue.Count == 0)
                         System.Threading.Monitor.Wait(Queue);
                     var (s, what, at) = Queue.Dequeue();
-                    double waited = (System.Diagnostics.Stopwatch.GetTimestamp() - at) * 1000.0 / System.Diagnostics.Stopwatch.Frequency;
+                    waited = (System.Diagnostics.Stopwatch.GetTimestamp() - at) * 1000.0 / System.Diagnostics.Stopwatch.Frequency;
                     if (waited > StaleMs)
                     {
                         Log.Info($"[Sound] The {what} waited {waited:0} ms behind other sounds: dropped.");
+                        Capture.PerfProbe.TonePlayed(waited, 0, dropped: true);
                         continue;
                     }
                     sound = s;
                 }
                 try
                 {
+                    long started = Capture.PerfProbe.Stamp();
                     PlaySound(sound, IntPtr.Zero, SND_MEMORY | SND_NODEFAULT);
+                    Capture.PerfProbe.TonePlayed(waited, Capture.PerfProbe.Stamp() - started, dropped: false);
                 }
                 catch (Exception ex)
                 {

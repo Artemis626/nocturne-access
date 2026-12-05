@@ -97,6 +97,7 @@ namespace NocturneAccess.Systems.Navigation
             // that failed are let go, so a repeating error cannot leave the player walking on their own.
             try
             {
+                using var probe = Capture.PerfProbe.Time(Capture.PerfProbe.FieldBlobber);
                 BlobberMode.BeforeCalc();
             }
             catch (Exception ex)
@@ -107,6 +108,7 @@ namespace NocturneAccess.Systems.Navigation
             }
             try
             {
+                using var probe = Capture.PerfProbe.Time(Capture.PerfProbe.FieldAutoWalk);
                 AutoWalk.BeforeCalc();
             }
             catch (Exception ex)

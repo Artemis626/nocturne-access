@@ -42,6 +42,7 @@ namespace NocturneAccess.Core
             if (string.IsNullOrWhiteSpace(__0) || __instance == null)
                 return;
 
+            using var probe = PerfProbe.Time(PerfProbe.TextHook);
             try
             {
                 int id = __instance.GetInstanceID();

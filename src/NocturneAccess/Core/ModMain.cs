@@ -20,7 +20,7 @@ namespace NocturneAccess.Core
     public sealed class ModMain : MelonMod
     {
         internal const string ModName = "Nocturne Access";
-        internal const string ModVersion = "0.0.245";
+        internal const string ModVersion = "0.0.246";
         internal const string ModAuthor = "Francesco";
 
         public override void OnInitializeMelon()
@@ -33,6 +33,7 @@ namespace NocturneAccess.Core
 
             SpeechManager.Init();
 
+            Capture.PerfProbe.RegisterUpdates(System.Linq.Enumerable.Select(Updates, u => u.Name));
             Patcher.Init(HarmonyInstance);
             TmpRouter.Install();
             DialogueReader.Install();
@@ -131,11 +132,24 @@ namespace NocturneAccess.Core
         };
 
         private static readonly int[] UpdateErrors = new int[Updates.Length];
+        private static int _perfErrors;
 
         public override void OnUpdate()
         {
+            // The timing probe (0.0.246, log only): guarded on its own, so it can never stop a system's update.
+            try
+            {
+                PerfProbe.FrameStart();
+            }
+            catch (System.Exception ex)
+            {
+                if (++_perfErrors <= 3)
+                    Log.Error($"[Perf] Frame probe failed: {ex}");
+            }
+
             for (int i = 0; i < Updates.Length; i++)
             {
+                long t0 = PerfProbe.Stamp(), a0 = PerfProbe.Allocated();
                 try
                 {
                     Updates[i].Tick();
@@ -145,6 +159,7 @@ namespace NocturneAccess.Core
                     if (++UpdateErrors[i] <= 3)
                         Log.Error($"[Update] {Updates[i].Name} failed: {ex}");
                 }
+                PerfProbe.End(PerfProbe.UpdateSlot(i), t0, a0);
             }
         }
 
@@ -154,6 +169,7 @@ namespace NocturneAccess.Core
             for (int i = 0; i < Updates.Length; i++)
                 if (UpdateErrors[i] > 3)
                     Log.Warn($"[Update] {Updates[i].Name} failed {UpdateErrors[i]} times this session.");
+            PerfProbe.WriteTotals("at quit");
             Probes.FlushAll();
             SpeechManager.Shutdown();
             LogArchive.ArchiveCurrentSession();

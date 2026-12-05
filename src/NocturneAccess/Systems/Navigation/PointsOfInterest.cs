@@ -420,6 +420,7 @@ namespace NocturneAccess.Systems.Navigation
         /// </summary>
         internal static List<Poi> Build(fldGlobalWork_t gb)
         {
+            using var probe = Capture.PerfProbe.Time(Capture.PerfProbe.PagesList);
             float px = gb.playerX, py = gb.playerY, pz = gb.playerZ;
             // The world map has its own walking map from 0.0.41 (WalkGrid, world-map walls); 0.0.39 listed everything there.
             bool world = FieldState.WorldMap(gb);

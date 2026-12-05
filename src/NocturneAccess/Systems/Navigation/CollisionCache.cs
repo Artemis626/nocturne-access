@@ -83,6 +83,7 @@ namespace NocturneAccess.Systems.Navigation
         /// <summary>Rebuilds when needed. Returns true if it rebuilt.</summary>
         internal static bool Refresh(int field, int area, bool force = false)
         {
+            using var probe = Capture.PerfProbe.Time(Capture.PerfProbe.CollisionRefresh);
             Il2CppReferenceArray<collision_s> array = fldHit.gfldCollision;
             int count = fldHit.gfldCollsionNum;
             IntPtr ptr = array == null ? IntPtr.Zero : array.Pointer;
@@ -92,6 +93,7 @@ namespace NocturneAccess.Systems.Navigation
                 return false;
             }
 
+            Capture.PerfProbe.Count(Capture.PerfProbe.CollisionRebuild);
             _arrayPtr = ptr;
             _count = count;
             _field = field;

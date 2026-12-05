@@ -109,6 +109,7 @@ namespace NocturneAccess.Speech
                 // A screen reader that stops taking lines must not make the queue grow without end: the oldest go first.
                 while (Pending.Count >= MaxPending)
                     Pending.Dequeue();
+                Capture.PerfProbe.SpeechQueued(Pending.Count);
                 Pending.Enqueue(text);
                 Monitor.Pulse(Gate);
             }
@@ -136,6 +137,7 @@ namespace NocturneAccess.Speech
                 Log.Speech(text);
                 while (Pending.Count >= MaxPending)
                     Pending.Dequeue();
+                Capture.PerfProbe.SpeechQueued(Pending.Count);
                 Pending.Enqueue(text);
                 _held = text;
                 _holdMs = holdMs;
@@ -205,7 +207,9 @@ namespace NocturneAccess.Speech
                         continue;
                     }
 
+                    long picked = Capture.PerfProbe.Stamp();
                     bool accepted = _backend.Speak(text, cancel);
+                    Capture.PerfProbe.SpeechSpoken(Capture.PerfProbe.Stamp() - picked, picked);
                     if (Config.BrailleOutput.Value)
                         _backend.Braille(text);
                     ReportAcceptance(accepted);
