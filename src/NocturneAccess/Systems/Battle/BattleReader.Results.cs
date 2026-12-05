@@ -130,7 +130,7 @@ namespace NocturneAccess.Systems.Battle
             foreach (Unit u in enemies)
             {
                 string affinities = BattleAnalyze.AffinitiesOf(u.Name);
-                parts.Add($"{DisplayName(u)}: {TextUtil.Points("HP", u.Hp, u.MaxHp)}{StatusOf(u)}." + (affinities.Length > 0 ? " " + affinities : ""));
+                parts.Add($"{DisplayName(u)}{(Config.SpeakEnemyHp.Value ? ": " + TextUtil.Points("HP", u.Hp, u.MaxHp) : "")}{StatusOf(u)}." + (affinities.Length > 0 ? " " + affinities : ""));
             }
             SpeechManager.Say(string.Join(" ", parts), interrupt: true, force: true);
         }

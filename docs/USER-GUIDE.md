@@ -84,6 +84,7 @@ Every change is saved at once and takes effect straight away. Blobber mode is al
   - Speak HP changes: the HP of a unit after each hit or heal.
   - Speak HP left after actions: also the HP left ("27 damage, HP 38 of 65").
   - MP after actions: also the MP left when MP is restored or drained ("83 MP restored, MP 233 of 294").
+  - Enemy HP (off by default): an enemy picked as a target, and each enemy in the F4 list, also says its HP. An assist: sighted players see no numbers for enemies, only their animations.
   - Not a setting: an ally picked as a target always says HP and MP ("Raidou, HP 390 of 390, MP 131 of 171"); an enemy only HP.
 - **Navigation:**
   - Blobber mode: on or off now, and kept for the next start.

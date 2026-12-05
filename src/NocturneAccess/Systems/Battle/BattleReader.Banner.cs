@@ -139,7 +139,7 @@ namespace NocturneAccess.Systems.Battle
         private static string TargetPoints(Unit u)
             => u.Form < PartySlots
                 ? $"{TextUtil.Points("HP", u.Hp, u.MaxHp)}, {TextUtil.Points("MP", u.Mp, u.MaxMp)}"
-                : TextUtil.Points("HP", u.Hp, u.MaxHp);
+                : Config.SpeakEnemyHp.Value ? TextUtil.Points("HP", u.Hp, u.MaxHp) : "";   // 0.0.242: enemies only with "Enemy HP" on
 
         /// <summary>
         /// While the target cursor is shown (nbDispText with a name is being called), reads the target from
@@ -230,7 +230,8 @@ namespace NocturneAccess.Systems.Battle
             _lastTargetByBanner = now - _targetCallAt <= TargetWindowMs;
             string race = _targetName == u.Name && _targetRace.Length > 0 ? _targetRace + " " : "";
             Log.Info($"{Tag} Target formindex {form} ({u.Name}){(now - _targetCallAt > TargetWindowMs ? ", no help banner: from the cursor's process" : "")}.");
-            SpeechManager.Say($"{race}{DisplayName(u)}, {TargetPoints(u)}{StatusOf(u)}", interrupt: true, force: true);
+            string points = TargetPoints(u);
+            SpeechManager.Say($"{race}{DisplayName(u)}{(points.Length > 0 ? ", " + points : "")}{StatusOf(u)}", interrupt: true, force: true);
         }
     }
 }

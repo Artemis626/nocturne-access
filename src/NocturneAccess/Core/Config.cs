@@ -20,6 +20,7 @@ namespace NocturneAccess.Core
         internal static MelonPreferences_Entry<string> SpeechBackend { get; private set; }
         internal static MelonPreferences_Entry<bool> BrailleOutput { get; private set; }
         internal static MelonPreferences_Entry<bool> SpeakTotals { get; private set; }
+        internal static MelonPreferences_Entry<bool> SpeakEnemyHp { get; private set; }
         internal static MelonPreferences_Entry<int> DedupeWindowMs { get; private set; }
 
         // Dialogue
@@ -136,6 +137,11 @@ namespace NocturneAccess.Core
                 "After MP is restored or drained, also say the MP left (\"Rangda: 83 MP restored, MP 233 of 294.\"); off: \"Rangda: 83 MP restored.\"");
             SpeakHpLeft = battle.CreateEntry("SpeakHpLeft", false, "Speak HP left after actions",
                 "After each hit or heal, also say the HP left (\"Zhen 1: 27 damage, HP 38 of 65.\"); off: \"Zhen 1: 27 damage.\" A unit brought to 0 says \"0 HP\" either way. F8 toggles it in game. F2, F3 and F5 always give HP.");
+
+            // Francesco, 5 Dec 2026: an enemy's HP on picking it was an assist he played with unknowingly; kept as a choice, off
+            // (sighted players read a foe's state from its animations, not from numbers) (0.0.242).
+            SpeakEnemyHp = battle.CreateEntry("SpeakEnemyHp", false, "Enemy HP",
+                "Say an enemy's HP when it is picked as a target and in the enemy list (F4). Off: the name and status only. An assist: the game shows no numbers for enemies.");
 
             MelonPreferences_Category navigation = MelonPreferences.CreateCategory("NocturneAccess_Navigation", "Navigation");
             navigation.SetFilePath(FilePath, true, false);

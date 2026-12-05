@@ -1406,3 +1406,7 @@ Read afterwards: `[Tutorial]` (cut, resumed), `[Name] Button cursor`, `[Difficul
 **Test:** later save; Shift+F, Tutorial, "Tutorial summary": the window closes, then the summary. F7: "Summary paused."; F7: "Summary resumed." and the section again. Walk into a battle mid-section: after the battle, back in the field, the section comes again. F7 with nothing playing: the "No tutorial summary is playing" line.
 
 **5 Dec 2026, night: 0.0.241.** The opening movie line was said four times (20:51 session: videos 23, 18, then 13 twice before the menu, each a new VideoPlayer start). Now once per run (`OpeningMovie._said`).
+
+**5 Dec 2026, night: 0.0.242 (built and pushed, not yet tested).** Tutorial summary verified (Francesco: "works very well"). New Battle setting "Enemy HP" (`Config.SpeakEnemyHp`, `[NocturneAccess_Battle] SpeakEnemyHp`, **off** by default; Francesco: he played the whole game with enemy HP on target picks without noticing it was an assist): off, an enemy target says its name and status only (`BattleReader.TargetPoints`, the cursor line and the banner line) and F4 lists enemies without HP. Allies keep HP and MP. "Speak HP left after actions" (also off) still says an enemy's HP after a hit when switched on: a separate choice.
+
+**Test:** in a battle, pick an enemy: "Naga 1" with no HP; F4: names and statuses only. Shift+F, Battle, Enemy HP on: HP back in both.
