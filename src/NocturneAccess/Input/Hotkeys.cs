@@ -42,7 +42,7 @@ namespace NocturneAccess.Input
         {
             Bindings.Clear();
             // 0.0.204, the layout by blocks (Francesco's option C, docs/KEYS-PLAN.md): F1 key help, F2 repeat; F3 party status (in
-            // battle and in the field), F4 enemies, F5 battle log; F6 centre on the square; F7 and F8 free. Blobber mode, the falling
+            // battle and in the field), F4 enemies, F5 battle log; F6 centre on the square; F7 the tutorial (0.0.234), F8 free. Blobber mode, the falling
             // minigame's autopilot and HP after actions are rows of the settings window; their keys stay, unbound by default. Debug
             // keys on Ctrl. The fallbacks below are used only when a saved key cannot be read.
             Add("key help", Config.KeyHelp, KeyCode.F1, KeyHelp.Speak);

@@ -14,11 +14,12 @@ Bugs, questions and suggestions are welcome as GitHub issues: https://github.com
 
 ### What you can do in game right now
 
-- **Story and menus:** dialogue with speaker names, choices, prompts, every menu, saving and loading, config, name entry.
+- **Story and menus:** dialogue with speaker names, choices, prompts, every menu, saving and loading, config, the difficulty choice, name entry with its cursor buttons, and a line on the opening movie that says how to reach the title menu.
 - **Battles:** whose turn it is, Press Turns, enemy actions, damage and healing, weaknesses and critical hits, statuses as they start and end, Analyze results, skill costs, summoning with each demon's level, HP and MP, and battle results including bosses. Status keys read your party and the enemies at any time, and a battle log repeats what just happened.
 - **Shops and services:** the Junk Shop with prices and owned counts, the Fountain of Life with fees, the Terminal and Amala Link travel, Rag's Jewelry trades. At the Cathedral of Shadows: both fusion tables with results and the Demon Compendium.
 - **Exploration:** a list of nearby points of interest (doors, exits, ladders, people, demons, item boxes, events); auto-walk to any of them, or spoken directions to walk there yourself; first-person blobber mode that keeps the game's own controls and announces walls and openings; "Where am I"; a memory of the doors you've been through, and of opened boxes; the way on (Shift+End) in the hardest dungeons; step-by-step help for the Obelisk's time puzzles; an autopilot for the Labyrinth's falling minigame. This works in dungeons, fixed-camera rooms and on the overworld map.
 - **Magatama:** every Magatama can be collected with the mod; one of them is given by the mod in place of an inaccessible minigame (see "Content changed or skipped for accessibility" below).
+- **Tutorial:** an optional, interactive tutorial in the opening of a new game teaches the mod's keys; elsewhere a spoken summary of it can be played from the settings (see "Tutorial" below).
 
 ### Design principles
 
@@ -82,7 +83,7 @@ The mod works alongside other MelonLoader mods for this game, such as Nocturne G
 
 ## Keys
 
-Press **F1** on any screen to hear its keys: the game's own (from its button guide) and the mod's. The mod's keys are grouped: F1 key help and F2 repeat; F3 party status (in battle and outside), F4 enemies, F5 battle log; F6 centre on the square; Page Up, Page Down, Home, End, Shift+End and Delete for moving around; Shift+F the settings; F7 the tutorial (in a new game, before the Conception). F8 is free. The full list is in `docs/KEYS.md`.
+Press **F1** on any screen to hear its keys: the game's own (from its button guide) and the mod's. The mod's keys are grouped: F1 key help and F2 repeat; F3 party status (in battle and outside), F4 enemies, F5 battle log; F6 centre on the square; Page Up, Page Down, Home, End, Shift+End and Delete for moving around; Shift+F the settings; F7 the tutorial (in the opening of a new game; elsewhere it pauses and resumes the tutorial summary). F8 is free. The full list is in `docs/KEYS.md`.
 
 ## Settings
 
@@ -95,18 +96,32 @@ Press **Shift+F** in the field, on the overworld or in battle to open the mod's 
 Every change is saved at once to `UserData/NocturneAccess.cfg` and takes effect straight away, except where the window says otherwise.
 
 - **Speech:** speaker on every page; braille output; say totals with HP and MP ("HP 38 of 65", or only "HP 38").
-- **Battle:** speak HP changes; speak HP left after actions; MP after actions. Enemy HP (off by default, an assist: the game shows sighted players no numbers for enemies). Off: no enemy HP in target picks, F4, the HP left after actions or the battle log (F5); "Speak HP left after actions" then applies to allies only. On: those settings apply to enemies too. The Analyze screen keeps HP, as the game shows it there. Longer battle log (off by default): F5 says the last 8 turns (4 of each side); off, only the latest turn of each side. An ally picked as a target always says its HP and MP.
+- **Battle:**
+  - Speak HP changes: the damage or healing after each action.
+  - Enemy HP (off by default): an assist, since the game shows sighted players no numbers for enemies. On, an enemy picked as a target, the F4 enemy list, the HP left after a hit and the battle log (F5) give enemy HP. Off, none of them do, whatever the rows below say. The Analyze screen keeps HP, as the game shows it there.
+  - Speak HP left after actions (off by default): the HP left after each hit or heal; enemies only while Enemy HP is on.
+  - MP after actions (off by default): the party's MP left when MP is restored or drained.
+  - Longer battle log (off by default): F5 says the last 8 turns, 4 of each side; off, only the latest turn of each side.
+  - Not a setting: an ally picked as a target always says its HP and MP.
 - **Navigation:** blobber mode (switched at once, and kept for the next start); falling minigame autopilot; door kinds; points of interest in map order; routes through other areas; the way on (off: Shift+End only says it is off, and its tone is not played).
 - **Sounds:** wall bump; door tone; way-on tone; alarm tones; camera change tones (0.0.212: a swish and a low note into a fixed-camera room, a higher note back to the free camera); secret area and section exit tones; chase pulse.
 - **Sound library** (0.0.234): every sound the mod makes, named by its meaning ("Wall bump: you walked into a wall", "Way on available in this area" ...). Enter plays it, even when that sound is switched off under Sounds.
-- **Tutorial** (0.0.234): "Offer the tutorial" (on: in a new game, before the Conception, the mod offers its tutorial; off: never) and "Restart tutorial" (in the opening of a new game; anywhere else the row is "Tutorial summary": it closes the settings and plays a spoken, non-interactive version in free exploration; F7 pauses and resumes it, and a battle or dialogue only holds it).
+- **Tutorial:** "Offer the tutorial" (on, the default: every new game offers it in the opening until it is finished; off: never) and "Restart tutorial", which in the opening restarts it there. Anywhere else that row is "Tutorial summary" (see "Tutorial" below).
 - **Keys** (0.0.213): every player key. Enter on a row, then press the new key (with Shift, Ctrl or Alt if wanted); Escape cancels. A key another action has: Enter swaps the two. Game keys (W, A, S, D, Q, E, C, F, V, M, H, I, J, K, L, Tab, Escape, plus), the window's own keys (Enter, Space, Backspace, arrows), F9 to F12 and P (other software) and the debug keys are refused. The settings key must be pressed twice to confirm. "Reset all keys" (Enter twice) puts every key back to its default.
 
 The window leaves out, on purpose, the content changes listed above (such as the Third Kalpa chase), switches that could silence the mod or need a restart, and the debug settings and keys. These are changed in `NocturneAccess.cfg` with the game closed.
 
 ### Tutorial
 
-In a new game (New Game, Chronicle or Maniax), once you have control in the opening, the mod offers a short tutorial: "Press F7 to start it, or just play on to skip it." It teaches the mod's keys and a few things about how the game works that matter without sight (fixed-camera rooms, the overhead map), never how to play Nocturne. It reacts to what you do: a step you have already done is skipped, and some lessons come when something first happens (a wall thud, a door tone, a fixed-camera room). F7 repeats a step, F7 twice skips it. It runs only before the Conception and ends there. The settings window's Tutorial category switches the offer off or restarts it. Its wording is still a draft. It is offered in every new game until finished or switched off. Its lines wait until you can move and have stopped pressing keys; a line cut short (any key press stops NVDA's speech) is resumed from the cut sentence once you are quiet again.
+**The interactive tutorial.** In a new game (New Game, Chronicle or Maniax), once you can move in the opening, the mod offers a short tutorial: "Press F7 to start it, or just play on to skip it." It is offered in every new game until you finish it or switch the offer off.
+
+- **What it teaches:** the mod's keys, and a few things about how the game works that matter without sight (fixed-camera rooms, the overhead map), never how to play Nocturne.
+- **How it reacts:** a step you have already done is skipped, and some lessons come when something first happens (a wall thud, a door tone, a fixed-camera room). When a place has no more steps, it says so once, and the next steps come later in the opening.
+- **Keys:** F7 repeats a step; F7 twice skips it. The mod's keys are named as you have set them; the game's own keys by their defaults.
+- **When it speaks:** only when you can move and have stopped pressing keys, never over a scene or a dialogue box. A line cut short (any key press stops NVDA's speech) is resumed from the cut sentence once you are quiet again.
+- **Where:** only before the Conception; it ends there.
+
+**The summary.** Outside the opening, the settings window's Tutorial category has "Tutorial summary" in place of "Restart tutorial". It closes the window and speaks the tutorial as a short explanation, in sections, while you explore. F7 pauses and resumes it; a battle, dialogue or scene only holds it until you are exploring again. F7 never starts it, so a stray press cannot.
 
 A player's guide is being written: `docs/USER-GUIDE.md`.
 

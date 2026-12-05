@@ -16,7 +16,7 @@ To write: what to download (the game, MelonLoader 0.6.1, the .NET 6 Desktop Runt
 
 ## 2. First steps
 
-To write: the keys you need from the very start: F1 for the keys of the screen you are on, F2 to repeat, Delete for where you are. The difficulty screen says the highlighted level and its description ("NORMAL. The standard level of difficulty."). In the opening, before the Conception, the mod offers its tutorial: F7 starts it (README, "Tutorial"); this chapter will describe it once its wording is settled. Then the title screen, a new game, name entry and the first save, with what you hear on each.
+To write: the keys you need from the very start: F1 for the keys of the screen you are on, F2 to repeat, Delete for where you are. At launch, the opening movie line ("Opening movie, followed by title screen: press Enter to skip the movie, then press Enter again to access the main menu."). The difficulty screen opens with "Choose a difficulty." and says the highlighted level and its description ("NORMAL. The standard level of difficulty."). Name entry, with the buttons right of the letters ("Cursor forward button", "Cursor back button", "Delete button", "Done button"). In the opening, before the Conception, the tutorial: F7 starts it, F7 repeats a step, twice skips it (README, "Tutorial"). Then the first save, with what you hear on each screen.
 
 ## 3. Hearing the game
 
@@ -59,7 +59,7 @@ While the window is open the game does not react to any key, so nothing you pres
 
 The window has two levels.
 
-- **The categories:** Speech, Battle, Navigation and Sounds. W and S, or the up and down arrows, move. Enter, Space, A, D or the left and right arrows open one. C, Escape or Backspace close the window.
+- **The categories:** Speech, Battle, Navigation, Sounds, Sound library, Tutorial and Keys. W and S, or the up and down arrows, move. Enter, Space, A, D or the left and right arrows open one. C, Escape or Backspace close the window.
 - **The settings of a category:** W and S move. A, D, Enter, Space or the arrows switch the setting on or off. C, Escape or Backspace go back to the categories.
 - **Anywhere:** Shift+F closes the window, F2 repeats the row you are on, F1 says these keys.
 
@@ -67,7 +67,7 @@ The list does not wrap round: at the first or last row, the same row is said aga
 
 ### What you hear
 
-- On opening: "Mod settings. W and S: move. Enter: open. C: back. Speech, 2 settings, 1 of 4."
+- On opening: "Mod settings. W and S: move. Enter: open. C: back. Speech, 3 settings, 1 of 7."
 - Opening a category: its name, then the first row: "Sounds. Wall bump sound, On, 1 of 6."
 - Changing a setting: "Wall bump sound, Off."
 - Closing: "Mod settings closed."
@@ -81,12 +81,12 @@ Every change is saved at once and takes effect straight away. Blobber mode is al
   - Braille output: every spoken line also goes to your braille display.
   - Say totals with HP and MP: on (default), "HP 38 of 65"; off, only "HP 38". Everywhere the mod says HP or MP: battle lines, F2, F3, F5, party lists, the Fountain, the Stats screen.
 - **Battle:**
-  - Speak HP changes: the HP of a unit after each hit or heal.
-  - Speak HP left after actions: also the HP left ("27 damage, HP 38 of 65").
-  - MP after actions: also the MP left when MP is restored or drained ("83 MP restored, MP 233 of 294").
-  - Enemy HP (off by default, listed before the HP and MP rows): on, an enemy picked as a target, each enemy in the F4 list, the HP left after a hit (with "Speak HP left after actions" on) and the battle log (F5) give enemy HP. Off, none of them do, and the rows below apply to allies only. An assist: sighted players see no numbers for enemies, only their animations (the Analyze screen, which shows them, keeps them).
+  - Speak HP changes: the damage or healing after each hit or heal ("27 damage").
+  - Enemy HP (off by default): on, an enemy picked as a target, each enemy in the F4 list, the HP left after a hit (with "Speak HP left after actions" on) and the battle log (F5) give enemy HP. Off, none of them do, and the rows below apply to allies only. An assist: sighted players see no numbers for enemies, only their animations (the Analyze screen, which shows them, keeps them).
+  - Speak HP left after actions (off by default): also the HP left ("27 damage, HP 38 of 65"); for enemies only while Enemy HP is on.
+  - MP after actions (off by default): also the party's MP left when MP is restored or drained ("83 MP restored, MP 233 of 294").
   - Longer battle log (off by default): F5 says the last 8 turns of the battle, 4 of each side. Off: only the latest turn of each side, yours and the enemies'.
-  - Not a setting: an ally picked as a target always says HP and MP ("Raidou, HP 390 of 390, MP 131 of 171"); an enemy only HP.
+  - Not a setting: an ally picked as a target always says HP and MP ("Raidou, HP 390 of 390, MP 131 of 171"); an enemy only its HP, and only with Enemy HP on.
 - **Navigation:**
   - Blobber mode: on or off now, and kept for the next start.
   - Falling minigame autopilot: the mod steers the Labyrinth's falling minigame; a direction key still takes over at once.
@@ -98,7 +98,7 @@ Every change is saved at once and takes effect straight away. Blobber mode is al
   - Wall bump sound, door tone, way-on tone, alarm tones (the Amala Temple), camera change tones (a soft swish and a low note when the game switches to a fixed camera, with its own controls; a higher note when the free camera returns), secret area and section exit tones (the Labyrinth), chase pulse (the Labyrinth's chase, when it is on).
 - **Sound library:** every sound the mod makes, named by what it means: "Wall bump: you walked into a wall", "Door: a door can be gone through from here", "Fixed camera room: entering", "Free camera: back from a fixed camera room", "Way on available in this area", and the rarer ones. Enter plays the sound, even when it is switched off under Sounds.
 - **Tutorial:**
-  - Offer the tutorial: on, a new game offers the tutorial before the Conception (F7 starts it); off, it is never offered.
+  - Offer the tutorial: on, every new game offers the tutorial before the Conception until you finish it (F7 starts it); off, it is never offered.
   - Restart tutorial (in the opening of a new game): Enter, and the tutorial is offered again there, from the start. Anywhere else this row is "Tutorial summary": Enter closes the settings and plays a spoken summary of the tutorial while you explore. F7 pauses and resumes it; a battle, dialogue or scene only holds it until you are exploring again.
 
 ### Keys

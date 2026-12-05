@@ -6,7 +6,7 @@ Francesco's request (4 Dec 2026): an optional, brief tutorial at the start of a 
 introduces the mod's mechanics. In the game's spirit it teaches **nothing about Nocturne itself** (the game has no tutorial). It is
 **interactive**: it reacts to the player's state and actions. It is **limited to before the Conception**.
 
-**Study only: nothing is built.** This replaces the tutorial part of `docs/SETTINGS-TUTORIAL-PLAN.md` (18 Nov 2026), which also
+**Status (5 Dec 2026): built and verified by Francesco (0.0.234 to 0.0.240, sections 10 to 12): the interactive tutorial in the opening and the spoken summary elsewhere. Sections 1 to 9 are the original study and its decisions.** **Study only: nothing is built.** This replaces the tutorial part of `docs/SETTINGS-TUTORIAL-PLAN.md` (18 Nov 2026), which also
 covered the first areas after the Conception and battles; the settings part of that file is done (the Shift+F window). Every
 spoken line is the mod's own wording and needs Francesco's approval: the lines below are drafts.
 

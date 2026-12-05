@@ -13,6 +13,8 @@ says so. The study further down (format, packaging, checks) is the background fo
 
 ### Step 1: the tutorial (first)
 
+**Done (5 Dec 2026, verified by Francesco on 0.0.236 to 0.0.245):** the tutorial in the opening, the summary elsewhere, the sound library, the difficulty screen, the name entry buttons and the opening movie line. Next: step 2.
+
 - The optional, interactive tutorial before the Conception, teaching the mod only: `docs/TUTORIAL-PLAN.md`.
 - Francesco's additions (4 Dec 2026, later), studied in its section 8: step 0 (first person, blobber mode, arrows), talking to a
   person, every sound explained with a way-on sample, a sound library in the settings window, short lessons on how the game works

@@ -137,7 +137,7 @@ namespace NocturneAccess.Core
             SpeakMpLeft = battle.CreateEntry("SpeakMpLeft", false, "MP after actions",
                 "After MP is restored or drained, also say the MP left (\"Rangda: 83 MP restored, MP 233 of 294.\"); off: \"Rangda: 83 MP restored.\"");
             SpeakHpLeft = battle.CreateEntry("SpeakHpLeft", false, "Speak HP left after actions",
-                "After each hit or heal, also say the HP left (\"Zhen 1: 27 damage, HP 38 of 65.\"); off: \"Zhen 1: 27 damage.\" A unit brought to 0 says \"0 HP\" either way. F8 toggles it in game. F2, F3 and F5 always give HP.");
+                "After each hit or heal, also say the HP left (\"Zhen 1: 27 damage, HP 38 of 65.\"); off: \"Zhen 1: 27 damage.\" A unit brought to 0 says \"0 HP\" either way. Enemies only while Enemy HP is on. F2 and F3 always give the party's HP.");
 
             // Francesco, 5 Dec 2026: an enemy's HP on picking it was an assist he played with unknowingly; kept as a choice, off
             // (sighted players read a foe's state from its animations, not from numbers) (0.0.242).
