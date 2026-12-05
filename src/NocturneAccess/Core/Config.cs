@@ -21,6 +21,7 @@ namespace NocturneAccess.Core
         internal static MelonPreferences_Entry<bool> BrailleOutput { get; private set; }
         internal static MelonPreferences_Entry<bool> SpeakTotals { get; private set; }
         internal static MelonPreferences_Entry<bool> SpeakEnemyHp { get; private set; }
+        internal static MelonPreferences_Entry<bool> BattleLogFull { get; private set; }
         internal static MelonPreferences_Entry<int> DedupeWindowMs { get; private set; }
 
         // Dialogue
@@ -142,6 +143,10 @@ namespace NocturneAccess.Core
             // (sighted players read a foe's state from its animations, not from numbers) (0.0.242).
             SpeakEnemyHp = battle.CreateEntry("SpeakEnemyHp", false, "Enemy HP",
                 "Say an enemy's HP when it is picked as a target and in the enemy list (F4). Off: the name and status only. An assist: the game shows no numbers for enemies.");
+
+            // Francesco, 5 Dec 2026: F5 by default gives the latest turn of each side; this gives the whole battle (0.0.244).
+            BattleLogFull = battle.CreateEntry("BattleLogFull", false, "Full battle log",
+                "F5 says every turn of the battle so far. Off: only the latest turn of each side, yours and the enemies'.");
 
             MelonPreferences_Category navigation = MelonPreferences.CreateCategory("NocturneAccess_Navigation", "Navigation");
             navigation.SetFilePath(FilePath, true, false);

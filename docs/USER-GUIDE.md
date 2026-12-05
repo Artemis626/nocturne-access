@@ -85,6 +85,7 @@ Every change is saved at once and takes effect straight away. Blobber mode is al
   - Speak HP left after actions: also the HP left ("27 damage, HP 38 of 65").
   - MP after actions: also the MP left when MP is restored or drained ("83 MP restored, MP 233 of 294").
   - Enemy HP (off by default, listed before the HP and MP rows): on, an enemy picked as a target, each enemy in the F4 list, the HP left after a hit (with "Speak HP left after actions" on) and the battle log (F5) give enemy HP. Off, none of them do, and the rows below apply to allies only. An assist: sighted players see no numbers for enemies, only their animations (the Analyze screen, which shows them, keeps them).
+  - Full battle log (off by default): F5 says every turn of the battle so far. Off: only the latest turn of each side, yours and the enemies'.
   - Not a setting: an ally picked as a target always says HP and MP ("Raidou, HP 390 of 390, MP 131 of 171"); an enemy only HP.
 - **Navigation:**
   - Blobber mode: on or off now, and kept for the next start.
