@@ -35,7 +35,7 @@ says so. The study further down (format, packaging, checks) is the background fo
 - **Stability review done (same night):** no mod error in 20 sessions; four proposals, none changes behaviour outside an
   error: S1 guard two hooks (`BattleReader.AfterDispText`, `ExploredDoors.AfterTitleInit`), S2 write the explored-doors and
   tutorial files through a temporary file, S3 clear the escalator cache per collision version, S4 guard the earcon loop.
-  Waiting for Francesco's go-ahead.
+  Francesco: built after the probe run (5 Dec, late night).
 
 ### Step 3: a general copyright check
 
