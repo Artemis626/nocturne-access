@@ -422,6 +422,18 @@ namespace NocturneAccess.Systems
                     Log.Info($"{Tag} Every step done.");
                     SpeechManager.Say("That's the end of the tutorial. Enjoy the game.");
                 }
+                else
+                {
+                    // 0.0.238 (Francesco, 5 Dec 2026): after the filters the station's steps are over and the rest wait for a later
+                    // place; the tutorial fell silent and left him guessing what it wanted. Said once per run, naming no place or goal.
+                    string pause = Once("pause", "That's all the tutorial has for this place. Play on: the next steps come by themselves "
+                        + $"later in the opening. {K("tutorial")} tells you whether one is waiting.");
+                    if (pause != null)
+                    {
+                        Log.Info($"{Tag} Paused: the next steps are in a later place.");
+                        SayLine(pause, interrupt: false, () => _state == State.Running);
+                    }
+                }
                 return;
             }
             if (current.Id != _announced)

@@ -4,7 +4,7 @@
 
 Written 30 Sep 2026, updated in session 2 after the 0.0.10 test (analysis only), for a fresh chat. Read this first (after `CLAUDE.md`), then `docs/HANDOFF.md` (full project source of truth), `docs/class-index.md` (every verified name and UI path) and `docs/KEYS.md`. `docs/TEXT-HOOKING-HANDOFF.md` holds Francesco's Suikoden Access design notes that the readers follow.
 
-**RESUME (5 Dec 2026, evening): 0.0.236 verified (prologue and tutorial solid, name buttons). 0.0.237 built, untested: tutorial progress cleared on a new game, "Choose a difficulty." fixed, opening movie line (`OpeningMovie`, `mviManager.video`). `docs/HANDOFF.md` last entry.**
+**RESUME (5 Dec 2026, evening): (0.0.238 later: a pause line when the place has no more steps.) 0.0.236 verified (prologue and tutorial solid, name buttons). 0.0.237 built, untested: tutorial progress cleared on a new game, "Choose a difficulty." fixed, opening movie line (`OpeningMovie`, `mviManager.video`). `docs/HANDOFF.md` last entry.**
 
 **RESUME (5 Dec 2026, afternoon): 0.0.236 built, untested: his six tutorial points and the difficulty line fixed (name entry image buttons spoken from `Nme_Draw_EFGIS.GBWK.FuncCursor`; tutorial waits for real control, `FieldState.ControlMs`, and for quiet; cut lines resume). Test steps: `docs/HANDOFF.md` last entry.**
 
