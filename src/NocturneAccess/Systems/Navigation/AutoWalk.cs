@@ -1101,6 +1101,7 @@ namespace NocturneAccess.Systems.Navigation
                 Log.Info($"[Nav:Walk] A dialogue page of the event is speaking: \"{speech}\" not said.");
                 return;
             }
+            Tutorial.WalkEnded(_target != null && _target.Kind == PoiKind.Person, speech);
             if (speech != null)
                 Say(speech);
         }

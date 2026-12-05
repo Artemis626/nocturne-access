@@ -50,11 +50,13 @@ namespace NocturneAccess.Systems.Menus
             public MelonPreferences_Entry<string> KeyEntry;   // a key (0.0.213), named by KeyName
             public string KeyName = "";
             public bool ResetKeys;                            // the "Reset all keys" row
+            public Action Act;                                // a row that does something on Enter (0.0.234: a sound of the library, the tutorial restart)
+            public string ActName = "";
             public string Note = "";          // said after a change ("Takes effect at the next start.")
             public Action<bool> Changed;      // what the game needs besides the new value (routes: cancel a journey)
-            public string Label => ResetKeys ? "Reset all keys" : KeyEntry != null ? KeyName
+            public string Label => ResetKeys ? "Reset all keys" : Act != null ? ActName : KeyEntry != null ? KeyName
                 : string.IsNullOrEmpty(Entry.DisplayName) ? Entry.Identifier : Entry.DisplayName;
-            public string Value => ResetKeys ? "" : KeyEntry != null ? Hotkeys.Spoken(KeyEntry.Value) : Entry.Value ? "On" : "Off";
+            public string Value => ResetKeys || Act != null ? "" : KeyEntry != null ? Hotkeys.Spoken(KeyEntry.Value) : Entry.Value ? "On" : "Off";
             public string Line => Value.Length > 0 ? $"{Label}, {Value}" : Label;
         }
 
@@ -93,6 +95,11 @@ namespace NocturneAccess.Systems.Menus
         private static Item Bool(MelonPreferences_Entry<bool> entry, string note = "", Action<bool> changed = null)
             => new Item { Entry = entry, Note = note, Changed = changed };
 
+        private static Item Do(string name, Action act) => new Item { ActName = name, Act = act };
+
+        /// <summary>A row of the sound library: Enter plays the sound as a sample (the tutorial is not told).</summary>
+        private static Item Sound(string name, Action play) => Do(name, () => Earcons.Sample(play));
+
         internal static void Install()
         {
             Categories.Clear();
@@ -119,6 +126,26 @@ namespace NocturneAccess.Systems.Menus
                 Bool(Config.SecretSound),
                 Bool(Config.CameraSound),
                 Bool(Config.ChaseSound));
+            // 0.0.234 (Francesco, 4 Dec 2026): every sound the mod makes, by its meaning; Enter plays it, even when switched off above.
+            Cat("Sound library",
+                Sound("Wall bump: you walked into a wall", Earcons.Thud),
+                Sound("Door: a door can be gone through from here", Earcons.Door),
+                Sound("Fixed camera room: entering", Earcons.CameraFixed),
+                Sound("Free camera: back from a fixed camera room", Earcons.CameraFree),
+                Sound("Way on available in this area", Earcons.WayOn),
+                Sound("Secret area reached", Earcons.Secret),
+                Sound("Challenge section left", Earcons.SectionExit),
+                Sound("Alarm on", Earcons.AlarmOn),
+                Sound("Alarm off", Earcons.AlarmOff),
+                Sound("Chase: the pursuer is near", Earcons.ChasePulse));
+            // 0.0.234: the tutorial before the Conception (docs/TUTORIAL-PLAN.md).
+            Cat("Tutorial",
+                Bool(Config.TutorialOffer, changed: Tutorial.OfferChanged),
+                Do("Restart tutorial", () =>
+                {
+                    Tutorial.Restart();
+                    SpeechManager.Say("Tutorial restarted: it is offered again in a new game, before the Conception.", interrupt: true, force: true);
+                }));
             // 0.0.213: the player's keys, remapped here (debug keys stay in the cfg file only).
             Cat("Keys",
                 KeyRow(Config.KeyHelp, "Key help"),
@@ -139,6 +166,7 @@ namespace NocturneAccess.Systems.Menus
                 KeyRow(Config.KeyBattleVerbosity, "HP after actions"),
                 KeyRow(Config.KeyAreaRoutes, "Routes through other areas"),
                 KeyRow(Config.KeyModSettings, "Mod settings"),
+                KeyRow(Config.KeyTutorial, "Tutorial"),
                 new Item { ResetKeys = true });
 
             var action = AccessTools.Method(typeof(ModSettings), nameof(AfterAction));
@@ -191,6 +219,7 @@ namespace NocturneAccess.Systems.Menus
                 Log.Error($"{Tag} Window not drawn: {ex}");
             }
             Log.Info($"{Tag} Opened.");
+            Tutorial.Event("settings opened");
             SpeechManager.Say($"Mod settings. W and S: move. Enter: open. C: back. {RowLine()}", interrupt: true, force: true);
         }
 
@@ -205,6 +234,7 @@ namespace NocturneAccess.Systems.Menus
             _text = null;
             _panel = null;
             Log.Info($"{Tag} Closed.");
+            Tutorial.Event("settings closed");
             SpeechManager.Say("Mod settings closed.", interrupt: true, force: true);
         }
 
@@ -301,6 +331,13 @@ namespace NocturneAccess.Systems.Menus
             if (item.KeyEntry != null)
             {
                 StartCapture(item);
+                return;
+            }
+            if (item.Act != null)
+            {
+                Log.Info($"{Tag} {item.ActName}.");
+                try { item.Act(); }
+                catch (Exception ex) { Log.Error($"{Tag} {item.ActName}: {ex.Message}"); }
                 return;
             }
             bool on = !item.Entry.Value;
@@ -619,7 +656,7 @@ namespace NocturneAccess.Systems.Menus
                 for (int i = first; i < last; i++)
                     Row(sb, c.Items[i].Value.Length > 0 ? $"{c.Items[i].Label}: {c.Items[i].Value}" : c.Items[i].Label, i == c.Row);
                 string hint = _capture != null ? "Press the new key    Escape: cancel"
-                    : c.Name == "Keys" ? "W S: move    Enter: new key    C: back" : "W S: move    A D Enter: change    C: back";
+                    : c.Name == "Keys" ? "W S: move    Enter: new key    C: back" : c.Name == "Sound library" ? "W S: move    Enter: play    C: back" : "W S: move    A D Enter: change    C: back";
                 sb.Append($"\n<size=70%>{hint}</size>");
                 rows = last - first;
             }

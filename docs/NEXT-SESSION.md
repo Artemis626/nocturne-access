@@ -4,6 +4,8 @@
 
 Written 30 Sep 2026, updated in session 2 after the 0.0.10 test (analysis only), for a fresh chat. Read this first (after `CLAUDE.md`), then `docs/HANDOFF.md` (full project source of truth), `docs/class-index.md` (every verified name and UI path) and `docs/KEYS.md`. `docs/TEXT-HOOKING-HANDOFF.md` holds Francesco's Suikoden Access design notes that the readers follow.
 
+**RESUME (5 Dec 2026): 0.0.234 built, untested: the tutorial (`Systems/Tutorial.cs`), the Sound library and Tutorial categories in the settings window, the difficulty screen read (`DifficultyReader`). Francesco tests on a Chronicle new game; test steps in `docs/HANDOFF.md` last entry.**
+
 **RELEASE PLAN (4 Dec 2026, Francesco): the release waits on five steps, in order: the tutorial, a performance check, a copyright check, debug logging off by default, his rundown of future work. `docs/RELEASE-PLAN.md`, top section. He works on them in the following days.**
 
 **Tutorial additions (4 Dec 2026, later):** Francesco approved the 13 draft steps and added five points (step 0 first person and arrows, talking to a person, every sound explained with a way-on sample, a sound library in the settings window, lessons on how the game works). Studied in `docs/TUTORIAL-PLAN.md` section 8; waiting for his go-ahead.

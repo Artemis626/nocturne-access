@@ -68,6 +68,8 @@ namespace NocturneAccess.Input
             Add("directions to point of interest", Config.KeyPoiGuide, KeyCode.End, RouteGuide.Speak);
             Add("way on", Config.KeyWayOn, KeyCode.End, WayOn.Speak, shift: true);
             Add("where am I", Config.KeyWhereAmI, KeyCode.Delete, WhereAmI.Speak);
+            // 0.0.234: the tutorial before the Conception (F7: start, repeat a step, twice to skip; docs/TUTORIAL-PLAN.md).
+            Add("tutorial", Config.KeyTutorial, KeyCode.F7, Tutorial.Key);
         }
 
         internal static void Update()
@@ -111,6 +113,7 @@ namespace NocturneAccess.Input
                 {
                     Log.Debug($"Key {binding.Text} ({binding.Name})");
                     binding.Action();
+                    Tutorial.KeyUsed(binding.Name);
                 }
                 catch (Exception ex)
                 {

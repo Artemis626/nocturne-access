@@ -16,7 +16,7 @@ To write: what to download (the game, MelonLoader 0.6.1, the .NET 6 Desktop Runt
 
 ## 2. First steps
 
-To write: the keys you need from the very start: F1 for the keys of the screen you are on, F2 to repeat, Delete for where you are. Then the title screen, a new game, name entry and the first save, with what you hear on each.
+To write: the keys you need from the very start: F1 for the keys of the screen you are on, F2 to repeat, Delete for where you are. The difficulty screen says the highlighted level and its description ("NORMAL. The standard level of difficulty."). In the opening, before the Conception, the mod offers its tutorial: F7 starts it (README, "Tutorial"); this chapter will describe it once its wording is settled. Then the title screen, a new game, name entry and the first save, with what you hear on each.
 
 ## 3. Hearing the game
 
@@ -94,6 +94,10 @@ Every change is saved at once and takes effect straight away. Blobber mode is al
   - Way on: off, Shift+End only says "Way on is off", and the way-on tone is not played. For players who prefer to find their own way.
 - **Sounds:**
   - Wall bump sound, door tone, way-on tone, alarm tones (the Amala Temple), camera change tones (a soft swish and a low note when the game switches to a fixed camera, with its own controls; a higher note when the free camera returns), secret area and section exit tones (the Labyrinth), chase pulse (the Labyrinth's chase, when it is on).
+- **Sound library:** every sound the mod makes, named by what it means: "Wall bump: you walked into a wall", "Door: a door can be gone through from here", "Fixed camera room: entering", "Free camera: back from a fixed camera room", "Way on available in this area", and the rarer ones. Enter plays the sound, even when it is switched off under Sounds.
+- **Tutorial:**
+  - Offer the tutorial: on, a new game offers the tutorial before the Conception (F7 starts it); off, it is never offered.
+  - Restart tutorial: Enter, and the tutorial is offered again in the next new game, from the start.
 
 ### Keys
 

@@ -69,6 +69,8 @@ namespace NocturneAccess.Core
         internal static MelonPreferences_Entry<bool> AreaRoutes { get; private set; }
         internal static MelonPreferences_Entry<bool> WallBumpSound { get; private set; }
         internal static MelonPreferences_Entry<bool> WayOnEnabled { get; private set; }
+        internal static MelonPreferences_Entry<bool> TutorialOffer { get; private set; }
+        internal static MelonPreferences_Entry<string> KeyTutorial { get; private set; }
         internal static MelonPreferences_Entry<bool> WayOnSound { get; private set; }
         internal static MelonPreferences_Entry<bool> AlarmSound { get; private set; }
         internal static MelonPreferences_Entry<bool> DoorSound { get; private set; }
@@ -239,6 +241,15 @@ namespace NocturneAccess.Core
             // old key values, so every key entry is reset to its default once, when this marker is below 3 (see the reset below the Debug section).
             KeyLayout = keys.CreateEntry("KeyLayout", 1, "Key layout version",
                 "Do not change: the mod uses it to move saved keys to a new default layout once.");
+            // 0.0.234: the tutorial before the Conception (Francesco, 5 Dec 2026; docs/TUTORIAL-PLAN.md). Its progress is kept in
+            // UserData/NocturneAccess/Tutorial.txt, per player, not per save.
+            MelonPreferences_Category tutorial = MelonPreferences.CreateCategory("NocturneAccess_Tutorial", "Tutorial");
+            tutorial.SetFilePath(FilePath, true, false);
+            TutorialOffer = tutorial.CreateEntry("Offer", true, "Offer the tutorial",
+                "In a new game, before the Conception, the mod offers a short tutorial of its own keys (F7 starts it). Off: never offered.");
+            KeyTutorial = keys.CreateEntry("Tutorial", "F7", "Tutorial key",
+                "While the tutorial runs: repeats the current step; pressed twice quickly, skips it. When the tutorial is offered: starts it.");
+
             MelonPreferences_Category debug = MelonPreferences.CreateCategory("NocturneAccess_Debug", "Debug");
             debug.SetFilePath(FilePath, true, false);
             VerboseLogging = debug.CreateEntry("VerboseLogging", false, "Verbose logging",
@@ -276,7 +287,7 @@ namespace NocturneAccess.Core
         internal static MelonPreferences_Entry<string>[] KeyEntries() => new[] { KeyRepeat, KeyWhereAmI, KeyBattleVerbosity, KeyBattleStatus,
             KeyBattleEnemies, KeyBattleLog, KeyDumpUi, KeyToggleProbe, KeyNavDump, KeyBattleDump, KeyBlobber, KeyCentre,
             KeyPoiNext, KeyPoiPrevious, KeyPoiFilterNext, KeyPoiFilterPrevious, KeyPoiWalk, KeyPoiGuide, KeyWayOn,
-            KeyAreaRoutes, KeyHelp, KeyModSettings };
+            KeyAreaRoutes, KeyHelp, KeyModSettings, KeyTutorial };
 
         /// <summary>Writes a setting changed in game (F7, F8) to the file; a failure is logged, never thrown.</summary>
         internal static void Save<T>(MelonPreferences_Entry<T> entry)

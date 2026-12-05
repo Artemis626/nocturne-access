@@ -405,6 +405,7 @@ namespace NocturneAccess.Systems.Navigation
             _viewFacing = goal;
             _haveView = true;
             Say($"{TextUtil.Capitalize(GridSense.FacingName(goal))}, {Describe(v.Ahead, "ahead")}.");
+            Tutorial.Turned();
         }
 
         /// <summary>

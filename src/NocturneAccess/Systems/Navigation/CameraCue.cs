@@ -62,6 +62,7 @@ namespace NocturneAccess.Systems.Navigation
             // At the first reading only a fixed camera is news (a save loaded in a fixed-camera room).
             if (first && mode == 0)
                 return;
+            Tutorial.Camera(mode == 1);
             bool on = Config.CameraSound?.Value ?? true;
             Log.Info($"[Nav] Camera: {(mode == 1 ? $"fixed (cammode {gb.cammode})" : "free")} in field {gb.fieldID} area {gb.areaID}, held {now - _seenSince} ms with movement back: tone{(on ? "" : " (off in the config)")}.");
             if (!on)

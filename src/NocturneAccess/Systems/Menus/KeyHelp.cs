@@ -114,6 +114,8 @@ namespace NocturneAccess.Systems.Menus
                 Add("centre on the square", "centre on the square");
                 Add("blobber mode", "blobber mode on or off");
                 Add("mod settings", "mod settings");
+                if (Tutorial.Running)
+                    Add("tutorial", "repeat the tutorial step, twice to skip it");
             }
             else if (WhereAmI.GameLoaded)
             {

@@ -299,3 +299,33 @@ About 20 short moments in all, most reacting to what happens, still skippable wi
 - The way-on sample: A (tone and a Shift+End press) or B (a real one-off way on).
 - The sound library's category name and row labels; whether to build it first, apart from the tutorial.
 - Which "how the game works" lessons to keep, and the others he has in mind.
+
+## 9. Francesco's decisions (5 Dec 2026): build now
+
+- **Way on:** tested in the hospital with no real target: the player is asked to press Shift+End and hears "None known for this
+  area." The tutorial says it is an optional feature with its own sound when an area has one, that it can be switched off
+  completely in the settings (Navigation, "Way on"), and that nearly all way-on areas come from about halfway through the game:
+  the first half hardly needs it. (Option A of 8.3, with these points.)
+- **Fixed-camera rooms:** introduced once, the first time the player enters such a room in the prologue: rooms where the game
+  holds the camera, different from both first and third person. Never said again.
+- **Sounds:** only the sounds the player meets now are explained (wall thud, door tone, camera tones, the way-on tone). Rare
+  ones (secret area and the like) are not: they would raise expectations for things that hardly happen. The tutorial points to
+  the settings window's **sound library** for every sound and its meaning.
+- **Build the tutorial now;** Francesco tests it on a regular Chronicle new game. The first sections of the game may need fixes.
+- **The difficulty selection screen is silent:** drawn only as graphics, one of very few such live screens. Find a way to read it.
+- Save files backed up before the work: `save-backups/2026-12-05_09-25_before-tutorial`.
+
+## 10. Built: 0.0.234 (5 Dec 2026, untested)
+
+- `Systems/Tutorial.cs`: offer, 13 steps in order (each waiting for its place), done-early, reactions (fixed-camera room once,
+  overhead map once, first wall thud, first door tone, first door gone through), idle hint after 60 s, F7 (start, repeat,
+  twice to skip), progress in `UserData/NocturneAccess/Tutorial.txt`; ends on reaching a field after the Conception (only when it
+  was running: a player who never started it is offered it again in the next new game).
+- Way-on step as decided: Shift+End pressed in the hospital ("None known for this area."), then the way-on sound as a sample and
+  the line: optional, nearly every way-on area from about halfway, switch it off in Navigation, Way on.
+- Rare sounds are not explained; the settings step points to the Sound library.
+- Hooks: `Hotkeys` (every action), `BlobberMode.AnnounceTurn`, `AutoWalk.Stop`, `CameraCue`, `ModSettings` open and close,
+  `Earcons.Play` (not for samples: `Earcons.Sample`).
+- Settings window: categories "Sound library" (ten sounds, Enter plays) and "Tutorial" (Offer the tutorial, Restart tutorial);
+  Keys gets "Tutorial" (F7). Config `[NocturneAccess_Tutorial] Offer`, `[NocturneAccess_Keys] Tutorial`.
+- Every line is a draft for Francesco's wording; the test run decides the timing.

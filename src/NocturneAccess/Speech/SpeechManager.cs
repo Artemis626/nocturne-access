@@ -109,6 +109,12 @@ namespace NocturneAccess.Speech
         /// Queues a line that no interrupt may cut until holdMs after the reader receives it (0.0.84: the plane shift words,
         /// cut 0.7 s after they were said by a Page Up filter key, 15 Oct 2026 21:29:44). Never interrupts anything itself.
         /// </summary>
+        /// <summary>Milliseconds since the last line was queued (0.0.234: the tutorial waits for the mod's own line about an action).</summary>
+        internal static long MsSinceLastLine
+        {
+            get { lock (Gate) return Clock.ElapsedMilliseconds - _lastTimeMs; }
+        }
+
         internal static void SayHeld(string text, int holdMs)
         {
             if (string.IsNullOrWhiteSpace(text))

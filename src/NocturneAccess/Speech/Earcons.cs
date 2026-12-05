@@ -214,10 +214,25 @@ namespace NocturneAccess.Speech
             return Wav(samples, rate);
         }
 
+        /// <summary>
+        /// Plays a sound as a sample (0.0.234: the settings window's sound library, the tutorial's way-on sample): the tutorial is not
+        /// told, since nothing happened in the game.
+        /// </summary>
+        internal static void Sample(Action play)
+        {
+            _sampling = true;
+            try { play(); }
+            finally { _sampling = false; }
+        }
+
+        private static bool _sampling;
+
         private static void Play(ref GCHandle handle, Func<byte[]> make, string what)
         {
             if (_failed)
                 return;
+            if (!_sampling)
+                Systems.Tutorial.Heard(what);
             try
             {
                 if (!handle.IsAllocated)

@@ -1,0 +1,607 @@
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.IO;
+using System.Linq;
+using Il2Cpp;
+using Il2Cppfield_H;
+using MelonLoader.Utils;
+using NocturneAccess.Core;
+using NocturneAccess.Input;
+using NocturneAccess.Speech;
+using NocturneAccess.Systems.Dialogue;
+using NocturneAccess.Systems.Menus;
+using NocturneAccess.Systems.Navigation;
+using UnityEngine;
+using UnityInput = UnityEngine.Input;
+
+namespace NocturneAccess.Systems
+{
+    /// <summary>
+    /// The tutorial before the Conception (0.0.234; Francesco, 4 and 5 Dec 2026; docs/TUTORIAL-PLAN.md sections 8 and 9): optional,
+    /// brief and interactive. It teaches the mod's keys and how the game works where that matters to a blind player (fixed-camera
+    /// rooms, the overhead map), never how Nocturne is played: no place, person or goal is ever named.
+    ///
+    /// Where: the prologue's fields, read offline: 11 Yoyogi-koen Station (play starts there), 1 the Tokyo map, 14 the Shinjuku
+    /// Medical Center before the Conception. The rooftop's event 618 leads to field 15; any later field ends the tutorial for good.
+    ///
+    /// How: offered once the player has control ("F7 starts it"). Steps follow in order, each waiting for its place (a step for
+    /// first person waits for a free-camera room, the hospital's steps for the hospital); a step the player has already done is
+    /// done. Lessons that react to the game (a fixed-camera room, the map, the first wall thud, door tone, door gone through) are
+    /// said once when they happen. Lines wait for the player's control and for the mod's own line about an action; the tutorial
+    /// only listens and speaks, it never blocks a key. F7 repeats a step, F7 twice skips it. Progress per player, not per save:
+    /// UserData/NocturneAccess/Tutorial.txt. Every line is mod wording, drafts for Francesco's approval.
+    /// </summary>
+    internal static class Tutorial
+    {
+        private const string Tag = "[Tutorial]";
+        private const long SettleMs = 2500;          // after a field or area change, before any line
+        private const long QuietAfterDialogueMs = 2500;
+        private const long QuietAfterLineMs = 900;   // the mod's own line about an action goes first
+        private const long IdleHintMs = 60000;
+        private const long DoublePressMs = 700;
+        private const long TalkAfterWalkMs = 30000, TalkAfterEnterMs = 4000;
+
+        private enum State { None, Offered, Running, Done }
+
+        private sealed class Step
+        {
+            public string Id;
+            public Func<string> Line;
+            public Func<fldGlobalWork_t, bool> Where;
+            public Func<string, bool> Counts;
+            public int Need = 1;
+            public Func<string> After;          // said once the step is done (the way-on step)
+            public Action AfterSound;           // played before After
+        }
+
+        private sealed class Pending
+        {
+            public string Text;
+            public Action Sound;
+            public long SoundMs = -1;           // when the sound was played; the text waits SoundGapMs after it
+        }
+
+        private const long SoundGapMs = 800;
+        private static readonly Stopwatch Clock = Stopwatch.StartNew();
+        private static readonly List<Step> Steps = new List<Step>();
+        private static readonly HashSet<string> Done = new HashSet<string>();
+        private static readonly HashSet<string> Said = new HashSet<string>();
+        private static readonly Dictionary<string, int> Counts = new Dictionary<string, int>();
+        private static readonly Queue<Pending> Queue = new Queue<Pending>();
+        private static readonly Queue<string> Events = new Queue<string>();
+        private static readonly object Lock = new object();
+
+        private static State _state;
+        private static bool _loaded;
+        private static int _offersThisSession;
+        private static int _field = -1, _area = -1;
+        private static long _changedMs;
+        private static string _announced = "";
+        private static bool _hinted;
+        private static long _activityMs;
+        private static int _moves = -1;
+        private static long _personMs = long.MinValue / 2, _enterMs = long.MinValue / 2;
+        private static string _lastPage = "";
+        private static long _lastKeyMs = long.MinValue / 2;
+        private static bool _closingSaid;
+
+        private static string FilePath => Path.Combine(MelonEnvironment.UserDataDirectory, "NocturneAccess", "Tutorial.txt");
+
+        internal static bool Running => _state == State.Running;
+
+        // ---- The prologue ----
+
+        /// <summary>Fields 11, 1 and 14: before the Conception (event fields 500 and up and battles 200 to 299 are neither).</summary>
+        private static bool Prologue(int field) => field == 11 || field == 1 || field == 14;
+
+        /// <summary>A field the player reaches only after the Conception (field 15 first).</summary>
+        private static bool AfterConception(int field) => field >= 2 && field < 200 && !Prologue(field);
+
+        // ---- Events from the mod's systems ----
+
+        /// <summary>Hotkeys: an action ran (its binding name).</summary>
+        internal static void KeyUsed(string name)
+        {
+            if (name != "tutorial")
+                Event("key:" + name);
+        }
+
+        /// <summary>BlobberMode: a turn said the facing.</summary>
+        internal static void Turned() => Event("turn");
+
+        /// <summary>AutoWalk.Stop: a walk ended (person: its target was a person, and it arrived or got near).</summary>
+        internal static void WalkEnded(bool person, string speech)
+        {
+            if (person && speech != null && (speech.StartsWith("Arrived", StringComparison.Ordinal) || speech.StartsWith("Near", StringComparison.Ordinal)))
+                _personMs = Clock.ElapsedMilliseconds;
+            Event("walk");
+        }
+
+        /// <summary>CameraCue: the camera the player now has (fixed or free), whether its tone is on or off.</summary>
+        internal static void Camera(bool fixedCamera)
+        {
+            if (fixedCamera)
+                Event("camera fixed");
+        }
+
+        /// <summary>Earcons: a sound played for something that happened (not a sample).</summary>
+        internal static void Heard(string what) => Event("sound:" + what);
+
+        /// <summary>ModSettings: "settings opened", "settings closed".</summary>
+        internal static void Event(string e)
+        {
+            lock (Lock)
+                Events.Enqueue(e);
+        }
+
+        // ---- Steps (drafts: every line needs Francesco's approval) ----
+
+        private static string K(string name) => Hotkeys.KeyText(name);
+
+        private static void BuildSteps()
+        {
+            if (Steps.Count > 0)
+                return;
+            Steps.Add(new Step
+            {
+                Id = "view",
+                Line = () => (FirstPersonView.On ? "" : "Press V for first person. ")
+                    + "Nocturne Access plays best in first person, square by square, like a dungeon crawler: this is blobber mode, on by default. "
+                    + "Turn with the left and right arrows, or A and D: each turn says the way you face and what is ahead. Turn twice.",
+                Where = gb => !FieldState.WorldMap(gb) && gb.cammode == 0,
+                Counts = e => e == "turn",
+                Need = 2,
+            });
+            Steps.Add(new Step
+            {
+                Id = "repeat",
+                Line = () => $"{K("repeat")} repeats the last thing the mod said. Try it.",
+                Where = gb => true,
+                Counts = e => e == "key:repeat",
+            });
+            Steps.Add(new Step
+            {
+                Id = "where",
+                Line = () => $"{K("where am I")} says where you are, which way you face, and the nearest thing around you.",
+                Where = gb => true,
+                Counts = e => e == "key:where am I",
+            });
+            Steps.Add(new Step
+            {
+                Id = "list",
+                Line = () => $"{K("next point of interest")} and {K("previous point of interest")} go through the things around you: doors, people, items. This is the Pages list. Try both.",
+                Where = gb => true,
+                Counts = e => e == "key:next point of interest" || e == "key:previous point of interest",
+                Need = 2,
+            });
+            Steps.Add(new Step
+            {
+                Id = "guide",
+                Line = () => $"{K("directions to point of interest")} names the point you chose, and tells you how to walk there yourself.",
+                Where = gb => true,
+                Counts = e => e == "key:directions to point of interest",
+            });
+            Steps.Add(new Step
+            {
+                Id = "walk",
+                Line = () => $"{K("walk to point of interest")} walks there for you. Any movement key stops the walk.",
+                Where = gb => true,
+                Counts = e => e == "walk",
+            });
+            Steps.Add(new Step
+            {
+                Id = "talk",
+                Line = () => $"Choose a person in the Pages list, walk there with {K("walk to point of interest")}, then press Enter to talk. The walk stops at the game's prompt and leaves Enter to you.",
+                Where = gb => !FieldState.WorldMap(gb),
+                Counts = e => e == "talk",
+            });
+            Steps.Add(new Step
+            {
+                Id = "filter",
+                Line = () => $"{K("next point of interest filter")} and {K("previous point of interest filter")} filter the Pages list: only doors, only people, and so on.",
+                Where = gb => true,
+                Counts = e => e == "key:next point of interest filter" || e == "key:previous point of interest filter",
+            });
+            Steps.Add(new Step
+            {
+                Id = "status",
+                Line = () => $"{K("party status")} says your HP and MP, also outside battle.",
+                Where = gb => gb.fieldID == 14,
+                Counts = e => e == "key:party status",
+            });
+            Steps.Add(new Step
+            {
+                Id = "centre",
+                Line = () => $"In first person, {K("centre on the square")} puts you back in the middle of your square, and says what is around you.",
+                Where = gb => gb.fieldID == 14 && gb.cammode == 0 && FirstPersonView.On,
+                Counts = e => e == "key:centre on the square",
+            });
+            Steps.Add(new Step
+            {
+                Id = "wayon",
+                Line = () => $"{K("way on")} is the way on: in the hardest dungeons it names the way forward. Press {K("way on")} now.",
+                Where = gb => gb.fieldID == 14,
+                Counts = e => e == "key:way on",
+                AfterSound = () => Earcons.Sample(Earcons.WayOn),
+                After = () => "That was the way-on sound: it plays when an area has a way on. Here there is none. The way on is optional, "
+                    + "and nearly every area that has one comes from about halfway through the game: the first half hardly needs it. "
+                    + "If you would rather do without it, switch it off in the settings, Navigation, Way on.",
+            });
+            Steps.Add(new Step
+            {
+                Id = "settings",
+                Line = () => $"{K("mod settings")} opens the mod's settings. Its Sound library plays every sound the mod makes, with its meaning, "
+                    + $"and its Tutorial category switches this tutorial off or restarts it. Open the settings now, then close them with {K("mod settings")}.",
+                Where = gb => gb.fieldID == 14,
+                Counts = e => e == "settings closed",
+            });
+            Steps.Add(new Step
+            {
+                Id = "help",
+                Line = () => $"Last one: {K("key help")} says the keys of the screen you are on, in menus and battles too. Try it.",
+                Where = gb => gb.fieldID == 14,
+                Counts = e => e == "key:key help",
+            });
+        }
+
+        // ---- Reacting lessons ----
+
+        private static string Reaction(string e, fldGlobalWork_t gb)
+        {
+            switch (e)
+            {
+                case "camera fixed":
+                    return Once("camera", "This room has a fixed camera: the game holds the view, unlike first and third person. "
+                        + $"The keys move by the screen, up is away from the camera, and {K("directions to point of interest")} gives up, down, left and right. "
+                        + "A swish and a low note mark the way into such a room, a higher note the way back.");
+                case "sound:thud":
+                    return Once("thud", "That thud was a wall: you walked into it.");
+                case "sound:door tone":
+                    return Once("door", "That knock means a door can be gone through from where you stand.");
+            }
+            return null;
+        }
+
+        private static string Once(string id, string text)
+        {
+            if (!Said.Add(id))
+                return null;
+            Save();
+            return text;
+        }
+
+        // ---- Each frame ----
+
+        internal static void Tick()
+        {
+            Load();
+            BuildSteps();
+            fldGlobalWork_t gb = fldGlobal.fldGb;
+            long now = Clock.ElapsedMilliseconds;
+            List<string> events;
+            lock (Lock)
+            {
+                events = Events.ToList();
+                Events.Clear();
+            }
+            if (gb == null)
+                return;
+
+            int field = gb.fieldID, area = gb.areaID;
+            if (field != _field || area != _area)
+            {
+                bool sameField = field == _field;
+                if (_state == State.Running && sameField && (field == 11 || field == 14) && FieldState.IsExploring && _area >= 0)
+                    Queue.Enqueue(new Pending { Text = Once("explored", "Doors you have been through are now called explored in the Pages list.") });
+                _field = field;
+                _area = area;
+                _changedMs = now;
+            }
+
+            if (AfterConception(field) && FieldState.IsExploring)
+            {
+                Leave();
+                return;
+            }
+            if (!Prologue(field))
+                return;
+
+            if (FieldState.IsExploring && UnityInput.GetKeyDown(KeyCode.Return))
+                _enterMs = now;
+            string page = DialogueReader.LastUtterance;
+            if (page != _lastPage)
+            {
+                _lastPage = page;
+                if (page.Length > 0 && (now - _personMs < TalkAfterWalkMs || now - _enterMs < TalkAfterEnterMs))
+                    events.Add("talk");
+            }
+            int moves = FieldState.MoveCount;
+            if (moves != _moves)
+            {
+                _moves = moves;
+                _activityMs = now;
+            }
+
+            if (_state != State.Running)
+            {
+                Offer(gb, now);
+                return;
+            }
+
+            foreach (string e in events)
+            {
+                _activityMs = now;
+                string reaction = Reaction(e, gb);
+                if (reaction != null)
+                    Queue.Enqueue(new Pending { Text = reaction });
+                foreach (Step s in Steps)
+                {
+                    if (Done.Contains(s.Id) || !s.Counts(e))
+                        continue;
+                    Counts.TryGetValue(s.Id, out int n);
+                    Counts[s.Id] = ++n;
+                    if (n >= s.Need)
+                        Finish(s, early: s.Id != _announced);
+                }
+            }
+            if (FieldState.WorldMap(gb))
+            {
+                string map = Once("map", "This is the overworld map, seen from above. The arrow keys move north, south, east and west, "
+                    + "and the Pages list holds the entrances.");
+                if (map != null)
+                    Queue.Enqueue(new Pending { Text = map });
+            }
+
+            if (!Ready(now))
+                return;
+            if (Deliver(now))
+                return;
+
+            Step current = Current(gb);
+            if (current == null)
+            {
+                if (Steps.All(s => Done.Contains(s.Id)))
+                {
+                    _state = State.Done;
+                    Save();
+                    Log.Info($"{Tag} Every step done.");
+                    SpeechManager.Say("That's the end of the tutorial. Enjoy the game.");
+                }
+                return;
+            }
+            if (current.Id != _announced)
+            {
+                _announced = current.Id;
+                _hinted = false;
+                _activityMs = now;
+                Log.Info($"{Tag} Step {current.Id}.");
+                SpeechManager.Say(current.Line());
+                return;
+            }
+            if (!_hinted && now - _activityMs > IdleHintMs)
+            {
+                _hinted = true;
+                Log.Info($"{Tag} Step {current.Id}: idle, said again.");
+                SpeechManager.Say(current.Line());
+            }
+        }
+
+        private static Step Current(fldGlobalWork_t gb)
+        {
+            foreach (Step s in Steps)
+            {
+                if (Done.Contains(s.Id))
+                    continue;
+                if (s.Where(gb))
+                    return s;
+            }
+            return null;
+        }
+
+        private static void Finish(Step s, bool early)
+        {
+            if (!Done.Add(s.Id))
+                return;
+            Log.Info($"{Tag} Step {s.Id} done{(early ? " (before it was asked)" : "")}.");
+            if (s.After != null)
+                Queue.Enqueue(new Pending { Text = s.After(), Sound = s.AfterSound });
+            Save();
+        }
+
+        /// <summary>The player has control, no scene or prompt is due, and the mod's own line about the last action has gone first.</summary>
+        private static bool Ready(long now)
+            => FieldState.IsExploring && now - _changedMs >= SettleMs
+               && !DialogueReader.PageDue && !DialogueReader.SpokeWithin(QuietAfterDialogueMs) && !AnnouncementReader.AnyDue
+               && !ModSettings.IsOpen && !AutoWalk.Active && SpeechManager.MsSinceLastLine >= QuietAfterLineMs;
+
+        /// <summary>A waiting reaction or follow-up: true while one is being given (a sound, then its line).</summary>
+        private static bool Deliver(long now)
+        {
+            while (Queue.Count > 0 && Queue.Peek().Text == null)
+                Queue.Dequeue();
+            if (Queue.Count == 0)
+                return false;
+            Pending p = Queue.Peek();
+            if (p.Sound != null && p.SoundMs < 0)
+            {
+                p.SoundMs = now;
+                p.Sound();
+                return true;
+            }
+            if (p.SoundMs >= 0 && now - p.SoundMs < SoundGapMs)
+                return true;
+            Queue.Dequeue();
+            Log.Info($"{Tag} Said: {p.Text}");
+            SpeechManager.Say(p.Text);
+            return true;
+        }
+
+        // ---- Offer, start, end ----
+
+        private static void Offer(fldGlobalWork_t gb, long now)
+        {
+            if (_state == State.Done || !(Config.TutorialOffer?.Value ?? true) || _offersThisSession >= 2)
+                return;
+            // Once per place: at the first free moment in the session, then once more on reaching another field.
+            if (_offersThisSession == 1 && _field == _offerField)
+                return;
+            if (!Ready(now) || now - _changedMs < SettleMs + 1000)
+                return;
+            _offersThisSession++;
+            _offerField = _field;
+            if (_state == State.None)
+            {
+                _state = State.Offered;
+                Save();
+            }
+            Log.Info($"{Tag} Offered in field {gb.fieldID} area {gb.areaID}.");
+            SpeechManager.Say($"Nocturne Access tutorial: it teaches the mod's keys, not the game. Press {K("tutorial")} to start it, or just play on to skip it.");
+        }
+
+        private static int _offerField = -1;
+
+        private static void Start()
+        {
+            _state = State.Running;
+            _announced = "";
+            Save();
+            Log.Info($"{Tag} Started.");
+            SpeechManager.Say($"Tutorial started. {K("tutorial")} repeats a step; pressed twice, it skips the step.", interrupt: true, force: true);
+        }
+
+        /// <summary>A field after the Conception: the tutorial is over for good, finished or not.</summary>
+        private static void Leave()
+        {
+            // Only a tutorial in progress ends here: a player who never started it (or loads a later save first) is offered it again
+            // in the next new game; "Offer the tutorial" off stops that.
+            if (_state != State.Running)
+                return;
+            bool wasRunning = true;
+            _state = State.Done;
+            Save();
+            Log.Info($"{Tag} Ended: the Conception is past ({(wasRunning ? "steps left: " + string.Join(", ", Steps.Where(s => !Done.Contains(s.Id)).Select(s => s.Id)) : "never started")}).");
+            if (wasRunning && !_closingSaid)
+            {
+                _closingSaid = true;
+                SpeechManager.Say($"The tutorial has ended. {K("key help")} says the keys of any screen.");
+            }
+        }
+
+        /// <summary>F7: start when offered, repeat the step, or skip it on a second press.</summary>
+        internal static void Key()
+        {
+            Load();
+            BuildSteps();
+            fldGlobalWork_t gb = fldGlobal.fldGb;
+            long now = Clock.ElapsedMilliseconds;
+            bool prologue = gb != null && Prologue(gb.fieldID);
+            if (!prologue)
+            {
+                SpeechManager.Say("The tutorial runs only in a new game, before the Conception. The settings' Tutorial category can restart it.", interrupt: true, force: true);
+                return;
+            }
+            if (_state == State.Done)
+            {
+                SpeechManager.Say("The tutorial is finished. The settings' Tutorial category can restart it.", interrupt: true, force: true);
+                return;
+            }
+            if (_state != State.Running)
+            {
+                Start();
+                return;
+            }
+            Step current = Current(gb);
+            bool twice = now - _lastKeyMs < DoublePressMs;
+            _lastKeyMs = now;
+            if (current == null)
+            {
+                SpeechManager.Say("The next step comes in a later place.", interrupt: true, force: true);
+                return;
+            }
+            if (twice && current.Id == _announced)
+            {
+                _lastKeyMs = long.MinValue / 2;
+                Log.Info($"{Tag} Step {current.Id} skipped.");
+                Done.Add(current.Id);
+                Save();
+                SpeechManager.Say("Step skipped.", interrupt: true, force: true);
+                return;
+            }
+            _announced = current.Id;
+            _hinted = false;
+            SpeechManager.Say(current.Line(), interrupt: true, force: true);
+        }
+
+        /// <summary>The settings window: switched off (ends it now) or restarted (offered again in the prologue).</summary>
+        internal static void Restart()
+        {
+            Load();
+            _state = State.None;
+            Done.Clear();
+            Said.Clear();
+            Counts.Clear();
+            Queue.Clear();
+            _announced = "";
+            _offersThisSession = 0;
+            _offerField = -1;
+            _closingSaid = false;
+            Save();
+            Log.Info($"{Tag} Restarted.");
+        }
+
+        internal static void OfferChanged(bool on)
+        {
+            if (on || _state != State.Running)
+                return;
+            _state = State.Done;
+            Save();
+            Log.Info($"{Tag} Switched off in the settings.");
+        }
+
+        // ---- Progress file ----
+
+        private static void Load()
+        {
+            if (_loaded)
+                return;
+            _loaded = true;
+            try
+            {
+                if (!File.Exists(FilePath))
+                    return;
+                foreach (string raw in File.ReadAllLines(FilePath))
+                {
+                    string line = raw.Trim();
+                    if (line.StartsWith("state ", StringComparison.Ordinal) && Enum.TryParse(line.Substring(6), out State s))
+                        _state = s;
+                    else if (line.StartsWith("done ", StringComparison.Ordinal))
+                        Done.Add(line.Substring(5));
+                    else if (line.StartsWith("said ", StringComparison.Ordinal))
+                        Said.Add(line.Substring(5));
+                }
+                Log.Info($"{Tag} Progress: {_state}, {Done.Count} steps done.");
+            }
+            catch (Exception ex)
+            {
+                Log.Warn($"{Tag} Progress not read: {ex.Message}");
+            }
+        }
+
+        private static void Save()
+        {
+            try
+            {
+                Directory.CreateDirectory(Path.GetDirectoryName(FilePath));
+                var lines = new List<string> { "# Nocturne Access tutorial progress (the settings' Tutorial category restarts it).", "state " + _state };
+                lines.AddRange(Done.Select(d => "done " + d));
+                lines.AddRange(Said.Select(d => "said " + d));
+                File.WriteAllLines(FilePath, lines);
+            }
+            catch (Exception ex)
+            {
+                Log.Warn($"{Tag} Progress not written: {ex.Message}");
+            }
+        }
+    }
+}
