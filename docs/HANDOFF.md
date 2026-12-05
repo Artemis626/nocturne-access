@@ -1381,3 +1381,13 @@ Francesco's report after the compact, matched to the log:
 5. While a step's line is speaking, press the volume key: the line stops; about a second after you stop, it continues from the sentence that was cut.
 6. Talk to the ticket person or the vending machine: no tutorial line while the dialogue box is up.
 Read afterwards: `[Tutorial]` (cut, resumed), `[Name] Button cursor`, `[Difficulty]`.
+
+## 5 Dec 2026, 18:29 session (`session_2026-12-05_18-29-38.log`, 0.0.236): prologue and tutorial run in full; 0.0.237 (built and pushed, not yet tested)
+
+**Verified (Francesco):** the whole prologue played naturally; once started, the tutorial "worked quite well", simple and effective, reacting in real time; the name entry buttons speak. 0.0.236's cut detection fired as designed (`Line cut by a key 340 ms in`).
+
+- **Offer never came on its own** (his point 1): `Tutorial.txt` still said "Running, 9 steps done" from the morning's run (state loaded 18:30:06). The steps left belong to the hospital, so the station had nothing to offer or say; he restarted it from the settings (18:38) and it was offered at once. **0.0.237:** `Tutorial.NewGame()`, called when the difficulty screen opens: a tutorial left Running or Offered starts over (finished or switched off stays so).
+- **"Choose a difficulty." missing** (point 2): the screen counted as opened on the first poll that saw it, before its note was written; that poll returned on the empty note and the heading was lost (18:32:06 said only "NORMAL..."). **0.0.237:** `_headingDue`, kept until the line is said.
+- **Opening movie** (point 4): nothing spoken from launch to the title menu (scene `xrd773` 18:30:09, title menu 18:31:37). `dds3TitleMain.titleMovePlayCheck` is protected code (no readable disassembly); the game's movies play through Unity's VideoPlayer in `mviManager.video`. **0.0.237:** `Systems/Menus/OpeningMovie.cs`: when that player starts while no save is loaded (`WhereAmI.GameLoaded` false), Francesco's line: "Opening movie, followed by title screen: press Enter to skip the movie, then press Enter again to access the main menu." Once per playback (the title replays the movie when idle). Logged `[Movie] Playing (movie N, ...)`. Reference `UnityEngine.VideoModule` added.
+
+**Test:** launch the game: the movie line while the opening plays; Enter, Enter, the title menu. NEW GAME: CHRONICLE: "Choose a difficulty. NORMAL. ...". In the station after Isamu's messages: the offer, without restarting anything in the settings (his file is Running from this run: it is cleared at the difficulty screen). Read `[Movie]`, `[Difficulty]`, `[Tutorial] New game`.

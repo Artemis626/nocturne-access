@@ -32,6 +32,7 @@ namespace NocturneAccess.Systems.Menus
         private static readonly Stopwatch Clock = Stopwatch.StartNew();
         private static long _nextPoll;
         private static bool _shown;
+        private static bool _headingDue;
         private static string _note = "";
         private static int _cursor = int.MinValue;
         private static bool _failed;
@@ -71,8 +72,15 @@ namespace NocturneAccess.Systems.Menus
             }
             string note = NoteText();
             int cursor = ModeSelect.modeCursurCnt;
-            bool opening = !_shown;
+            if (!_shown)
+            {
+                // 0.0.237: kept until said. The screen shows before its note is written (Francesco, 18:32 session: the opening
+                // was used up on an empty note and "Choose a difficulty." never came).
+                _headingDue = true;
+                Tutorial.NewGame();
+            }
             _shown = true;
+            bool opening = _headingDue;
             if (note.Length == 0 || (note == _note && cursor == _cursor))
                 return;
             bool noteChanged = note != _note;
@@ -86,6 +94,7 @@ namespace NocturneAccess.Systems.Menus
             string line = (name.Length > 0 ? name + ". " : "") + note;
             if (opening)
                 line = "Choose a difficulty. " + line;   // Francesco, 5 Dec 2026: context before the level, once per opening
+            _headingDue = false;
             SpeechManager.Say(line, interrupt: true, force: true);
             RepeatBuffer.Record(line);
         }

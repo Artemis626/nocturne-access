@@ -700,6 +700,21 @@ namespace NocturneAccess.Systems
             Log.Info($"{Tag} Restarted.");
         }
 
+        /// <summary>
+        /// The difficulty screen opened: a new game starts (0.0.237). A tutorial left unfinished or never started in an earlier game
+        /// starts over, so it is offered again (Francesco's 18:29 session: the file said "Running, 9 steps done" from the morning's
+        /// run, the steps left were the hospital's, and the station never offered or said anything). A finished tutorial, or one
+        /// switched off in the settings, stays so.
+        /// </summary>
+        internal static void NewGame()
+        {
+            Load();
+            if (_state == State.Done || _state == State.None)
+                return;
+            Log.Info($"{Tag} New game: progress ({_state}, {Done.Count} steps done) cleared.");
+            Restart();
+        }
+
         internal static void OfferChanged(bool on)
         {
             if (on || _state != State.Running)

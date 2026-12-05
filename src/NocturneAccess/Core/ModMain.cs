@@ -20,7 +20,7 @@ namespace NocturneAccess.Core
     public sealed class ModMain : MelonMod
     {
         internal const string ModName = "Nocturne Access";
-        internal const string ModVersion = "0.0.236";
+        internal const string ModVersion = "0.0.237";
         internal const string ModAuthor = "Francesco";
 
         public override void OnInitializeMelon()
@@ -93,6 +93,7 @@ namespace NocturneAccess.Core
             ("config", ConfigReader.Tick),
             ("name entry", NameEntryReader.Tick),
             ("difficulty", DifficultyReader.Tick),
+            ("opening movie", OpeningMovie.Tick),
             ("status", StatusReader.Tick),
             ("camp lists", CampListReader.Tick),
             ("party status", PartyStatus.Tick),

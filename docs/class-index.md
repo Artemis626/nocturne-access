@@ -519,6 +519,7 @@ Sources: read-only disassembly of `GameAssembly.dll` (`tools/native/dis.sh`, `co
 | `Input.GetKeyDown(KeyCode.V)` | Proxy, UnityEngine.InputLegacyModule | `FirstPersonView`: V (Toggle POV) toggles first person; read only, the game still gets the key (the NavProbe story-flag capture on V was removed in 0.0.67) |
 | `Time.frameCount` | Proxy, UnityEngine.CoreModule | `FieldState.IsExploring` (0.0.51): the field update counts as running while its last call was this frame or the one before |
 | `fldPlayer.fldPlayerCalc_Nml_syukan`, `_Nml`, `_Wm2` (movement routines) | Log, 5 Dec 2026 09:49 session (`[Nav:Trace] calc nml N syukan N`) | Run only while the player may move: 0 calls on the opening train and through phone messages (exploring true), 0 in a dialogue box (station staff). `FieldState.ControlMs` (0.0.236): time since they began running without a gap over 250 ms; the tutorial waits for it. |
+| `mviManager.video` (`UnityEngine.Video.VideoPlayer`), `mviManager.PlayingNo` | Proxy, `Il2Cpp.mviManager` | The game's movie player. `OpeningMovie` (0.0.237): `video.isPlaying` with no save loaded is the opening movie. `dds3TitleMain.titleMovePlayCheck` (RVA 0x1E03390) is protected code, unreadable offline. |
 | `Transform.Find(string)`, `Transform.childCount`, `GetChild(int)`, `UnityEngine.UI.Image.sprite` (`Sprite.name`) | Proxy, UnityEngine.CoreModule, UnityEngine.UI | `FusionReader` (rows, icons, legend), `StatusReader` (fusion tabs), 0.0.50 |
 
 ## Screen reader DLLs
