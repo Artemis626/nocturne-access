@@ -1,6 +1,6 @@
 # Nocturne Access: next session handoff
 
-**NEXT (5 Dec 2026, late night): 0.0.246 built, not yet run: the timing probe (`Capture/PerfProbe.cs`, log only). Francesco plays about an hour across heavy places (overworld, Kagutsuchi Tower, Labyrinth, a long battle, menus), then read the `[Perf]` lines. Stability review and copyright check done: proposals S1 to S4, C1, C2 to build after the probe run (his choice), C3 with the package (`docs/HANDOFF.md` last entry, `docs/RELEASE-PLAN.md` steps 2 and 3).**
+**NEXT (6 Dec 2026): 0.0.247 built, not yet run: the stability and copyright fixes (S1 to S4, C1, C2; behaviour unchanged) on top of 0.0.246, the timing probe (log only). Way back: tag `pre-0.0.247`. Francesco tests everything in about an hour (steps in `docs/HANDOFF.md` last entry); then read the logs: no `failed` lines, no `.tmp` files, the `[Perf]` lines, and fix only measured hot spots. C3 (notices) with the package.**
 
 **Spoiler warning:** this document names places, bosses and events of the game that some players may consider spoilers.
 

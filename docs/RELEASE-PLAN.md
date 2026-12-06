@@ -35,7 +35,7 @@ says so. The study further down (format, packaging, checks) is the background fo
 - **Stability review done (same night):** no mod error in 20 sessions; four proposals, none changes behaviour outside an
   error: S1 guard two hooks (`BattleReader.AfterDispText`, `ExploredDoors.AfterTitleInit`), S2 write the explored-doors and
   tutorial files through a temporary file, S3 clear the escalator cache per collision version, S4 guard the earcon loop.
-  Francesco: built after the probe run (5 Dec, late night).
+  Built in 0.0.247 (6 Dec 2026, Francesco changed his mind: before the probe run; way back: tag `pre-0.0.247`).
 
 ### Step 3: a general copyright check
 
@@ -46,7 +46,7 @@ says so. The study further down (format, packaging, checks) is the background fo
 - **Done 5 Dec 2026 (night), findings in `docs/HANDOFF.md` (last entry):** files, history since 26 Nov and commit messages
   clean of anything but short interface and narration lines; two short dialogue fragments to paraphrase (C1); no personal
   data; all links answer; the way-on table complete. Proposals: C1 paraphrase the fragments (normal commit, no history
-  rewrite recommended), C2 credit the Diet Building guides in the Acknowledgements, C3 the notices below.
+  rewrite recommended), C2 credit the Diet Building guides in the Acknowledgements, C3 the notices below. C1 and C2 built in 0.0.247 (6 Dec); C3 with the package.
 - **What `THIRD_PARTY_NOTICES.md` must cover for the all-in-one zip (option B), to write with the package:**
   - MelonLoader 0.6.1 (Apache 2.0): ship its `MelonLoader/Documentation` folder unmodified (`LICENSE.md`, `NOTICE.txt`, and
     `README.md` with its credits list); the notices name the version and say the files are unmodified.
