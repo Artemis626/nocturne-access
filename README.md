@@ -159,6 +159,9 @@ to the game's own data, so the mod speaks only the game's names and never the gu
 - [Ludo.guide](https://www.ludo.guide/guide/shin-megami-tensei-iii-nocturne-hd-remaster): the Obelisk puzzle routes.
 - [Screen Rant](https://screenrant.com/), [GameFAQs](https://gamefaqs.gamespot.com/) and
   [Neoseeker](https://www.neoseeker.com/): the Moirai sisters' fights.
+- [Samurai Gamers, Diet Building walkthrough](https://samurai-gamers.com/shin-megami-tensei-iii-nocturne-hd-remaster/tokyo-diet-building-walkthrough/)
+  and [Game8](https://game8.co/games/Shin-Megami-Tensei-III-Nocturne/archives/333499): what the Diet Building's statue
+  room asks of the player; the true statue itself is read from the game.
 
 ### Where the way on (Shift+End) has data, and its sources
 

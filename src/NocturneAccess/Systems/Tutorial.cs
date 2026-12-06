@@ -937,7 +937,9 @@ namespace NocturneAccess.Systems
                 var lines = new List<string> { "# Nocturne Access tutorial progress (the settings' Tutorial category restarts it).", "state " + _state };
                 lines.AddRange(Done.Select(d => "done " + d));
                 lines.AddRange(Said.Select(d => "said " + d));
-                File.WriteAllLines(FilePath, lines);
+                // 0.0.247 (release step 2, S2): through a temporary file, so a crash during the write keeps the old progress whole.
+                File.WriteAllLines(FilePath + ".tmp", lines);
+                File.Move(FilePath + ".tmp", FilePath, overwrite: true);
             }
             catch (Exception ex)
             {

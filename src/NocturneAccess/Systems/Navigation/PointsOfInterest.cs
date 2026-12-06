@@ -1284,6 +1284,13 @@ namespace NocturneAccess.Systems.Navigation
         private static bool EscalatorAt(fldGlobalWork_t gb, string name, float x, float z, float floorY, out int dir)
         {
             dir = 0;
+            // 0.0.247 (release step 2, S3): the key holds the collision version, which only grows, so an entry of an older version is
+            // never asked again; they piled up all session. Emptied when the version changes: the same answers, the same log lines.
+            if (_escalatorVersion != CollisionCache.Version)
+            {
+                EscalatorCache.Clear();
+                _escalatorVersion = CollisionCache.Version;
+            }
             string key = $"{gb.fieldID}/{gb.areaID}/{name}/{CollisionCache.Version}";
             if (EscalatorCache.TryGetValue(key, out int cached))
             {
@@ -1360,6 +1367,7 @@ namespace NocturneAccess.Systems.Navigation
         private const int WalkInMoveType = 2, EscalatorSteps = 6;
         private const float EscalatorReach = 700f;
         private static readonly Dictionary<string, int> EscalatorCache = new Dictionary<string, int>();
+        private static int _escalatorVersion = int.MinValue;
 
         private static bool Near(Poi a, Poi b, float d) => (a.X - b.X) * (a.X - b.X) + (a.Z - b.Z) * (a.Z - b.Z) <= d * d;
 

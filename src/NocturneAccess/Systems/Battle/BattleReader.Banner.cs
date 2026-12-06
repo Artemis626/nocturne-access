@@ -17,22 +17,34 @@ namespace NocturneAccess.Systems.Battle
 
         private static void AfterDispText(string __0, string __1, int __2)
         {
-            if (__1 != null && Clock.ElapsedMilliseconds - _actionAt < ActionTailMs)
-                return;   // the target's help drawn on past the confirm: not a new banner (0.0.133)
-            _bannerRequested = true;
-            _bannerIsTarget = __1 != null;
-            // An action name: ("Feral Claw", null, 0, ...) or ("Attack", null, 0, ...); results are (null, null, 1, ...).
-            _bannerIsAction = __1 == null && __0 != null && __2 == 0;
-            if (_bannerIsAction)
-                NoteAction();
-            if (__1 != null)
+            // 0.0.247 (release step 2, S1): NoteAction reads the game's battle data inside the game's own call; an exception there
+            // went to Il2CppInterop's trampoline. Caught here instead: the same work is done, nothing leaves the hook.
+            try
             {
-                // Target help: text1 is the race, text2 the name. Called continuously while the cursor is shown.
-                _targetCallAt = Clock.ElapsedMilliseconds;
-                _targetRace = TextUtil.Clean(__0);
-                _targetName = TextUtil.Clean(__1);
+                if (__1 != null && Clock.ElapsedMilliseconds - _actionAt < ActionTailMs)
+                    return;   // the target's help drawn on past the confirm: not a new banner (0.0.133)
+                _bannerRequested = true;
+                _bannerIsTarget = __1 != null;
+                // An action name: ("Feral Claw", null, 0, ...) or ("Attack", null, 0, ...); results are (null, null, 1, ...).
+                _bannerIsAction = __1 == null && __0 != null && __2 == 0;
+                if (_bannerIsAction)
+                    NoteAction();
+                if (__1 != null)
+                {
+                    // Target help: text1 is the race, text2 the name. Called continuously while the cursor is shown.
+                    _targetCallAt = Clock.ElapsedMilliseconds;
+                    _targetRace = TextUtil.Clean(__0);
+                    _targetName = TextUtil.Clean(__1);
+                }
+            }
+            catch (Exception ex)
+            {
+                if (++_dispTextErrors <= 3)
+                    Log.Error($"[Battle] Banner hook failed: {ex}");
             }
         }
+
+        private static int _dispTextErrors;
 
         private static void OnBanner(TMP_Text component, string raw)
         {

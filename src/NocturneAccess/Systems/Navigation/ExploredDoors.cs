@@ -467,11 +467,20 @@ namespace NocturneAccess.Systems.Navigation
 
         private static void AfterTitleInit()
         {
-            if (Doors.Count > 0 || _file >= 0)
-                Log.Info($"{Tag} Title screen: the explored list of file {_file + 1} is put away ({Doors.Count} doors); a new game starts with none.");
-            ClearAll();
-            _file = -1;
-            WarpMap.Invalidate();
+            // 0.0.247 (release step 2, S1): ClearAll reaches several systems inside the game's title-screen call; an exception now
+            // stays here instead of going to Il2CppInterop's trampoline. The same work is done.
+            try
+            {
+                if (Doors.Count > 0 || _file >= 0)
+                    Log.Info($"{Tag} Title screen: the explored list of file {_file + 1} is put away ({Doors.Count} doors); a new game starts with none.");
+                ClearAll();
+                _file = -1;
+                WarpMap.Invalidate();
+            }
+            catch (Exception ex)
+            {
+                Log.Warn($"{Tag} Title screen reset failed: {ex.Message}");
+            }
         }
 
         /// <summary>Everything kept per save file, emptied before a file is read or a new game starts.</summary>
@@ -494,12 +503,16 @@ namespace NocturneAccess.Systems.Navigation
         private static void WriteAll(int file)
         {
             Directory.CreateDirectory(Folder);
-            File.WriteAllLines(PathOf(file), Doors.OrderBy(d => d, StringComparer.Ordinal).Select(d => "door " + d)
+            // 0.0.247 (release step 2, S2): written whole to a temporary file, then moved over the old one, so a crash or a killed
+            // game during the write leaves the previous list intact instead of a cut one. Same content, same moment.
+            string path = PathOf(file), temp = path + ".tmp";
+            File.WriteAllLines(temp, Doors.OrderBy(d => d, StringComparer.Ordinal).Select(d => "door " + d)
                 .Concat(Prompts.OrderBy(p => p.Key, StringComparer.Ordinal).Select(p => $"prompt {p.Key}\t{p.Value}"))
                 .Concat(Arrivals.OrderBy(p => p.Key, StringComparer.Ordinal).Select(p => ArrivalLine(p.Key, p.Value)))
                 .Concat(Destinations.OrderBy(p => p.Key, StringComparer.Ordinal).Select(p => $"dest {p.Key}\t{p.Value}"))
                 .Concat(Behind.OrderBy(p => p.Key, StringComparer.Ordinal).Select(p => $"behind {p.Key}\t{p.Value.Area}/{p.Value.Volume}"))
                 .Concat(AreaRoutes.Lines()));
+            File.Move(temp, path, overwrite: true);
         }
 
         // ---- Going through doors ----
