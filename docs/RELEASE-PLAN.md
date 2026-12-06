@@ -36,6 +36,14 @@ says so. The study further down (format, packaging, checks) is the background fo
   error: S1 guard two hooks (`BattleReader.AfterDispText`, `ExploredDoors.AfterTitleInit`), S2 write the explored-doors and
   tutorial files through a temporary file, S3 clear the escalator cache per collision version, S4 guard the earcon loop.
   Built in 0.0.247 (6 Dec 2026, Francesco changed his mind: before the probe run; way back: tag `pre-0.0.247`).
+- **First probe run (6 Dec 2026, 21:39 to 22:34, 54 minutes, 0.0.247):** a New Game+ prologue, story scenes, the
+  overworld, a save at a Terminal and the title screen; no battle and no fusion (Francesco continues on 7 Dec). No mod error;
+  the save wrote its explored list through the temporary file (no `.tmp` left), the title reset ran. The mod takes 0.039 ms
+  a frame on average (0.47 % of frame time), 0.061 ms while exploring; heaps steady (managed 20 to 52 MB, Il2Cpp 48 to
+  113 MB, no growth). Of 109 frames over 50 ms, 86 had the mod under 5 ms (the game's own). The 23 others: the walking-map
+  build on entering an area (8 to 22 ms, 90 ms for the session's first build, which includes first-call compilation), one
+  first Pages list (60 ms), two first text-hook calls at start. No hot spot found so far; battles, fusion and a heavy
+  dungeon (field 37's 103 ms build) still to measure.
 
 ### Step 3: a general copyright check
 

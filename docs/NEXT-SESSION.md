@@ -1,6 +1,6 @@
 # Nocturne Access: next session handoff
 
-**NEXT (6 Dec 2026): 0.0.247 built, not yet run: the stability and copyright fixes (S1 to S4, C1, C2; behaviour unchanged) on top of 0.0.246, the timing probe (log only). Way back: tag `pre-0.0.247`. Francesco tests everything in about an hour (steps in `docs/HANDOFF.md` last entry); then read the logs: no `failed` lines, no `.tmp` files, the `[Perf]` lines, and fix only measured hot spots. C3 (notices) with the package.**
+**NEXT (6 Dec 2026, night): 0.0.247 first probe run read: no mod error, S1 and S2 worked, the mod 0.47 % of frame time, no hot spot yet (`docs/HANDOFF.md` last entry). Francesco goes on tomorrow with battles, a fusion and a heavy dungeon; then read the logs again and switch the probe off. Before: 0.0.247 built: the stability and copyright fixes (S1 to S4, C1, C2; behaviour unchanged) on top of 0.0.246, the timing probe (log only). Way back: tag `pre-0.0.247`. Francesco tests everything in about an hour (steps in `docs/HANDOFF.md` last entry); then read the logs: no `failed` lines, no `.tmp` files, the `[Perf]` lines, and fix only measured hot spots. C3 (notices) with the package.**
 
 **Spoiler warning:** this document names places, bosses and events of the game that some players may consider spoilers.
 
