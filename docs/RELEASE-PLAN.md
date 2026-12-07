@@ -44,6 +44,11 @@ says so. The study further down (format, packaging, checks) is the background fo
   build on entering an area (8 to 22 ms, 90 ms for the session's first build, which includes first-call compilation), one
   first Pages list (60 ms), two first text-hook calls at start. No hot spot found so far; battles, fusion and a heavy
   dungeon (field 37's 103 ms build) still to measure.
+- **Second run and close (7 Dec 2026, 16 minutes: battles, a fusion, the Compendium, field 37, the Diet Building):** the mod
+  0.73 % of frame time, 0.045 ms a frame in battle; only area-entry work over 5 ms (walking map up to 138 ms in the Diet
+  Building's Central Tower, the first Pages list of an area 60 to 90 ms), inside the game's own area change. **Step 2 done:
+  no measured hot spot, nothing changed.** Proposal left open (Francesco's choice, it changes timing): build the walking map
+  over several frames. The probe is off from 0.0.248.
 
 ### Step 3: a general copyright check
 

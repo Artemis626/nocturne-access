@@ -181,7 +181,7 @@ if (($ENV{NAVSEAMLAYER} // 1) && $MaxStep > 55) {   # dungeons only, as WalkGrid
         my $g = $ENV{NAVSEAMGAP} // 2 * $p;   # 0.0.230: the gap a body spans (90), probed outward in steps of 5 from the centre
         my ($i0, $i1, $j0, $j1) = cells($fx0 - $g, $fz0 - $g, $fx1 + $g, $fz1 + $g);
         for my $j ($j0 .. $j1) { for my $i ($i0 .. $i1) {
-            my $c = $j * $W + $i; next unless $cnt[$c];
+            my $c = $j * $W + $i; next unless $cnt[$c] || $ENV{NAVSEAMEMPTY};   # NAVSEAMEMPTY=1: also cells with no floor at all (the Diet Building's conference dais, 7 Dec 2026)
             my ($x, $z) = ($gx + $i * $C, $gz + $j * $C);
             for my $s (0 .. 3) { for (my $d = 5; $d <= $g; $d += 5) {
                 my ($sx, $sz) = $s == 0 ? ($x, $z - $d) : $s == 1 ? ($x, $z + $d) : $s == 2 ? ($x - $d, $z) : ($x + $d, $z);

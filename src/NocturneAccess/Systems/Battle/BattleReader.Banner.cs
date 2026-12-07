@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Il2Cpp;
+using Il2CppInterop.Runtime.InteropTypes.Arrays;
 using Il2Cppnewbattle_H;
 using Il2Cppnewdata_H;
 using Il2CppTMPro;
@@ -61,6 +62,7 @@ namespace NocturneAccess.Systems.Battle
             _pendingIsTarget = _bannerIsTarget;
             _pendingIsAction = _bannerIsAction;
             _pendingActor = _actionActor;
+            _pendingScope = _bannerIsAction ? _actionScope : "";
             _pendingSince = Clock.ElapsedMilliseconds;
         }
 
@@ -79,6 +81,7 @@ namespace NocturneAccess.Systems.Battle
             // again at .873 with "Attack", then the damage). Help drawn just after an action is now ignored (AfterDispText), so the
             // banner counts as gone and the next unit's pick of the same enemy is still said (0.0.133).
             _actionAt = Clock.ElapsedMilliseconds;
+            _actionScope = "";
             if (_actionActor < 0)
                 return;
             if (_actionActor < FirstEnemy)
@@ -87,6 +90,42 @@ namespace NocturneAccess.Systems.Battle
             NoteAilment(w, _actionActor);   // 0.0.176: "No effect on X." for an ailment that does not take
             if (w != null && w.nowcommand == 1)
                 _actionHpCost = BattleSkills.HpCost(w.nowindex, w);
+            _actionScope = ScopeWords(w, _actionActor);
+        }
+
+        /// <summary>
+        /// 0.0.248 (Francesco, 7 Dec 2026): a skill that reaches a whole side has no target pick in the game, so nothing said who it
+        /// hits. The game's rule, read offline from nbMisc.nbGetTargetTypeRuleArea (called by nbActionProcess.SetTarget before
+        /// nbTarSelProcess.nbSetTargetProcess): the skill's targettype gives the pick type (0 one unit, 1 every unit of the area,
+        /// 2 both sides), its targetarea the side, bit 0x1 the actor's own side and bit 0x2 the other (nbTarSelProcess.CheckFormCursor).
+        /// Said from the player's side: "all friendly units" for the party, "all enemy units" for the enemies (Francesco's words).
+        /// Skills with random targets are left as they were (targetrandom set; logged to check).
+        /// </summary>
+        private static string ScopeWords(datUnitWork_t w, int actor)
+        {
+            if (w == null || w.nowcommand != 1)
+                return "";
+            int id = w.nowindex;
+            Il2CppReferenceArray<datNormalSkill_t> tbl = datNormalSkill.tbl;
+            if (tbl == null || id < 0 || id >= tbl.Length || tbl[id] == null)
+                return "";
+            datNormalSkill_t s = tbl[id];
+            int type = s.targettype, area = s.targetarea, random = s.targetrandom;
+            string words = "";
+            if (random == 0)
+            {
+                if (type == 2 || (type == 1 && (area & 3) == 3))
+                    words = "all units";
+                else if (type == 1 && (area & 3) != 0)
+                {
+                    bool ownSide = (area & 1) != 0;
+                    bool partyActs = actor < FirstEnemy;
+                    words = ownSide == partyActs ? "all friendly units" : "all enemy units";
+                }
+            }
+            Log.Info($"{Tag} Target scope: skill {id}, actor {actor}, targettype {type}, targetarea {area}, targetrandom {random}" +
+                     (words.Length > 0 ? $": \"{words}\"." : ": not a whole side."));
+            return words;
         }
 
         private static string ActorName(int form)
@@ -121,6 +160,8 @@ namespace NocturneAccess.Systems.Battle
             {
                 // Enemies act without a menu: say who ("Preta 2: Feral Claw"). The party's own choice needs no name.
                 string actor = ActorName(_pendingActor);
+                if (_pendingScope.Length > 0)
+                    text = $"{text}, {_pendingScope}";   // 0.0.248: "Mishaguji Raiden, all enemy units"
                 SpeechManager.Say(_pendingActor >= FirstEnemy && actor.Length > 0 ? $"{actor}: {text}" : text, interrupt: false, force: true);
                 BattleLog.Add(actor.Length > 0 ? $"{actor}: {text}" : text);
             }

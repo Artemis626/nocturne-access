@@ -39,7 +39,7 @@ To write: Shift+End, where it has data (the hardest dungeons only), what it says
 
 ## 6. Battles
 
-To write: the battle start, whose turn it is and the Press Turns, choosing skills and targets, what is said after each action, F3 (your party; outside battle too), F4 (the enemies), F5 (the battle log), the HP-after-actions setting (chapter 9), summoning, Analyze, results.
+To write: the battle start, whose turn it is and the Press Turns, choosing skills and targets, what is said after each action (a skill that reaches a whole side adds "all enemy units" or "all friendly units" to its name, 0.0.248), F3 (your party; outside battle too), F4 (the enemies), F5 (the battle log), the HP-after-actions setting (chapter 9), summoning, Analyze, results.
 
 ## 7. Menus, shops and fusion
 
@@ -80,6 +80,7 @@ Every change is saved at once and takes effect straight away. Blobber mode is al
   - Speaker on every page: the speaker's name before every dialogue page; off, only when the speaker changes.
   - Braille output: every spoken line also goes to your braille display.
   - Say totals with HP and MP: on (default), "HP 38 of 65"; off, only "HP 38". Everywhere the mod says HP or MP: battle lines, F2, F3, F5, party lists, the Fountain, the Stats screen.
+  - Speak only mod keys (off by default): for players with limited hand or arm movement who read the screen themselves. On, the screen reader speaks only what answers the mod's keys (points of interest, filters, Home walks and how they end, End directions, the way on, Delete, F1 to F5, the settings window) and the tutorial. Dialogue, menus, battle lines, place banners and the wall and door cues are not spoken. The sounds keep their own settings under Sounds.
 - **Battle:**
   - Speak HP changes: the damage or healing after each hit or heal ("27 damage").
   - Enemy HP (off by default): on, an enemy picked as a target, each enemy in the F4 list, the HP left after a hit (with "Speak HP left after actions" on) and the battle log (F5) give enemy HP. Off, none of them do, and the rows below apply to allies only. An assist: sighted players see no numbers for enemies, only their animations (the Analyze screen, which shows them, keeps them).

@@ -323,6 +323,7 @@ namespace NocturneAccess.Systems
 
         internal static void Tick()
         {
+            using var voice = SpeechManager.ModKeyScope();   // 0.0.248: the tutorial teaches the mod; it speaks with "Speak only mod keys" on
             Load();
             BuildSteps();
             fldGlobalWork_t gb = fldGlobal.fldGb;

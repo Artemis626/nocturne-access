@@ -95,7 +95,7 @@ Press **Shift+F** in the field, on the overworld or in battle to open the mod's 
 
 Every change is saved at once to `UserData/NocturneAccess.cfg` and takes effect straight away, except where the window says otherwise.
 
-- **Speech:** speaker on every page; braille output; say totals with HP and MP ("HP 38 of 65", or only "HP 38").
+- **Speech:** speaker on every page; braille output; say totals with HP and MP ("HP 38 of 65", or only "HP 38"); speak only mod keys (off by default, 0.0.248): for players with limited hand or arm movement who read the screen themselves and remap the mod's keys. On, the screen reader speaks only the answers to the mod's keys (points of interest, filters, walks and their end, directions, the way on, where am I, the status keys, key help, the settings window) and the tutorial; dialogue, menus, battle lines, banners and wall and door cues are not spoken. Sounds keep their own settings.
 - **Battle:**
   - Speak HP changes: the damage or healing after each action.
   - Enemy HP (off by default): an assist, since the game shows sighted players no numbers for enemies. On, an enemy picked as a target, the F4 enemy list, the HP left after a hit and the battle log (F5) give enemy HP. Off, none of them do, whatever the rows below say. The Analyze screen keeps HP, as the game shows it there.

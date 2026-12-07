@@ -105,6 +105,7 @@ namespace NocturneAccess.Systems.Battle
         // Actions, sides and press turns
         private static bool _bannerIsAction, _pendingIsAction;
         private static int _actionActor = -1, _pendingActor = -1, _actionHpCost;
+        private static string _actionScope = "", _pendingScope = "";   // 0.0.248: "all enemy units" / "all friendly units" for a skill on a whole side
         private static int _halfTurnActor = -1;   // a half turn seen this poll, said after its HP lines (0.0.151)
         private static readonly System.Collections.Generic.Dictionary<int, long> LastHurtMs = new System.Collections.Generic.Dictionary<int, long>();   // form -> when its HP last dropped
         private const long HurtWindowMs = 1500;   // one action's damage lines span under a second (Mazionga, 21:47:55.376 to .980)
@@ -195,6 +196,7 @@ namespace NocturneAccess.Systems.Battle
             _playerTurnUnsaid = false;
             _pressActor = -99;
             _actionActor = _pendingActor = -1;
+            _actionScope = _pendingScope = "";
             BattleLog.NewBattle();
             NameCounts.Clear();
             _lastData = "";

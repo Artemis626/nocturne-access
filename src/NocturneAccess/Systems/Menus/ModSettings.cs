@@ -107,7 +107,9 @@ namespace NocturneAccess.Systems.Menus
             Cat("Speech",
                 Bool(Config.SpeakerEveryPage),
                 Bool(Config.BrailleOutput),
-                Bool(Config.SpeakTotals));
+                Bool(Config.SpeakTotals),
+                // 0.0.248 (Francesco, 7 Dec 2026): last in Speech; off by default.
+                Bool(Config.SpeakModKeysOnly, "On: only the answers to the mod's keys are spoken, and the tutorial. Off: everything."));
             Cat("Battle",
                 Bool(Config.SpeakHpChanges),
                 // 0.0.243: Enemy HP first; while it is off, the settings below apply to allies only (Francesco, 5 Dec 2026).

@@ -20,6 +20,7 @@ namespace NocturneAccess.Core
         internal static MelonPreferences_Entry<string> SpeechBackend { get; private set; }
         internal static MelonPreferences_Entry<bool> BrailleOutput { get; private set; }
         internal static MelonPreferences_Entry<bool> SpeakTotals { get; private set; }
+        internal static MelonPreferences_Entry<bool> SpeakModKeysOnly { get; private set; }
         internal static MelonPreferences_Entry<bool> SpeakEnemyHp { get; private set; }
         internal static MelonPreferences_Entry<bool> BattleLogFull { get; private set; }
         internal static MelonPreferences_Entry<int> DedupeWindowMs { get; private set; }
@@ -112,6 +113,9 @@ namespace NocturneAccess.Core
             // Francesco, 4 Dec 2026: the total after HP and MP is a choice (0.0.232); on by default, as before.
             SpeakTotals = speech.CreateEntry("SpeakTotals", true, "Say totals with HP and MP",
                 "On: \"HP 38 of 65\" (the total too). Off: \"HP 38\". Battle lines, F2, F3, F5, party lists, the Fountain and the Stats screen.");
+            // Francesco, 7 Dec 2026: for players with limited hand or arm movement who read the screen themselves (0.0.248).
+            SpeakModKeysOnly = speech.CreateEntry("SpeakModKeysOnly", false, "Speak only mod keys",
+                "On: the screen reader speaks only the answers to the mod's keys (points of interest, walks, directions, the way on, status keys, the settings window) and the tutorial; no dialogue, menus, battle lines or wall cues. Sounds keep their own settings.");
 
             MelonPreferences_Category dialogue = MelonPreferences.CreateCategory("NocturneAccess_Dialogue", "Dialogue");
             dialogue.SetFilePath(FilePath, true, false);

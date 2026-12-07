@@ -34,8 +34,9 @@ namespace NocturneAccess.Capture
     /// </summary>
     internal static class PerfProbe
     {
-        /// <summary>On for the measuring sessions of 0.0.246; false switches every line of it off (the JIT drops the code).</summary>
-        internal const bool On = true;
+        /// <summary>On for the measuring sessions of 0.0.246 and 0.0.247 (6 and 7 Dec 2026); off since 0.0.248, release step 2 done
+        /// (no hot spot: docs/HANDOFF.md, 7 Dec 2026). false switches every line of it off (the JIT drops the code).</summary>
+        internal const bool On = false;
 
         private const long WindowMs = 10_000;
         private const long SummaryMs = 300_000;

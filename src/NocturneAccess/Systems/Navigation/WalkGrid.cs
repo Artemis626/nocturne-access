@@ -552,8 +552,12 @@ namespace NocturneAccess.Systems.Navigation
                 }
                 ForCells(fx0 - SeamGap, fz0 - SeamGap, fx1 + SeamGap, fz1 + SeamGap, (c, x, z) =>
                 {
-                    if (_count[c] == 0)
-                        return;
+                    // 0.0.248: empty cells too. The Diet Building's conference hall (field 33 area 28, dumps 7 Dec 2026 17:41:26,
+                    // 17:41:38, 17:41:48): a 50-unit band with no floor at all (x 1336 to 1386, under it only the 0x800 auto-map
+                    // sheet) between the dais (#12, y -120) and the stairs' landing (#289, #290, y -120); the player walks across at
+                    // -122 (trace 17:41:40, 1335.715 -122). BridgeSeams probes only a cell less 1 from the centre, so the stairs door
+                    // 01d_02 and the far door 01d_01 were each "not reachable" from the other side since 23 Nov. Checked offline on
+                    // every dump (tools/navregions.pl NAVSEAMEMPTY=1).
                     for (int s = 0; s < 4; s++)
                     {
                         // The nearest point of this floor on side s, probed outward in steps of 5 up to the gap the body spans.

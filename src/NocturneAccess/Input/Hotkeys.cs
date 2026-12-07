@@ -76,6 +76,7 @@ namespace NocturneAccess.Input
         {
             if (_disabled)
                 return;
+            using var voice = SpeechManager.ModKeyScope();   // 0.0.248: the answers to the mod keys and the settings window
             // While the mod settings window is open it takes every key itself (0.0.194).
             if (ModSettings.Update())
                 return;

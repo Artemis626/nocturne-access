@@ -20,7 +20,7 @@ namespace NocturneAccess.Core
     public sealed class ModMain : MelonMod
     {
         internal const string ModName = "Nocturne Access";
-        internal const string ModVersion = "0.0.247";
+        internal const string ModVersion = "0.0.248";
         internal const string ModAuthor = "Francesco";
 
         public override void OnInitializeMelon()
@@ -73,6 +73,7 @@ namespace NocturneAccess.Core
         /// <summary>Runs once Unity is up, so this line proves the mod is live inside the game.</summary>
         public override void OnLateInitializeMelon()
         {
+            using var voice = SpeechManager.ModKeyScope();   // 0.0.248: the start line is always said
             SpeechManager.Say("Nocturne Access loaded");
         }
 

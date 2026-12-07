@@ -67,6 +67,33 @@ namespace NocturneAccess.Speech
             _worker.Start();
         }
 
+        // ---- Speak only mod keys (0.0.248, Francesco, 7 Dec 2026) ----
+        // For players with limited hand or arm movement who see the screen: with Config.SpeakModKeysOnly on, the mod speaks only
+        // while it handles one of its own keys (Hotkeys.Update, the settings window), the walk such a key started (AutoWalk), the
+        // tutorial and the start line. Every other line (dialogue, menus, battles, banners, wall and door cues) is logged as
+        // [SPEECH-MUTED] and not spoken. Sounds are not speech and keep their own settings. Counted on the calling thread.
+        [ThreadStatic] private static int _modScope;
+
+        internal readonly struct ModVoice : IDisposable
+        {
+            public void Dispose() => _modScope--;
+        }
+
+        /// <summary>Lines said inside this scope are the answer to a mod key: spoken even with "Speak only mod keys" on.</summary>
+        internal static ModVoice ModKeyScope()
+        {
+            _modScope++;
+            return default;
+        }
+
+        private static bool Muted(string text)
+        {
+            if (_modScope > 0 || Config.SpeakModKeysOnly == null || !Config.SpeakModKeysOnly.Value)
+                return false;
+            Log.Info("[SPEECH-MUTED] " + text);
+            return true;
+        }
+
         /// <summary>
         /// Queues text for speech. Safe to call from any thread; normally called from the game thread.
         /// </summary>
@@ -77,6 +104,8 @@ namespace NocturneAccess.Speech
             if (string.IsNullOrWhiteSpace(text))
                 return;
             text = text.Trim();
+            if (Muted(text))
+                return;
 
             lock (Gate)
             {
@@ -130,6 +159,8 @@ namespace NocturneAccess.Speech
             if (string.IsNullOrWhiteSpace(text))
                 return;
             text = text.Trim();
+            if (Muted(text))
+                return;
             lock (Gate)
             {
                 _lastText = text;

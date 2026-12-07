@@ -119,6 +119,7 @@ namespace NocturneAccess.Systems.Navigation
         /// <summary>OnUpdate: queued speech; a walk stops when the field update stops (battle, event, menu).</summary>
         internal static void Tick()
         {
+            using var voice = SpeechManager.ModKeyScope();   // 0.0.248: a walk a mod key started speaks with "Speak only mod keys" on
             if (_active && !FieldState.IsExploring && !(_awaitWarp && Clock.ElapsedMilliseconds - _awaitMs < ResumeWaitMs))
                 Stop("no longer exploring", null);
             while (Pending.Count > 0)
@@ -128,6 +129,7 @@ namespace NocturneAccess.Systems.Navigation
         /// <summary>Called by FieldState at the start of every field update, before the game reads the pads.</summary>
         internal static void BeforeCalc()
         {
+            using var voice = SpeechManager.ModKeyScope();   // 0.0.248
             fldGlobalWork_t gb = fldGlobal.fldGb;
             if (gb == null)
                 return;
