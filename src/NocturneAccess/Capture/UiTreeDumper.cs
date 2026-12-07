@@ -41,10 +41,10 @@ namespace NocturneAccess.Capture
 
             lines.Sort(StringComparer.Ordinal);
 
-            Log.Info($"{Tag} ---- begin: {lines.Count} visible text components ----");
+            Log.Always($"{Tag} ---- begin: {lines.Count} visible text components ----");
             foreach (string line in lines)
-                Log.Info($"{Tag} {line}");
-            Log.Info($"{Tag} ---- end ({notShown} inactive, disabled or not in a scene) ----");
+                Log.Always($"{Tag} {line}");
+            Log.Always($"{Tag} ---- end ({notShown} inactive, disabled or not in a scene) ----");
 
             SpeechManager.Say($"UI dumped, {lines.Count} texts.", interrupt: true, force: true);
         }

@@ -151,7 +151,7 @@ namespace NocturneAccess.Systems.Menus
                     {
                         _current = -1;
                         _currentComponent = null;
-                        Log.Info($"{Tag} Closed.");
+                        Log.Detail($"{Tag} Closed.");
                     }
                 }
             }
@@ -193,7 +193,7 @@ namespace NocturneAccess.Systems.Menus
 
             RepeatBuffer.Record(utterance);
             if (opening)
-                Log.Info($"{Tag} Opened.");
+                Log.Detail($"{Tag} Opened.");
             SpeechManager.Say(utterance, interrupt: !opening, force: true);
         }
 
@@ -205,7 +205,7 @@ namespace NocturneAccess.Systems.Menus
             int? level = Shown(file._playerLV);
             int? number = fileNum ?? noDataNum;
 
-            Log.Info($"{Tag} Slot {index}: fileNum {Raw(file._fileNum)}, noDataNum {Raw(file._noDataNum)}, level {Raw(file._playerLV)}, "
+            Log.Detail($"{Tag} Slot {index}: fileNum {Raw(file._fileNum)}, noDataNum {Raw(file._noDataNum)}, level {Raw(file._playerLV)}, "
                      + $"play time [{PlayTime(file)}], gslSelect {slMain.gslSelect}, gslSelTop {slMain.gslSelTop}.");
 
             var parts = new List<string>();

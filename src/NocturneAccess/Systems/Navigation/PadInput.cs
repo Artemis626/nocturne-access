@@ -43,7 +43,7 @@ namespace NocturneAccess.Systems.Navigation
         {
             if (!Config.PadInjection.Value)
             {
-                Log.Info("[Nav] Pad injection off (PadInjection = false in the config).");
+                Log.Detail("[Nav] Pad injection off (PadInjection = false in the config).");
                 return;
             }
 

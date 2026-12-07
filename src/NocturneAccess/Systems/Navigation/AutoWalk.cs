@@ -223,7 +223,7 @@ namespace NocturneAccess.Systems.Navigation
                 // learned false refusals and said "Blocked." (21:21:26, 21:35:45, 21:44:25). Waiting, not blocked.
                 _still = 0;
                 if (!_onDamageFloor)
-                    Log.Info($"[Nav:Walk] Damage floor at {FieldData.F(x)} {FieldData.F(z)} (fldPlayerAct {DamageFloorAct}): walking on through it.");
+                    Log.Detail($"[Nav:Walk] Damage floor at {FieldData.F(x)} {FieldData.F(z)} (fldPlayerAct {DamageFloorAct}): walking on through it.");
                 _onDamageFloor = true;   // logged once per plan
             }
 
@@ -260,7 +260,7 @@ namespace NocturneAccess.Systems.Navigation
                     return;
                 }
                 if (_approach == 0)
-                    Log.Info($"[Nav:Walk] The game's hit index is the target at {FieldData.F(flat)} units, but no prompt yet: stepping closer.");
+                    Log.Detail($"[Nav:Walk] The game's hit index is the target at {FieldData.F(flat)} units, but no prompt yet: stepping closer.");
                 Approach(gb, x, z, toTarget, flat);
                 return;
             }
@@ -334,7 +334,7 @@ namespace NocturneAccess.Systems.Navigation
                 _turns = 0;
                 if (_run >= _runs.Count)
                 {
-                    Log.Info($"[Nav:Walk] Goal cell reached at {FieldData.F(x)} {FieldData.F(z)}; approaching the {_target.InSentence}.");
+                    Log.Detail($"[Nav:Walk] Goal cell reached at {FieldData.F(x)} {FieldData.F(z)}; approaching the {_target.InSentence}.");
                     Approach(gb, x, z, toTarget, flat);
                     return;
                 }
@@ -447,7 +447,7 @@ namespace NocturneAccess.Systems.Navigation
                     LastArea = gb.areaID,
                     TouchedMs = Clock.ElapsedMilliseconds,
                 };
-                Log.Info($"[Nav:Walk] Route to {poi.ResName} through other areas: {string.Join(", ", poi.Route.Exits)}.");
+                Log.Detail($"[Nav:Walk] Route to {poi.ResName} through other areas: {string.Join(", ", poi.Route.Exits)}.");
                 Begin(gb, first, $"Walking to {poi.InSentence}, {PointsOfInterest.Describe(gb.playerX, gb.playerY, gb.playerZ, poi)}{poi.Via}. " +
                                  $"First, {first.InSentence}, {PointsOfInterest.Describe(gb.playerX, gb.playerY, gb.playerZ, first)}{first.Via}.");
                 return;
@@ -516,7 +516,7 @@ namespace NocturneAccess.Systems.Navigation
         {
             if (_journey == null)
                 return;
-            Log.Info($"[Nav:Walk] Route through other areas to {_journey.TargetRes} ended: {why}.");
+            Log.Detail($"[Nav:Walk] Route through other areas to {_journey.TargetRes} ended: {why}.");
             _journey = null;
         }
 
@@ -584,7 +584,7 @@ namespace NocturneAccess.Systems.Navigation
                 AreaRoute onward = AreaRoutes.Onward(gb, pois, _journey.Area, _journey.GoalDoors);
                 next = onward == null ? null : pois.FirstOrDefault(q => q.Index == onward.FirstIndex && q.Reachable);
                 if (onward != null)
-                    Log.Info($"[Nav:Walk] Route on from {gb.fieldID}/{gb.areaID}: {string.Join(", ", onward.Exits)}.");
+                    Log.Detail($"[Nav:Walk] Route on from {gb.fieldID}/{gb.areaID}: {string.Join(", ", onward.Exits)}.");
             }
             if (next == null)
             {
@@ -673,7 +673,7 @@ namespace NocturneAccess.Systems.Navigation
             _awaitY = gb.playerY;
             _awaitZ = gb.playerZ;
             _moveCount = FieldState.MoveCount;
-            Log.Info($"[Nav:Walk] The game took movement at {FieldData.F(gb.playerX)} {FieldData.F(gb.playerZ)}{(planned ? $" in warp {_target.ResName}" : "")}: waiting for a warp.");
+            Log.Detail($"[Nav:Walk] The game took movement at {FieldData.F(gb.playerX)} {FieldData.F(gb.playerZ)}{(planned ? $" in warp {_target.ResName}" : "")}: waiting for a warp.");
         }
 
         /// <summary>
@@ -703,7 +703,7 @@ namespace NocturneAccess.Systems.Navigation
             if (!_jumped && (moved > WarpJump || Math.Abs(gb.playerY - _awaitY) > LadderJump))
             {
                 _jumped = true;
-                Log.Info($"[Nav:Walk] Warped {FieldData.F(moved)} to {FieldData.F(gb.playerX)} {FieldData.F(gb.playerZ)} after {waited} ms.");
+                Log.Detail($"[Nav:Walk] Warped {FieldData.F(moved)} to {FieldData.F(gb.playerX)} {FieldData.F(gb.playerZ)} after {waited} ms.");
             }
             if (_jumped)
             {
@@ -854,12 +854,12 @@ namespace NocturneAccess.Systems.Navigation
             _runs = Route(gb, _target, _firstPerson, out float gx, out float gz, out string aim);
             if (_runs != null && !_target.NearVolume(gx, gz))
             {
-                Log.Info($"[Nav:Walk] Plan ({why}): the nearest reachable cell {FieldData.F(gx)} {FieldData.F(gz)} is too far from {_target.Label} {_target.ResName}.");
+                Log.Detail($"[Nav:Walk] Plan ({why}): the nearest reachable cell {FieldData.F(gx)} {FieldData.F(gz)} is too far from {_target.Label} {_target.ResName}.");
                 _runs = null;
             }
             if (_runs == null)
             {
-                Log.Info($"[Nav:Walk] Plan ({why}): no reachable cell towards {_target.Label} {_target.ResName} at {FieldData.F(_target.X)} {FieldData.F(_target.Z)}.");
+                Log.Detail($"[Nav:Walk] Plan ({why}): no reachable cell towards {_target.Label} {_target.ResName} at {FieldData.F(_target.X)} {FieldData.F(_target.Z)}.");
                 return false;
             }
             float length = 0f;
@@ -884,7 +884,7 @@ namespace NocturneAccess.Systems.Navigation
                 _startSlack = Math.Abs((gb.playerX - _runs[0].Ax) * sz - (gb.playerZ - _runs[0].Az) * sx);
             }
             _lastZ = gb.playerZ;
-            Log.Info($"[Nav:Walk] Plan ({why}, {(_firstPerson ? "first person" : _world ? "world map" : "third person")}) from {FieldData.F(gb.playerX)} {FieldData.F(gb.playerZ)} " +
+            Log.Detail($"[Nav:Walk] Plan ({why}, {(_firstPerson ? "first person" : _world ? "world map" : "third person")}) from {FieldData.F(gb.playerX)} {FieldData.F(gb.playerZ)} " +
                      $"to {_target.Label} {_target.ResName} (gEvnRng {_target.Index}) at {FieldData.F(_target.X)} {FieldData.F(_target.Z)}: " +
                      $"goal cell {FieldData.F(gx)} {FieldData.F(gz)} ({aim}), {_runs.Count} runs [{string.Join(", ", _runs.Select(r => $"{r.Bearing}:{FieldData.F(r.Length)}"))}], " +
                      $"{clock.ElapsedMilliseconds} ms.");
@@ -996,7 +996,7 @@ namespace NocturneAccess.Systems.Navigation
                 pad = SDF_PADMAP.SDF_PADMAP_R;   // a diagonal facing kept from third person: square it first
             PadInput.Hold(pad, true);
             _turnMs = Clock.ElapsedMilliseconds;
-            Log.Info($"[Nav:Walk] Turn: facing {FieldData.F(gb.PlayerKakudo)}, want bearing {FieldData.F(bearing)} (kakudo {want}): pad {pad.ToString().Replace("SDF_PADMAP_", "")}.");
+            Log.Detail($"[Nav:Walk] Turn: facing {FieldData.F(gb.PlayerKakudo)}, want bearing {FieldData.F(bearing)} (kakudo {want}): pad {pad.ToString().Replace("SDF_PADMAP_", "")}.");
             return true;
         }
 
@@ -1043,7 +1043,7 @@ namespace NocturneAccess.Systems.Navigation
             if (best != _combo)
             {
                 _combo = best;
-                Log.Info($"[Nav:Walk] Bearing {FieldData.F(Mod360(bearing))}, camera yaw {FieldData.F(camYaw)}: pads " +
+                Log.Detail($"[Nav:Walk] Bearing {FieldData.F(Mod360(bearing))}, camera yaw {FieldData.F(camYaw)}: pads " +
                          $"{string.Join("+", Combos[best].Select(p => p.ToString().Replace("SDF_PADMAP_", "")))} ({FieldData.F(bestDiff)} off).");
             }
         }
@@ -1051,7 +1051,7 @@ namespace NocturneAccess.Systems.Navigation
         private static void LogRun(fldGlobalWork_t gb, string what)
         {
             PathRun r = _runs[_run];
-            Log.Info($"[Nav:Walk] {what} {_run + 1} of {_runs.Count}: bearing {r.Bearing}, {FieldData.F(r.Length)} units, " +
+            Log.Detail($"[Nav:Walk] {what} {_run + 1} of {_runs.Count}: bearing {r.Bearing}, {FieldData.F(r.Length)} units, " +
                      $"at {FieldData.F(gb.playerX)} {FieldData.F(gb.playerZ)}, facing {FieldData.F(gb.PlayerKakudo)} goal {FieldData.F(gb.PlayerKakudoGoal)}.");
         }
 
@@ -1085,14 +1085,14 @@ namespace NocturneAccess.Systems.Navigation
             PadInput.ReleaseAll();
             fldGlobalWork_t gb = fldGlobal.fldGb;
             string at = gb == null ? "" : $" at {FieldData.F(gb.playerX)} {FieldData.F(gb.playerZ)}";
-            Log.Info($"[Nav:Walk] Ended{at} after {Clock.ElapsedMilliseconds - _startMs} ms, {_replans} re-plans: {why}.");
+            Log.Detail($"[Nav:Walk] Ended{at} after {Clock.ElapsedMilliseconds - _startMs} ms, {_replans} re-plans: {why}.");
             // A time puzzle step the game has fired: its own scene follows, the stop line is left out (0.0.101, Francesco).
             // A key the player pressed still says it. Not tested on Poi.NextStep: Home walks to the point re-read by
             // PointsOfInterest.Current, which has no such mark (0.0.101 said the line on every step, 21:55 session).
             if (speech != null && _target != null && !why.StartsWith("pad ", StringComparison.Ordinal)
                 && _target.Names.Any(TimePuzzle.StepTaken))
             {
-                Log.Info($"[Nav:Walk] Puzzle step {_target.ResName} taken: \"{speech}\" not said.");
+                Log.Detail($"[Nav:Walk] Puzzle step {_target.ResName} taken: \"{speech}\" not said.");
                 return;
             }
             // The game's own event speaks for itself (0.0.119; Francesco, 26 Oct 2026: "Walk interrupted by an event." came 0.9 s
@@ -1100,7 +1100,7 @@ namespace NocturneAccess.Systems.Navigation
             if (speech != null && _target != null && why.StartsWith("the game stopped taking movement", StringComparison.Ordinal)
                 && (Dialogue.DialogueReader.PageDue || Dialogue.DialogueReader.SpokeWithin(EventWaitMs + 1000)))
             {
-                Log.Info($"[Nav:Walk] A dialogue page of the event is speaking: \"{speech}\" not said.");
+                Log.Detail($"[Nav:Walk] A dialogue page of the event is speaking: \"{speech}\" not said.");
                 return;
             }
             Tutorial.WalkEnded(_target != null && _target.Kind == PoiKind.Person, speech);
@@ -1110,7 +1110,7 @@ namespace NocturneAccess.Systems.Navigation
 
         private static void Say(string text)
         {
-            Log.Info("[Nav:Walk] Say: " + text);
+            Log.Detail("[Nav:Walk] Say: " + text);
             Pending.Enqueue(text);
         }
     }

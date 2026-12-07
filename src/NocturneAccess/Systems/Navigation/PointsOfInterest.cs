@@ -748,7 +748,7 @@ namespace NocturneAccess.Systems.Navigation
                         foreach (float alt in q.OtherFloors)
                             if (inRect(alt))
                             {
-                                Log.Info($"[Nav:Poi] {q.ResName}: reachable on its floor at y {alt:0} (not at y {q.FloorY:0}).");
+                                Log.Detail($"[Nav:Poi] {q.ResName}: reachable on its floor at y {alt:0} (not at y {q.FloorY:0}).");
                                 q.FloorY = alt;
                                 q.Reachable = true;
                                 break;
@@ -891,7 +891,7 @@ namespace NocturneAccess.Systems.Navigation
                     pass = false;
             }
             if (!PassCache.TryGetValue(key, out var old) || old.Pass != pass)
-                Log.Info($"[Nav:Poi] Story event {q.ResName} in field {gb.fieldID} area {gb.areaID}: {(pass ? "lets the player through, not avoided" : "avoided")} ({why}).");
+                Log.Detail($"[Nav:Poi] Story event {q.ResName} in field {gb.fieldID} area {gb.areaID}: {(pass ? "lets the player through, not avoided" : "avoided")} ({why}).");
             PassCache[key] = (now, pass);
             return pass;
         }
@@ -907,7 +907,7 @@ namespace NocturneAccess.Systems.Navigation
                 if (WalkGrid.ReachableNear(px, py, pz, partner.BesideX, partner.BesideY, partner.BesideZ, PairLandingReach))
                     continue;
                 q.Reachable = false;
-                Log.Info($"[Nav:Poi] {q.ResName}: the far side of a door pair (its room, by {partner.Name}'s landing at " +
+                Log.Detail($"[Nav:Poi] {q.ResName}: the far side of a door pair (its room, by {partner.Name}'s landing at " +
                          $"{FieldData.F(partner.BesideX)} {FieldData.F(partner.BesideZ)}, is not walkable from here).");
             }
         }
@@ -941,8 +941,8 @@ namespace NocturneAccess.Systems.Navigation
                 q.Beyond = false;
                 n++;
             }
-            if (n > 0)
-                Log.Info($"[Nav:Poi] {n} points behind switching blocks: " +
+            if (n > 0 && Log.Detailed)
+                Log.Detail($"[Nav:Poi] {n} points behind switching blocks: " +
                          string.Join(", ", kept.Where(q => q.BehindBlocks).Select(q => q.ResName)) + ".");
         }
 
@@ -967,7 +967,7 @@ namespace NocturneAccess.Systems.Navigation
                 if (!WarpMap.TargetRegions(gb, q).Contains(start))
                     continue;
                 q.Reachable = true;
-                Log.Info($"[Nav:Poi] {q.ResName}: nothing else can be reached, the warp walked up to is listed.");
+                Log.Detail($"[Nav:Poi] {q.ResName}: nothing else can be reached, the warp walked up to is listed.");
             }
         }   // the landing lies 150 in front of the door, past the 46 clearance
 
@@ -1016,7 +1016,7 @@ namespace NocturneAccess.Systems.Navigation
                                   && (o.X - q.X) * (o.X - q.X) + (o.Z - q.Z) * (o.Z - q.Z) <= TwinReach * TwinReach))
                 {
                     q.Redundant = true;
-                    Log.Info($"[Nav:Poi] {q.ResName} ({q.Name}) left out: its twin of the same name is walked to nearby.");
+                    Log.Detail($"[Nav:Poi] {q.ResName} ({q.Name}) left out: its twin of the same name is walked to nearby.");
                 }
             }
             foreach (Poi q in kept.Where(q => !q.Reachable && !q.Redundant && q.Landmark))
@@ -1351,7 +1351,7 @@ namespace NocturneAccess.Systems.Navigation
                                 dir = nearMean < floorY - 20f ? 1 : nearMean > floorY + 20f ? -1 : 0;
                             }
                         }
-                        Log.Info($"[Nav:Poi] {gb.fieldID}/{gb.areaID}/{name}: walk-in door to area {toArea}, {heights.Count} steps, rise {FieldData.F(rise)}, depth {FieldData.F(depth)}: " +
+                        Log.Detail($"[Nav:Poi] {gb.fieldID}/{gb.areaID}/{name}: walk-in door to area {toArea}, {heights.Count} steps, rise {FieldData.F(rise)}, depth {FieldData.F(depth)}: " +
                                  (found ? $"an escalator {(dir > 0 ? "up" : dir < 0 ? "down" : "")}" : "not an escalator") + ".");
                     }
                 }
@@ -1448,8 +1448,8 @@ namespace NocturneAccess.Systems.Navigation
         private static List<Poi> Listed(fldGlobalWork_t gb, bool log)
         {
             List<Poi> all = Build(gb);
-            if (log)
-                Log.Info($"[Nav:Poi] {all.Count} in field {gb.fieldID} area {gb.areaID}: " +
+            if (log && Log.Detailed)   // 0.0.250: the whole list is built only at LogDetail = Detailed
+                Log.Detail($"[Nav:Poi] {all.Count} in field {gb.fieldID} area {gb.areaID}: " +
                          string.Join("; ", all.Select(q => $"{q.Index} {q.Spoken} [{q.Category}] {q.ResName} at {FieldData.F(q.X)} {FieldData.F(q.Z)} d {FieldData.F(q.Distance)}" +
                                                             $"{(q.ScriptNote.Length > 0 ? ", script " + q.ScriptNote : "")}{(q.Listed ? q.Via : " (not reachable, left out)")}")) +
                          (Skipped.Count > 0 ? "; left out by their scripts: " + string.Join("; ", Skipped) : ""));
@@ -1462,11 +1462,11 @@ namespace NocturneAccess.Systems.Navigation
                 next.NextStep = true;
                 next.StepAnswer = step.Value.Answer;
                 if (log)
-                    Log.Info($"[Nav:Puzzle] Pages list: only the next step, {next.ResName}{(next.StepAnswer.Length > 0 ? ", answer " + next.StepAnswer : "")}.");
+                    Log.Detail($"[Nav:Puzzle] Pages list: only the next step, {next.ResName}{(next.StepAnswer.Length > 0 ? ", answer " + next.StepAnswer : "")}.");
                 return new List<Poi> { next };
             }
             if (step.HasValue && log)
-                Log.Info($"[Nav:Puzzle] The next step, {step.Value.Volume}, is not among this area's points: the full list stays.");
+                Log.Detail($"[Nav:Puzzle] The next step, {step.Value.Volume}, is not among this area's points: the full list stays.");
             IEnumerable<Poi> list = all.Where(q => q.Listed && InFilter(q, _filter));
             if (Config.PoiMapOrder?.Value ?? true)
                 list = list.OrderByDescending(q => (int)Math.Floor(q.Z / MapBand)).ThenBy(q => q.X).ThenBy(q => q.Index);
@@ -1554,7 +1554,7 @@ namespace NocturneAccess.Systems.Navigation
                 Selected = null;
                 _selected = -1;
             }
-            Log.Info($"[Nav:Poi] Filter {next}: {n} of {reachable.Count}.");
+            Log.Detail($"[Nav:Poi] Filter {next}: {n} of {reachable.Count}.");
             SpeechManager.Say($"{FilterName(gb, next)}, {n}.", interrupt: true);
         }
 

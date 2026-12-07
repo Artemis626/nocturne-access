@@ -77,7 +77,7 @@ namespace NocturneAccess.Systems.Menus
                 return;
             _anchor = component;
             _ui = FindStatusUI(component.transform);
-            Log.Info($"{Tag} statusUI {(_ui != null ? "found" : "NOT found")} above the name text.");
+            Log.Detail($"{Tag} statusUI {(_ui != null ? "found" : "NOT found")} above the name text.");
         }
 
         private static statusUI FindStatusUI(Transform t)
@@ -107,7 +107,7 @@ namespace NocturneAccess.Systems.Menus
                 if (!visible)
                 {
                     if (_open)
-                        Log.Info($"{Tag} Closed.");
+                        Log.Detail($"{Tag} Closed.");
                     _open = false;
                     _levelUp = false;
                     _shown = _seen = "";
@@ -165,7 +165,7 @@ namespace NocturneAccess.Systems.Menus
                     _levelUp = levelUp;
                     _cursor = CursorRow();
                     _cursorValue = _cursor >= 0 ? StatValue(_cursor) ?? int.MinValue : int.MinValue;
-                    Log.Info($"{Tag} Level-up mode {(levelUp ? "on" : "off")}.");
+                    Log.Detail($"{Tag} Level-up mode {(levelUp ? "on" : "off")}.");
                 }
 
                 if (_levelUp)
@@ -230,7 +230,7 @@ namespace NocturneAccess.Systems.Menus
                 _skillFirst = first;
                 _skillQueue = first;   // the first row waits behind the game's line ("Please select a skill to discard.")
                 if (row >= 0 && first)
-                    Log.Info($"{Tag} Skill cursor on row {row} ({UiUtil.Escape(name)}); cursor objects {SkillCursorStates()}; help {UiUtil.Escape(Text(_ui.skillHelp))}.");
+                    Log.Detail($"{Tag} Skill cursor on row {row} ({UiUtil.Escape(name)}); cursor objects {SkillCursorStates()}; help {UiUtil.Escape(Text(_ui.skillHelp))}.");
                 return;
             }
             if (!_skillPending || now - _skillAt < SkillSettleMs)
@@ -273,7 +273,7 @@ namespace NocturneAccess.Systems.Menus
                 if (_inheritOpen)
                 {
                     _inheritOpen = false;
-                    Log.Info($"{Tag} Inheritance list closed.");
+                    Log.Detail($"{Tag} Inheritance list closed.");
                     List<string> learned = Visible(_ui.obtainedText, out _);
                     if (learned.Count > 0)
                         Say("Skills: " + string.Join(", ", learned) + ".", interrupt: false);
@@ -292,14 +292,14 @@ namespace NocturneAccess.Systems.Menus
                 _inheritPending = true;
                 _inheritFirst = true;
                 _inheritChosen = chosen;
-                Log.Info($"{Tag} Inheritance list opened: {InheritRaw()}; row {windowRow} \"{UiUtil.Escape(name)}\"; chosen [{chosen}].");
+                Log.Detail($"{Tag} Inheritance list opened: {InheritRaw()}; row {windowRow} \"{UiUtil.Escape(name)}\"; chosen [{chosen}].");
                 return true;
             }
             if (chosen != _inheritChosen)
             {
                 _inheritQueueNext = true;
                 _inheritChosen = chosen;
-                Log.Info($"{Tag} Inheritance chosen [{chosen}]: {InheritRaw()}.");
+                Log.Detail($"{Tag} Inheritance chosen [{chosen}]: {InheritRaw()}.");
                 var parts = new List<string> { chosen.Length > 0 ? $"Inherited: {chosen}" : "Inherited: none" };
                 if (left >= 0)
                     parts.Add($"Skills left to inherit: {left}");
@@ -645,7 +645,7 @@ namespace NocturneAccess.Systems.Menus
             if (seen.Count > 0 && !_tabLogged)
             {
                 _tabLogged = true;
-                Log.Info($"{Tag} Fusion tabs shown, none highlighted: {string.Join(" | ", seen.Select(UiUtil.Escape))}");
+                Log.Detail($"{Tag} Fusion tabs shown, none highlighted: {string.Join(" | ", seen.Select(UiUtil.Escape))}");
             }
             return "";
         }
@@ -762,7 +762,7 @@ namespace NocturneAccess.Systems.Menus
             Il2CppReferenceArray<GameObject> objects = _ui.ObjStatus;
             for (int i = 0; objects != null && i < objects.Length; i++)
                 parts.Add($"{Label(i)} {Counters(objects[i])}");
-            Log.Info($"{Tag} Opened: {string.Join("; ", parts)}; cursor row {CursorRow()}.");
+            Log.Detail($"{Tag} Opened: {string.Join("; ", parts)}; cursor row {CursorRow()}.");
         }
 
         private static string Counters(GameObject obj)

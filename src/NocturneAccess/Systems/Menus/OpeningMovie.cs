@@ -41,11 +41,11 @@ namespace NocturneAccess.Systems.Menus
                 _playing = playing;
                 if (!playing)
                 {
-                    Log.Info($"{Tag} Stopped.");
+                    Log.Detail($"{Tag} Stopped.");
                     return;
                 }
                 bool title = !WhereAmI.GameLoaded;
-                Log.Info($"{Tag} Playing (movie {mviManager.PlayingNo}, {(title ? "no save loaded: the opening" : "in a game: not said")}).");
+                Log.Detail($"{Tag} Playing (movie {mviManager.PlayingNo}, {(title ? "no save loaded: the opening" : "in a game: not said")}).");
                 if (title && !_said)
                 {
                     _said = true;   // 0.0.241: once per run (Francesco: said four times; logo videos 23, 18 and movie 13 twice each count as a start)

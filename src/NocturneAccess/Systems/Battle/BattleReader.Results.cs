@@ -50,7 +50,7 @@ namespace NocturneAccess.Systems.Battle
             var counts = d.itemcnt;
             if (items != null)
             {
-                Log.Info($"{Tag} Results items: item [{string.Join(" ", items)}] itemcnt [{(counts == null ? "null" : string.Join(" ", counts))}].");
+                Log.Detail($"{Tag} Results items: item [{string.Join(" ", items)}] itemcnt [{(counts == null ? "null" : string.Join(" ", counts))}].");
                 for (int k = 0; k < items.Length; k++)
                 {
                     if (items[k] == 0)

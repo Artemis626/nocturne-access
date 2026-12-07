@@ -69,7 +69,7 @@ namespace NocturneAccess.Systems.Battle
                     said = recent.Skip(System.Math.Max(0, recent.Count - 1)).ToList();
             }
             string text = string.Join(" ", said.Select(r => $"{r.Header}: {string.Join(" ", r.Lines)}"));
-            Log.Info("[Battle] Log: " + text);
+            Log.Detail("[Battle] Log: " + text);
             SpeechManager.Say(text, interrupt: true, force: true);
         }
     }

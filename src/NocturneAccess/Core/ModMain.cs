@@ -20,14 +20,15 @@ namespace NocturneAccess.Core
     public sealed class ModMain : MelonMod
     {
         internal const string ModName = "Nocturne Access";
-        internal const string ModVersion = "0.0.249";
+        internal const string ModVersion = "0.0.250";
         internal const string ModAuthor = "Francesco";
 
         public override void OnInitializeMelon()
         {
             Log.Init(LoggerInstance);
             Config.Init();
-            Log.Info($"{ModName} {ModVersion} starting. Settings: {Config.FilePath}");
+            Log.Level = Config.LogLevelOf(Config.LogDetail.Value);
+            Log.Always($"{ModName} {ModVersion} starting. Settings: {Config.FilePath}. Log detail: {Log.Level}.");
             if (Config.LayoutReset)
                 Log.Info("[Config] Keys moved to the 0.0.204 layout (0.0.205 reset) (F1 key help, F2 repeat, F3 to F5 battle, F6 centre; debug keys on Ctrl).");
 

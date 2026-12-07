@@ -126,7 +126,7 @@ namespace NocturneAccess.Systems.Navigation
         private static void LogOnce(fldGlobalWork_t gb, string name, string what)
         {
             if (Logged.Add($"{gb.fieldID}/{gb.areaID}/{name}"))
-                Log.Info($"[Nav:Lift] {gb.fieldID}/{gb.areaID}/{name}: {what}.");
+                Log.Detail($"[Nav:Lift] {gb.fieldID}/{gb.areaID}/{name}: {what}.");
         }
     }
 }

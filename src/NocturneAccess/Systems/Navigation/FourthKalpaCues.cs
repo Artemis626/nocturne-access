@@ -101,7 +101,7 @@ namespace NocturneAccess.Systems.Navigation
             {
                 if (now - _pendingMs > PendingMs)
                 {
-                    Log.Info($"[Nav:Kalpa4] The player did not take control in time: \"{_pending}\" not said.");
+                    Log.Detail($"[Nav:Kalpa4] The player did not take control in time: \"{_pending}\" not said.");
                     _pending = null;
                     _secret = false;
                 }
@@ -112,7 +112,7 @@ namespace NocturneAccess.Systems.Navigation
                     else if (_exit && Config.SecretSound.Value)
                         Earcons.SectionExit();
                     _exit = false;
-                    Log.Info($"[Nav:Kalpa4] Said in area {area}, {now - _pendingMs} ms after the change.");
+                    Log.Detail($"[Nav:Kalpa4] Said in area {area}, {now - _pendingMs} ms after the change.");
                     SpeechManager.SayHeld(_pending, HoldMs);
                     _pending = null;
                     _secret = false;
@@ -123,7 +123,7 @@ namespace NocturneAccess.Systems.Navigation
                 && fldPlayer.fldPlayerAct == DamageFloorAct)
             {
                 _damageLoggedArea = area;
-                Log.Info($"[Nav:Kalpa4] A damage-floor reaction in field {field} area {area}, not listed as cursed: add it if it repeats.");
+                Log.Detail($"[Nav:Kalpa4] A damage-floor reaction in field {field} area {area}, not listed as cursed: add it if it repeats.");
             }
         }
 
@@ -164,7 +164,7 @@ namespace NocturneAccess.Systems.Navigation
             if (line == null)
                 return;
             _exit = exit;
-            Log.Info($"[Nav:Kalpa4] Field {oldField} area {oldArea} to field {field} area {area}: \"{line}\" once the player has control.");
+            Log.Detail($"[Nav:Kalpa4] Field {oldField} area {oldArea} to field {field} area {area}: \"{line}\" once the player has control.");
             _pending = line;
             _secret = secret;
             _pendingMs = now;
@@ -196,7 +196,7 @@ namespace NocturneAccess.Systems.Navigation
                 {
                     Log.Warn($"[Nav:Kalpa4] {LiftedId}: {ex.Message}");
                 }
-                Log.Info($"[Nav:Kalpa4] Flag {KingFlag} on: the curse lifted; {LiftedId} reads \"{text}\".");
+                Log.Detail($"[Nav:Kalpa4] Flag {KingFlag} on: the curse lifted; {LiftedId} reads \"{text}\".");
                 if (text.Length > 0 && !text.StartsWith("<"))
                 {
                     _pending = Join(_pending, text);

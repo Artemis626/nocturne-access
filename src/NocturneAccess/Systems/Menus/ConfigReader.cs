@@ -189,7 +189,7 @@ namespace NocturneAccess.Systems.Menus
                         _current = null;
                         _currentTab = null;
                         _spokenValue = null;
-                        Log.Info($"{Tag} Closed.");
+                        Log.Detail($"{Tag} Closed.");
                     }
                 }
             }
@@ -235,7 +235,7 @@ namespace NocturneAccess.Systems.Menus
             string tab = TabNames.TryGetValue(row.Tab, out string name) && name.Length > 0 ? $"{name} tab. " : "";
             RepeatBuffer.Record(tab + description);
             if (opening)
-                Log.Info($"{Tag} Opened.");
+                Log.Detail($"{Tag} Opened.");
             SpeechManager.Say(newTab ? tab + description : description, interrupt: !opening, force: true);
         }
 
@@ -303,7 +303,7 @@ namespace NocturneAccess.Systems.Menus
                 if (!row.SliderLogged)
                 {
                     row.SliderLogged = true;
-                    Log.Info($"{Tag} No configMenuUI on {row.Id}: no value to read.");
+                    Log.Detail($"{Tag} No configMenuUI on {row.Id}: no value to read.");
                 }
                 return "";
             }
@@ -321,7 +321,7 @@ namespace NocturneAccess.Systems.Menus
                 if (!row.SliderLogged)
                 {
                     row.SliderLogged = true;
-                    Log.Info($"{Tag} Slider on {row.Title}: value {v}, min {s.minValue}, max {s.maxValue}, whole numbers {s.wholeNumbers}.");
+                    Log.Detail($"{Tag} Slider on {row.Title}: value {v}, min {s.minValue}, max {s.maxValue}, whole numbers {s.wholeNumbers}.");
                 }
                 // Whole-number sliders are spoken as the number; 0-to-1 sliders as a percentage.
                 if (s.maxValue <= 1f && !s.wholeNumbers)

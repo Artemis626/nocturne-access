@@ -57,7 +57,7 @@ namespace NocturneAccess.Systems.Navigation
                         continue;
                     _points[(field, area, f[2])] = new Vector3(x, y, z);
                 }
-                Log.Info($"{Tag} Area points from the game's files: {_points.Count}.");
+                Log.Detail($"{Tag} Area points from the game's files: {_points.Count}.");
             }
             catch (Exception ex)
             {

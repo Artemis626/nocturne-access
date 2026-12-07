@@ -42,13 +42,10 @@ namespace NocturneAccess.Capture
 
         internal static void Install()
         {
-            if (!Config.NavDiagnostics.Value)
-            {
-                Log.Info("[Nav] Diagnostics off (Diagnostics = false in the config).");
-                return;
-            }
+            // 0.0.250: always on, as with the old default Diagnostics = true: the trace also refreshes the collision copy, so
+            // running it at every log level keeps the navigation exactly as before; only its lines follow LogDetail.
             Installed = true;
-            Log.Info($"[Nav] Diagnostics on: trace every {Config.NavTraceIntervalMs.Value} ms while exploring.");
+            Log.Detail($"[Nav] Diagnostics on: trace every {Config.NavTraceIntervalMs.Value} ms while exploring.");
         }
 
         internal static void Tick()
@@ -82,7 +79,7 @@ namespace NocturneAccess.Capture
             if (!_syukanSeen && FieldState.SyukanCount > 0)
             {
                 _syukanSeen = true;
-                Log.Info("[Nav:Gate] fldPlayerCalc_Nml_syukan ran for the first time (first-person movement routine).");
+                Log.Detail("[Nav:Gate] fldPlayerCalc_Nml_syukan ran for the first time (first-person movement routine).");
             }
 
             fldGlobalWork_t gb = fldGlobal.fldGb;
@@ -111,9 +108,16 @@ namespace NocturneAccess.Capture
             if (known && old == value)
                 return;
             Watched[name] = value;
+            // Field and area changes are kept at Normal (a tester's log says where they were); the rest is detail.
+            bool normal = name == "fieldID" || name == "areaID";
+            if (!normal && !Log.Detailed)
+                return;
             string from = known ? old.ToString() : "start";
             string extra = describe == null ? "" : " " + describe(value);
-            Log.Info($"[Nav:Change] {name} {from} -> {value}{extra}");
+            if (normal)
+                Log.Info($"[Nav:Change] {name} {from} -> {value}{extra}");
+            else
+                Log.Detail($"[Nav:Change] {name} {from} -> {value}{extra}");
         }
 
         private static string EventRangeName(int idx)
@@ -133,7 +137,7 @@ namespace NocturneAccess.Capture
 
             var watch = Stopwatch.StartNew();
             if (CollisionCache.Refresh(s.FieldId, s.AreaId))
-                Log.Info($"[Nav:Change] collision read in {watch.ElapsedMilliseconds} ms: {CollisionCache.Polys.Count} polygons (gfldCollsionNum {CollisionCache.SourceCount}, " +
+                Log.Detail($"[Nav:Change] collision read in {watch.ElapsedMilliseconds} ms: {CollisionCache.Polys.Count} polygons (gfldCollsionNum {CollisionCache.SourceCount}, " +
                          $"array {CollisionCache.ArrayLength}, gfldCollsionBlkNum {CollisionCache.SourceBlockCount}) for field {s.FieldId} area {s.AreaId}");
 
             CollisionPoly floor = CollisionCache.FloorUnder(s.X, s.Y, s.Z, out float planeY);
@@ -141,7 +145,7 @@ namespace NocturneAccess.Capture
             if (basyo != _basyo)
             {
                 string name = basyo < 0 ? "" : " " + FieldData.Q(FieldData.BasyoName(s.FieldId, basyo));
-                Log.Info($"[Nav:Change] basyo (floor polygon under the player) {(_basyo == int.MinValue ? "start" : _basyo.ToString())} -> {basyo}{name}");
+                Log.Detail($"[Nav:Change] basyo (floor polygon under the player) {(_basyo == int.MinValue ? "start" : _basyo.ToString())} -> {basyo}{name}");
                 _basyo = basyo;
             }
 
@@ -162,7 +166,7 @@ namespace NocturneAccess.Capture
             _haveTrace = true;
             _lastTrace = s;
             string floorText = floor == null ? "none" : $"#{floor.Index} y {FieldData.F(planeY)} basyo {basyo}";
-            Log.Info($"[Nav:Trace] pos {FieldData.F(s.X)} {FieldData.F(s.Y)} {FieldData.F(s.Z)} kakudo {FieldData.F(s.Kakudo)} goal {FieldData.F(s.KakudoGoal)}" +
+            Log.Detail($"[Nav:Trace] pos {FieldData.F(s.X)} {FieldData.F(s.Y)} {FieldData.F(s.Z)} kakudo {FieldData.F(s.Kakudo)} goal {FieldData.F(s.KakudoGoal)}" +
                      $" | obj {(s.HasObject ? FieldData.V(s.ObjPos) + " yaw " + FieldData.F(s.ObjYaw) : "none")}" +
                      $" | cam {(s.HasCamera ? FieldData.V(s.CamPos) + " yaw " + FieldData.F(s.CamYaw) : "none")}" +
                      $" | cammode {s.CamMode}/{s.CamMode2} act {s.Act} run {(s.Run ? 1 : 0)} dir {s.KeyInputDir}" +

@@ -101,7 +101,7 @@ namespace NocturneAccess.Systems.Menus
                 if (now - _drawnAt > DrawnWithinMs || _window == null || _root == null)
                 {
                     if (_open)
-                        Log.Info($"{Tag} List closed.");
+                        Log.Detail($"{Tag} List closed.");
                     _open = false;
                     _key = _pendingKey = -1;
                     return;
@@ -115,7 +115,7 @@ namespace NocturneAccess.Systems.Menus
                 if (!_open || title != _title)
                 {
                     if (!_open)
-                        Log.Info($"{Tag} List opened \"{title}\": Index {pos.Index} Shift {pos.Shift} ListNums {pos.ListNums} ShiftMax {pos.ShiftMax}.");
+                        Log.Detail($"{Tag} List opened \"{title}\": Index {pos.Index} Shift {pos.Shift} ListNums {pos.ListNums} ShiftMax {pos.ShiftMax}.");
                     _open = true;
                     _openedAt = now;
                     _key = -1;
@@ -215,7 +215,7 @@ namespace NocturneAccess.Systems.Menus
             if (!_rowsLogged && logged.Count > 0)
             {
                 _rowsLogged = true;
-                Log.Info($"{Tag} Jewel counters: {string.Join("; ", logged)}.");
+                Log.Detail($"{Tag} Jewel counters: {string.Join("; ", logged)}.");
             }
             return list;
         }

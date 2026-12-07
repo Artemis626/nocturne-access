@@ -481,14 +481,14 @@ namespace NocturneAccess.Systems.Menus
                 // Asked and not found: say why once per reading (13:46:50, 14 Oct 2026: the Items target pick fell silent and the
                 // log held nothing about the cursor).
                 if (slot < 0 && detail.Length > 0 && detail != state.GameDetail)
-                    Log.Info($"{Tag} {state.Spec.Name}: no row under the game cursor ({detail}).");
+                    Log.Detail($"{Tag} {state.Spec.Name}: no row under the game cursor ({detail}).");
                 state.GameDetail = slot < 0 ? detail : "";
             }
             if (slot == state.GameSlot)
                 return;
             int old = state.GameSlot;
             state.GameSlot = slot;
-            Log.Info($"{Tag} {state.Spec.Name} game cursor: slot {slot} ({(detail.Length > 0 ? detail : "none")}).");
+            Log.Detail($"{Tag} {state.Spec.Name} game cursor: slot {slot} ({(detail.Length > 0 ? detail : "none")}).");
             if (old >= 0 && state.Slots.TryGetValue(old, out Slot left))
             {
                 left.Highlighted = left.Material;
@@ -531,7 +531,7 @@ namespace NocturneAccess.Systems.Menus
                 state.Yielded = true;
                 if (opening && yieldTo.Current >= 0)
                     Close(yieldTo);
-                Log.Info($"{Tag} {state.Spec.Name} gives way to the {yieldTo.Spec.Name}.");
+                Log.Detail($"{Tag} {state.Spec.Name} gives way to the {yieldTo.Spec.Name}.");
                 return;
             }
 
@@ -617,7 +617,7 @@ namespace NocturneAccess.Systems.Menus
             // spoken (backing out of the list goes through it), 0.0.92.
             if (state.Spec.Name == SummonList && opening && _summonClosed)
             {
-                Log.Info($"{Tag} {SummonList}: a redraw after closing, before the battle menu spoke: not said (\"{string.Join(". ", parts)}\").");
+                Log.Detail($"{Tag} {SummonList}: a redraw after closing, before the battle menu spoke: not said (\"{string.Join(". ", parts)}\").");
                 return;
             }
             if (state.Spec.Name == BattleMenu)
@@ -625,7 +625,7 @@ namespace NocturneAccess.Systems.Menus
             string utterance = string.Join(". ", parts);
             RepeatBuffer.Record(utterance);
             if (opening)
-                Log.Info($"{Tag} {state.Spec.Name} opened.");
+                Log.Detail($"{Tag} {state.Spec.Name} opened.");
             SpeechManager.Say(utterance, interrupt: !opening, force: true);
         }
 
@@ -682,7 +682,7 @@ namespace NocturneAccess.Systems.Menus
                 state.PendingSlot = kv.Key;
                 state.PendingText = kv.Value.Text;
                 state.PendingSince = state.LastChange = now;
-                Log.Info($"{Tag} {state.Spec.Name} shown again.");
+                Log.Detail($"{Tag} {state.Spec.Name} shown again.");
                 return;
             }
         }
@@ -694,7 +694,7 @@ namespace NocturneAccess.Systems.Menus
             state.CurrentComponent = null;
             state.LastTitleSpoken = "";
             state.HighlightSig = "";
-            Log.Info($"{Tag} {state.Spec.Name} closed.");
+            Log.Detail($"{Tag} {state.Spec.Name} closed.");
         }
 
         /// <summary>

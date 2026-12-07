@@ -125,6 +125,36 @@ The window leaves out, on purpose, the content changes listed above (such as the
 
 A player's guide is being written: `docs/USER-GUIDE.md`.
 
+## Logs and bug reports
+
+**Where the logs are.** Everything the mod writes goes to `MelonLoader/Latest.log` in the game folder. Each start of the game overwrites that file, so the mod keeps a copy of each session in `UserData/NocturneAccess/Logs` (`session_<date>_<time>.log`, the newest 20).
+
+**What a log holds.** At the default level the log has the following. It holds no screen text other than what was spoken.
+
+- the mod's version and settings file;
+- every line the mod spoke (`[SPEECH]`);
+- settings changes;
+- battles starting and ending;
+- field and area changes;
+- doors explored;
+- errors and warnings.
+
+**Reporting a bug.** Say what you did and what you heard, and when. Then send the session log from `UserData/NocturneAccess/Logs`: the file whose name has that date and the time you started the game.
+
+**Dumps, when asked.** These keys write what the mod sees at that moment. Each says "... data saved." when done.
+
+- **Ctrl+Shift+F6:** the navigation data of the current area (walls, doors, people, boxes, events). The file goes to `UserData/NocturneAccess/NavDumps`, with a summary in the log.
+- **Ctrl+F3:** in battle, the battle data (turn, Press Turns, every unit). The file goes to `UserData/NocturneAccess/BattleDumps`.
+- **Ctrl+F6:** every text visible on screen, written to the log.
+
+**More detail, when asked.** With the game closed, open `UserData/NocturneAccess.cfg`. Under `[NocturneAccess_Debug]`, set `LogDetail` to one of these values, then start the game again:
+
+- `"Normal"`: the default.
+- `"Detailed"`: everything, including the navigation trace and the raw battle data. About 1 MB of log an hour.
+- `"Off"`: errors and warnings only (dumps are still written).
+
+The dump keys work at every level.
+
 ## Building
 
 1. Install the .NET 6 SDK or later.

@@ -49,7 +49,7 @@ namespace NocturneAccess.Systems.Navigation
                 Last[key] = value;
                 fldGlobalWork_t gb = fldGlobal.fldGb;
                 string here = gb == null ? "" : $" (now in field {gb.fieldID} area {gb.areaID}, flag area {gb.areaID + 1})";
-                Log.Info($"[Nav] The game sets the {kind} flag: field {fld}, area {area}, id {id}, value {value}{here}.");
+                Log.Detail($"[Nav] The game sets the {kind} flag: field {fld}, area {area}, id {id}, value {value}{here}.");
             }
             catch (Exception ex)
             {

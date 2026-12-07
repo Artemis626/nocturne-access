@@ -77,7 +77,7 @@ namespace NocturneAccess.Systems.Navigation
         {
             _cell = Math.Max(100, Config.BlobberCellSize.Value);
             _enabled = Config.BlobberOnAtStart.Value && PadInput.Installed;
-            Log.Info($"[Nav] Blobber mode {(_enabled ? "on" : "off")} at start (cell {_cell} units); switched in the mod settings window.");
+            Log.Detail($"[Nav] Blobber mode {(_enabled ? "on" : "off")} at start (cell {_cell} units); switched in the mod settings window.");
         }
 
         /// <summary>The settings window's "Blobber mode" row (0.0.204): sets the mode now, without a spoken line (the window says the row).</summary>
@@ -110,7 +110,7 @@ namespace NocturneAccess.Systems.Navigation
             CentreWalk.Cancel("blobber mode toggled");
             _firstPerson = false;
             _haveView = false;
-            Log.Info($"[Nav] Blobber mode {(_enabled ? "on" : "off")}.");
+            Log.Detail($"[Nav] Blobber mode {(_enabled ? "on" : "off")}.");
         }
 
         /// <summary>OnUpdate: speech queued during the field update.</summary>
@@ -170,7 +170,7 @@ namespace NocturneAccess.Systems.Navigation
                 _haveView = false;
                 _havePrev = false;
                 _prevRealU = false;
-                Log.Info($"[Nav:Blob] First person: grid snap on, facing {_facingSpoken}.");
+                Log.Detail($"[Nav:Blob] First person: grid snap on, facing {_facingSpoken}.");
             }
 
             float x = gb.playerX, z = gb.playerZ;
@@ -183,7 +183,7 @@ namespace NocturneAccess.Systems.Navigation
             if (TakeCentreRequest())
             {
                 if (!gameMoved)
-                    Log.Info("[Nav:Blob] Centring ignored: the game is not taking movement (dialogue or event).");
+                    Log.Detail("[Nav:Blob] Centring ignored: the game is not taking movement (dialogue or event).");
                 else
                 {
                     StopSnap("centring");
@@ -247,7 +247,7 @@ namespace NocturneAccess.Systems.Navigation
             StopSnap(why);
             _firstPerson = false;
             _haveView = false;
-            Log.Info($"[Nav:Blob] Grid snap off: {why}.");
+            Log.Detail($"[Nav:Blob] Grid snap off: {why}.");
         }
 
         /// <summary>The keys fldPlayerCalc_Nml_syukan reads, asked the same way (section 12).</summary>
@@ -272,7 +272,7 @@ namespace NocturneAccess.Systems.Navigation
             float crossMove = Math.Abs(moveX * dz - moveZ * dx);
             if (alongMove < 1f || crossMove > alongMove * 0.3f)
             {
-                Log.Info($"[Nav:Blob] W released, no snap: last move {FieldData.F(alongMove)} ahead, {FieldData.F(crossMove)} across.");
+                Log.Detail($"[Nav:Blob] W released, no snap: last move {FieldData.F(alongMove)} ahead, {FieldData.F(crossMove)} across.");
                 return;
             }
 
@@ -282,7 +282,7 @@ namespace NocturneAccess.Systems.Navigation
             float nearest = (float)Math.Round((along - oa) / _cell) * _cell + oa;
             if (Math.Abs(along - nearest) <= HalfTick)
             {
-                Log.Info($"[Nav:Blob] W released at a cell centre ({FieldData.F(x)} {FieldData.F(z)}): no snap.");
+                Log.Detail($"[Nav:Blob] W released at a cell centre ({FieldData.F(x)} {FieldData.F(z)}): no snap.");
                 return;
             }
 
@@ -300,7 +300,7 @@ namespace NocturneAccess.Systems.Navigation
             _snapVolume = fldEveHit.gFldEveRngIdx;
             _snapping = true;
             PadInput.Hold(SDF_PADMAP.SDF_PADMAP_U, true);
-            Log.Info($"[Nav:Blob] Snap: W released at {FieldData.F(x)} {FieldData.F(z)}, facing {facing}, {FieldData.F(_target)} to the next centre.");
+            Log.Detail($"[Nav:Blob] Snap: W released at {FieldData.F(x)} {FieldData.F(z)}, facing {facing}, {FieldData.F(_target)} to the next centre.");
         }
 
         private static void ContinueSnap(fldGlobalWork_t gb)
@@ -368,7 +368,7 @@ namespace NocturneAccess.Systems.Navigation
             PadInput.ReleaseAll();
             _snapping = false;
             float cross = (gb.playerX - _startX) * _dz - (gb.playerZ - _startZ) * _dx;
-            Log.Info($"[Nav:Blob] Snap {how}: moved {FieldData.F(along)} of {FieldData.F(_target)}, drift {FieldData.F(cross)}, " +
+            Log.Detail($"[Nav:Blob] Snap {how}: moved {FieldData.F(along)} of {FieldData.F(_target)}, drift {FieldData.F(cross)}, " +
                      $"now {FieldData.F(gb.playerX)} {FieldData.F(gb.playerZ)}, {_ticks} ticks.");
         }
 
@@ -378,7 +378,7 @@ namespace NocturneAccess.Systems.Navigation
                 return;
             PadInput.ReleaseAll();
             _snapping = false;
-            Log.Info($"[Nav:Blob] Snap stopped: {why}.");
+            Log.Detail($"[Nav:Blob] Snap stopped: {why}.");
         }
 
         /// <summary>OnUpdate: a snap stops when the field update stops (battle, event, menu).</summary>
@@ -438,7 +438,7 @@ namespace NocturneAccess.Systems.Navigation
             _view = v;
             _viewFacing = facing;
             _haveView = true;
-            Log.Info($"[Nav:Blob] Centre {FieldData.F(x)} {FieldData.F(z)}: ahead {v.Ahead}, left {v.Left}, right {v.Right}.");
+            Log.Detail($"[Nav:Blob] Centre {FieldData.F(x)} {FieldData.F(z)}: ahead {v.Ahead}, left {v.Left}, right {v.Right}.");
             if (change.Length > 0)
                 Say(change);
         }
@@ -522,7 +522,7 @@ namespace NocturneAccess.Systems.Navigation
                 }
                 if (inFront)
                 {
-                    Log.Info($"[Nav:Blob] The game's door prompt is up for volume {door} ahead: door, not {v.Ahead}.");
+                    Log.Detail($"[Nav:Blob] The game's door prompt is up for volume {door} ahead: door, not {v.Ahead}.");
                     v.Ahead = SideKind.Door;
                 }
             }
@@ -547,7 +547,7 @@ namespace NocturneAccess.Systems.Navigation
 
         private static void Say(string text)
         {
-            Log.Info("[Nav:Blob] Say: " + text);
+            Log.Detail("[Nav:Blob] Say: " + text);
             Pending.Enqueue(text);
         }
 

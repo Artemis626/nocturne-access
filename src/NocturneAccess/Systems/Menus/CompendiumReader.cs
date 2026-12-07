@@ -75,7 +75,7 @@ namespace NocturneAccess.Systems.Menus
                 if (cursor != _lastCursor)
                 {
                     _lastCursor = cursor;
-                    Log.Info($"{Tag} Cursor {cursor}; highlighted row {slot}.");
+                    Log.Detail($"{Tag} Cursor {cursor}; highlighted row {slot}.");
                 }
                 if (pos.Shift + 1 != slot || pos.ListNums == 0)
                     return null;

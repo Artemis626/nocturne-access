@@ -115,7 +115,7 @@ namespace NocturneAccess.Systems.Menus
                 if (now - _drawnAt > DrawnWithinMs || _cursor == null)
                 {
                     if (_open != Kind.None)
-                        Log.Info($"{Tag} {_open} list closed.");
+                        Log.Detail($"{Tag} {_open} list closed.");
                     _open = Kind.None;
                     return;
                 }
@@ -202,7 +202,7 @@ namespace NocturneAccess.Systems.Menus
                 return 0;
             int id = ids[index];
             string dataName = Safe(() => datItemName.Get(id));
-            Log.Info($"{Tag} Item entry {index}: id {id} \"{dataName}\", row \"{name}\".");
+            Log.Detail($"{Tag} Item entry {index}: id {id} \"{dataName}\", row \"{name}\".");
             if (!Matches(dataName, name))
                 return g.ItemCnt;
 
@@ -227,7 +227,7 @@ namespace NocturneAccess.Systems.Menus
                 return total;
             int id = skills[index];
             string dataName = Safe(() => datSkillName.Get(id, unit.id));
-            Log.Info($"{Tag} Skill entry {index}: id {id} \"{dataName}\", row \"{name}\", unit {unit.id}.");
+            Log.Detail($"{Tag} Skill entry {index}: id {id} \"{dataName}\", row \"{name}\", unit {unit.id}.");
             if (!Matches(dataName, name))
                 return total;
 
@@ -269,7 +269,7 @@ namespace NocturneAccess.Systems.Menus
                 datUnitWork_t unit = _data?.TryCast<datUnitWork_t>();
                 list = unit == null ? "pData is not a datUnitWork_t" : $"unit {unit.id} skillcnt {unit.skillcnt}";
             }
-            Log.Info($"{Tag} {_drawn} list opened: {cursor}; {list}; title \"{MenuReader.TitleOf("Pause menu")}\".");
+            Log.Detail($"{Tag} {_drawn} list opened: {cursor}; {list}; title \"{MenuReader.TitleOf("Pause menu")}\".");
         }
 
         private static string Safe(Func<string> read)

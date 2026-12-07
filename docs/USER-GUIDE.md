@@ -126,7 +126,47 @@ To write: the README's list of changes, each with what it changes, why, and how 
 
 ## 11. When something goes wrong
 
-To write: where the log is, what to send when reporting a problem, the black screen after fast door changes, what to do if speech stops, and the debug dumps (Ctrl+Shift+F6, Ctrl+F3) a developer may ask for.
+Still to write: the black screen after fast door changes, and what to do if speech stops.
+
+### Where the log is
+
+- **`MelonLoader/Latest.log`** in the game folder holds the current session. Each start of the game overwrites it.
+- **`UserData/NocturneAccess/Logs`** holds a copy of each session, named by the date and time the game started (`session_2026-12-07_18-39-38.log`). The newest 20 are kept.
+
+At the normal level, the log has the mod's version, every line the mod spoke, settings changes, battles starting and ending, field and area changes, doors explored, and any error. It does not record your key presses.
+
+### Reporting a problem
+
+1. Note what you did, what you heard (or did not hear), and about when.
+2. Quit the game, or wait a minute: the copy in `Logs` is updated every 30 seconds.
+3. Send the session file from `UserData/NocturneAccess/Logs` whose name has that date and the time you started the game.
+
+### Dumps a developer may ask for
+
+Press the key at the spot where the problem is. The mod says "... data saved." when it is done.
+
+- **Ctrl+Shift+F6:** the navigation data of the area you are in. The file goes to `UserData/NocturneAccess/NavDumps`, with a summary in the log. Send that file with the log.
+- **Ctrl+F3:** in battle, the battle data of that moment. The file goes to `UserData/NocturneAccess/BattleDumps`.
+- **Ctrl+F6:** every text on screen, written into the log.
+
+The dump keys work at every log level. They are not in the settings window, and cannot be remapped there.
+
+### More detail in the log
+
+If asked for a detailed log:
+
+1. Close the game.
+2. Open `UserData/NocturneAccess.cfg` in a text editor.
+3. Find the section `[NocturneAccess_Debug]` and set `LogDetail = "Detailed"`.
+4. Play until the problem happens again, then send that session's log.
+
+The three levels:
+
+- **Normal:** the default.
+- **Detailed:** everything, including the navigation trace and the raw battle data. About 1 MB of log an hour.
+- **Off:** errors and warnings only (dumps are still written).
+
+When you are done, set the level back to `"Normal"`.
 
 ## Still to decide
 

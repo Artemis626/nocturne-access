@@ -133,7 +133,7 @@ namespace NocturneAccess.Systems.Navigation
                     list.Add(row);
                     count++;
                 }
-                Log.Info($"{Tag} Tile puzzle data: {count} states in {_rows.Count} areas.");
+                Log.Detail($"{Tag} Tile puzzle data: {count} states in {_rows.Count} areas.");
             }
             catch (Exception ex)
             {

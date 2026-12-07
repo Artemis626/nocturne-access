@@ -108,7 +108,7 @@ namespace NocturneAccess.Systems.Navigation
                 PairUp();
                 string key = $"{field}/{area}/{n}";
                 if (_warps.Count > 0 && Logged.Add(key))
-                    Log.Info($"{Tag} Field {field} area {area}: {_warps.Count} warps: " + string.Join("; ", _warps.Select(w =>
+                    Log.Detail($"{Tag} Field {field} area {area}: {_warps.Count} warps: " + string.Join("; ", _warps.Select(w =>
                         $"{w.Name} (movetype {w.MoveType}) at {FieldData.F(w.Zone.X)} {FieldData.F(w.Zone.Z)} " +
                         $"{FieldData.F(w.Zone.HalfWidth * 2)} x {FieldData.F(w.Zone.HalfDepth * 2)} -> {w.DestName} " +
                         (w.HasDest ? $"at {FieldData.F(w.DestX)} {FieldData.F(w.DestY)} {FieldData.F(w.DestZ)} ({w.DestFrom})" : "NOT FOUND"))));
@@ -288,7 +288,7 @@ namespace NocturneAccess.Systems.Navigation
                     names.Add($"{name} at {FieldData.F(zone.X)} {FieldData.F(zone.Z)}, {FieldData.F(zone.HalfWidth * 2)} x {FieldData.F(zone.HalfDepth * 2)}");
                 }
                 if (names.Count > 0)
-                    Log.Info($"{Tag} Field {field} area {area}: {names.Count} walk-on warps into other areas kept out of routes: {string.Join("; ", names)}.");
+                    Log.Detail($"{Tag} Field {field} area {area}: {names.Count} walk-on warps into other areas kept out of routes: {string.Join("; ", names)}.");
             }
             catch (Exception ex)
             {
@@ -469,7 +469,7 @@ namespace NocturneAccess.Systems.Navigation
             int now = Crossings(gb, legs, target);
             if (now >= was)
                 return fewest;
-            Log.Info($"{Tag} Route to {target.ResName}: {string.Join(", ", legs.Select(l => l.Name))} crosses {now} story events (the fewest warps, {string.Join(", ", fewest.Select(l => l.Name))}, crossed {was}).");
+            Log.Detail($"{Tag} Route to {target.ResName}: {string.Join(", ", legs.Select(l => l.Name))} crosses {now} story events (the fewest warps, {string.Join(", ", fewest.Select(l => l.Name))}, crossed {was}).");
             return legs;
         }
 
@@ -503,7 +503,7 @@ namespace NocturneAccess.Systems.Navigation
                 }
             }
             if (best != first)
-                Log.Info($"{Tag} Route to {target.ResName}: {best.Name} crosses the fewest story events ({string.Join(", ", notes)}).");
+                Log.Detail($"{Tag} Route to {target.ResName}: {best.Name} crosses the fewest story events ({string.Join(", ", notes)}).");
             return best;
         }
 
@@ -547,7 +547,7 @@ namespace NocturneAccess.Systems.Navigation
                     // (RouteTo: no legs) and was listed. Unless both sides are one region.
                     int d = g.Dests[w];
                     if (!w.Touch && !w.Ladder && r >= 0 && d >= 0 && d != r && g.Entries[w].Remove(d))
-                        Log.Info($"{Tag} {w.Name}: not entered from region {d}, the room it leads into (its own room is region {r}).");
+                        Log.Detail($"{Tag} {w.Name}: not entered from region {d}, the room it leads into (its own room is region {r}).");
                 }
             _graph = g;
             return g;
@@ -701,7 +701,7 @@ namespace NocturneAccess.Systems.Navigation
                 return false;
             from = "area file";
             if (found.Count > 1 && Logged.Add("dup:" + name))
-                Log.Info($"{Tag} {found.Count} resources named {name}: " + string.Join("; ", found.Select(f => $"type {f.type} at {FieldData.F(f.p.x)} {FieldData.F(f.p.z)}")) + "; the first is used.");
+                Log.Detail($"{Tag} {found.Count} resources named {name}: " + string.Join("; ", found.Select(f => $"type {f.type} at {FieldData.F(f.p.x)} {FieldData.F(f.p.z)}")) + "; the first is used.");
             pos = found[0].p;
             return true;
         }
@@ -724,7 +724,7 @@ namespace NocturneAccess.Systems.Navigation
             {
                 _basicKey = areaKey;
                 _basicPoints = ReadBasics(out int searched, out int named, out List<string> sample);
-                Log.Info($"{Tag} Field {_field} area {_area}: {searched} of the game's objects searched, {named} named, {_basicPoints.Count} points; names with \"pos\": {string.Join(", ", sample)}.");
+                Log.Detail($"{Tag} Field {_field} area {_area}: {searched} of the game's objects searched, {named} named, {_basicPoints.Count} points; names with \"pos\": {string.Join(", ", sample)}.");
             }
             return _basicPoints.TryGetValue(name, out pos);
         }

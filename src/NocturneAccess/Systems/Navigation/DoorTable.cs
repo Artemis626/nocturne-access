@@ -264,7 +264,7 @@ namespace NocturneAccess.Systems.Navigation
             if (table == null)
             {
                 if (!_loggedEmpty)
-                    Log.Info($"[Nav:Doors] No door table in field {field}.");
+                    Log.Detail($"[Nav:Doors] No door table in field {field}.");
                 _loggedEmpty = true;
                 return;
             }
@@ -306,7 +306,7 @@ namespace NocturneAccess.Systems.Navigation
                 Entries.Add(e);
             }
             _loggedEmpty = false;
-            Log.Info($"[Nav:Doors] Door table of field {field}: {Entries.Count} entries" + (followUps > 0 ? $", {followUps} doors with a follow-up warp." : "."));
+            Log.Detail($"[Nav:Doors] Door table of field {field}: {Entries.Count} entries" + (followUps > 0 ? $", {followUps} doors with a follow-up warp." : "."));
         }
 
         /// <summary>A game char array up to its first NUL (also the navigation dump).</summary>

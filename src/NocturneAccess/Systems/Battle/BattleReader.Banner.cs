@@ -123,7 +123,8 @@ namespace NocturneAccess.Systems.Battle
                     words = ownSide == partyActs ? "all friendly units" : "all enemy units";
                 }
             }
-            Log.Info($"{Tag} Target scope: skill {id}, actor {actor}, targettype {type}, targetarea {area}, targetrandom {random}" +
+            if (Log.Detailed)
+                Log.Detail($"{Tag} Target scope: skill {id}, actor {actor}, targettype {type}, targetarea {area}, targetrandom {random}" +
                      (words.Length > 0 ? $": \"{words}\"." : ": not a whole side."));
             return words;
         }
@@ -237,7 +238,8 @@ namespace NocturneAccess.Systems.Battle
             string words = ctype == 2 || (carea & 3) == 3 ? "all units"
                 : (carea & 1) != 0 ? "all friendly units"
                 : (carea & 2) != 0 ? "all enemy units" : "";
-            Log.Info($"{Tag} Group target: ctype {ctype}, carea {carea}, stat {stat}" + (words.Length > 0 ? $": \"{words}\"." : ": no side."));
+            if (Log.Detailed)
+                Log.Detail($"{Tag} Group target: ctype {ctype}, carea {carea}, stat {stat}" + (words.Length > 0 ? $": \"{words}\"." : ": no side."));
             if (words.Length > 0)
                 SpeechManager.Say(words, interrupt: true, force: true);
         }
@@ -298,7 +300,7 @@ namespace NocturneAccess.Systems.Battle
                 ReadUnits(speakChanges: false);
             if (!Units.TryGetValue(form, out u))
             {
-                Log.Info($"{Tag} Target formindex {form}: no unit known, using the banner.");
+                Log.Detail($"{Tag} Target formindex {form}: no unit known, using the banner.");
                 _targetFromData = false;
                 return;
             }
@@ -317,7 +319,7 @@ namespace NocturneAccess.Systems.Battle
             _targetFromData = true;
             _lastTargetByBanner = now - _targetCallAt <= TargetWindowMs;
             string race = _targetName == u.Name && _targetRace.Length > 0 ? _targetRace + " " : "";
-            Log.Info($"{Tag} Target formindex {form} ({u.Name}){(now - _targetCallAt > TargetWindowMs ? ", no help banner: from the cursor's process" : "")}.");
+            Log.Detail($"{Tag} Target formindex {form} ({u.Name}){(now - _targetCallAt > TargetWindowMs ? ", no help banner: from the cursor's process" : "")}.");
             string points = TargetPoints(u);
             SpeechManager.Say($"{race}{DisplayName(u)}{(points.Length > 0 ? ", " + points : "")}{StatusOf(u)}", interrupt: true, force: true);
         }

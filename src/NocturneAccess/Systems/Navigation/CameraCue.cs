@@ -64,7 +64,7 @@ namespace NocturneAccess.Systems.Navigation
                 return;
             Tutorial.Camera(mode == 1);
             bool on = Config.CameraSound?.Value ?? true;
-            Log.Info($"[Nav] Camera: {(mode == 1 ? $"fixed (cammode {gb.cammode})" : "free")} in field {gb.fieldID} area {gb.areaID}, held {now - _seenSince} ms with movement back: tone{(on ? "" : " (off in the config)")}.");
+            Log.Detail($"[Nav] Camera: {(mode == 1 ? $"fixed (cammode {gb.cammode})" : "free")} in field {gb.fieldID} area {gb.areaID}, held {now - _seenSince} ms with movement back: tone{(on ? "" : " (off in the config)")}.");
             if (!on)
                 return;
             if (mode == 1)

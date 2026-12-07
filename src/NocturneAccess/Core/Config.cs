@@ -40,7 +40,6 @@ namespace NocturneAccess.Core
         internal static MelonPreferences_Entry<bool> SpeakMpLeft { get; private set; }
 
         // Navigation
-        internal static MelonPreferences_Entry<bool> NavDiagnostics { get; private set; }
         internal static MelonPreferences_Entry<int> NavTraceIntervalMs { get; private set; }
         internal static MelonPreferences_Entry<bool> UnlockFirstPerson { get; private set; }
         internal static MelonPreferences_Entry<bool> PadInjection { get; private set; }
@@ -94,6 +93,18 @@ namespace NocturneAccess.Core
         // Debug
         internal static MelonPreferences_Entry<bool> VerboseLogging { get; private set; }
         internal static MelonPreferences_Entry<bool> ProbeEnabled { get; private set; }
+        internal static MelonPreferences_Entry<string> LogDetail { get; private set; }
+
+        /// <summary>LogDetail read case-insensitively; an unknown value is Normal.</summary>
+        internal static LogLevel LogLevelOf(string value)
+        {
+            string v = (value ?? "").Trim();
+            if (string.Equals(v, "Detailed", System.StringComparison.OrdinalIgnoreCase))
+                return LogLevel.Detailed;
+            if (string.Equals(v, "Off", System.StringComparison.OrdinalIgnoreCase))
+                return LogLevel.Off;
+            return LogLevel.Normal;
+        }
 
         internal static bool VerboseLoggingEnabled => VerboseLogging?.Value ?? false;
 
@@ -155,12 +166,12 @@ namespace NocturneAccess.Core
 
             MelonPreferences_Category navigation = MelonPreferences.CreateCategory("NocturneAccess_Navigation", "Navigation");
             navigation.SetFilePath(FilePath, true, false);
-            NavDiagnostics = navigation.CreateEntry("Diagnostics", true, "Navigation diagnostics",
-                "Development: logs the player's position, facing and pad buttons while exploring, and place and event changes. Needs a restart.");
+            // 0.0.250: the entry "Diagnostics" is retired; the navigation trace follows [NocturneAccess_Debug] LogDetail = Detailed
+            // (field and area changes are logged at Normal too). An old "Diagnostics" line left in a saved file is ignored.
             // "TraceIntervalMsV2" (1000) replaces the entry "TraceIntervalMs" (250) of 0.0.30 and earlier, so saved configs pick
             // up the new default: the 250 ms trace lines were most of a session log.
             NavTraceIntervalMs = navigation.CreateEntry("TraceIntervalMsV2", 1000, "Trace interval (ms)",
-                "With Diagnostics on: at most one position line per this many milliseconds, only when something changed.");
+                "With LogDetail = Detailed: at most one position line per this many milliseconds, only when something changed.");
             UnlockFirstPerson = navigation.CreateEntry("UnlockFirstPerson", true, "Unlock first person",
                 "Lets V (Toggle POV) switch to first person on a first playthrough. Held in memory only: the game's first-person flag is never written, so saves are unchanged. Needs a restart.");
             PadInjection = navigation.CreateEntry("PadInjection", true, "Pad injection",
@@ -268,6 +279,9 @@ namespace NocturneAccess.Core
 
             MelonPreferences_Category debug = MelonPreferences.CreateCategory("NocturneAccess_Debug", "Debug");
             debug.SetFilePath(FilePath, true, false);
+            // 0.0.250 (release step 4, Francesco's choices of 7 Dec 2026): a new entry, so every saved config starts at Normal.
+            LogDetail = debug.CreateEntry("LogDetail", "Normal", "Log detail",
+                "How much is written to the log (MelonLoader/Latest.log and UserData/NocturneAccess/Logs). Normal: what a bug report needs (what was spoken, settings, battles, area changes, errors). Detailed: everything, for finding a bug when asked. Off: errors and warnings only (dumps are still written). Needs a restart. The dump keys work at every level.");
             VerboseLogging = debug.CreateEntry("VerboseLogging", false, "Verbose logging",
                 "Writes [DEBUG] lines to Latest.log, including lines dropped by the dedupe window.");
             // "TextProbe" (off) replaces the entry "Probe" (on) of 0.0.56 and earlier, so saved configs pick up the new default

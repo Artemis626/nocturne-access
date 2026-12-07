@@ -52,7 +52,7 @@ namespace NocturneAccess.Core
                     // so the cache would grow all session. Starting over only costs one classification per component.
                     if (Cache.Count >= MaxCached)
                     {
-                        Log.Info($"[Text] Classification cache reached {MaxCached} components: cleared.");
+                        Log.Detail($"[Text] Classification cache reached {MaxCached} components: cleared.");
                         Cache.Clear();
                     }
                     handler = Classify(__instance);
@@ -85,7 +85,7 @@ namespace NocturneAccess.Core
                 Handler handler = classify(path);
                 if (handler != null)
                 {
-                    Log.Info($"[Text] {path} -> {name}");
+                    Log.Detail($"[Text] {path} -> {name}");
                     return handler;
                 }
             }

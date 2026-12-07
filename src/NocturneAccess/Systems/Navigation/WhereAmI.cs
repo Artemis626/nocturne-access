@@ -44,7 +44,7 @@ namespace NocturneAccess.Systems.Navigation
                 int type = Math.Min(age, 16 - age);
                 string label = type == 0 ? "new" : type == 4 ? "half" : type == 8 ? "full" : type == 1 ? "1 eighth" : $"{type} eighths";   // Francesco: "3 eighths", not "3 slash 8"
                 string trend = age == 0 || age == 8 ? "" : age < 8 ? ", waxing" : ", waning";
-                Log.Info($"[Nav:Where] Moon age {moon.Age}, type {type}.");
+                Log.Detail($"[Nav:Where] Moon age {moon.Age}, type {type}.");
                 return $"Moon {label}{trend}";
             }
             catch (Exception ex)
@@ -77,7 +77,7 @@ namespace NocturneAccess.Systems.Navigation
             {
                 Log.Warn($"[Nav:Where] Place names could not be read: {ex.Message}");
             }
-            Log.Info($"[Nav:Where] Names for field {gb.fieldID} area {gb.areaID}: field \"{field}\", area \"{area}\", suspend \"{suspend}\", banner \"{banner}\".");
+            Log.Detail($"[Nav:Where] Names for field {gb.fieldID} area {gb.areaID}: field \"{field}\", area \"{area}\", suspend \"{suspend}\", banner \"{banner}\".");
             foreach (string candidate in new[] { field, suspend })
             {
                 if (candidate.Length > 0 && !banner.Contains(candidate) && !candidate.Equals(banner, StringComparison.OrdinalIgnoreCase))
@@ -166,7 +166,7 @@ namespace NocturneAccess.Systems.Navigation
             }
 
             string text = parts.Count == 0 ? "Location not known." : string.Join(". ", parts) + ".";
-            Log.Info($"[Nav:Where] Field {(gb == null ? "-" : gb.fieldID.ToString())} area {(gb == null ? "-" : gb.areaID.ToString())}" +
+            Log.Detail($"[Nav:Where] Field {(gb == null ? "-" : gb.fieldID.ToString())} area {(gb == null ? "-" : gb.areaID.ToString())}" +
                      $"{(gb == null ? "" : $" at {FieldData.F(gb.playerX)} {FieldData.F(gb.playerZ)}")}: {text}");
             SpeechManager.Say(text, interrupt: true, force: true);
         }

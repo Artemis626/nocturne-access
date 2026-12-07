@@ -83,7 +83,7 @@ namespace NocturneAccess.Systems.Battle
             {
                 // Gone while a battle closes, as the target data is (0.0.123).
                 if (_errors++ < 3)
-                    Log.Info($"{Tag} Command selection data not readable: {ex.Message}");
+                    Log.Detail($"{Tag} Command selection data not readable: {ex.Message}");
                 return null;
             }
         }

@@ -54,7 +54,7 @@ namespace NocturneAccess.Systems.Navigation
             if (now - _settledSince < SettleMs)
                 return;
             _told.Add(gb.fieldID);
-            Log.Info($"[WayOn] Said in field {gb.fieldID} area {gb.areaID}: the puzzle warning (the way on is off).");
+            Log.Detail($"[WayOn] Said in field {gb.fieldID} area {gb.areaID}: the puzzle warning (the way on is off).");
             SpeechManager.SayHeld(Words, HoldMs);
         }
     }

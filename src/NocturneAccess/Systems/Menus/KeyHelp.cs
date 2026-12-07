@@ -33,7 +33,7 @@ namespace NocturneAccess.Systems.Menus
                 string game = GameKeys();
                 string mod = ModKeys();
                 string text = game.Length > 0 ? $"Game keys: {game} Mod keys: {mod}" : $"Mod keys: {mod}";
-                Log.Info($"{Tag} {text}");
+                Log.Detail($"{Tag} {text}");
                 SpeechManager.Say(text, interrupt: true, force: true);
             }
             catch (Exception ex)

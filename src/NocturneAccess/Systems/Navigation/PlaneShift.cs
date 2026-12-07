@@ -60,10 +60,10 @@ namespace NocturneAccess.Systems.Navigation
                 {
                     _pending = true;
                     _changeMs = now;
-                    Log.Info($"[Nav:Plane] Area {_area} to {gb.areaID} from event {_event}: the mirage shift; said once the player has control.");
+                    Log.Detail($"[Nav:Plane] Area {_area} to {gb.areaID} from event {_event}: the mirage shift; said once the player has control.");
                 }
                 else if (fromEvent)
-                    Log.Info($"[Nav:Plane] Area {_area} to {gb.areaID} from event {_event}: not a mirage pair, no shift.");
+                    Log.Detail($"[Nav:Plane] Area {_area} to {gb.areaID} from event {_event}: not a mirage pair, no shift.");
                 _field = gb.fieldID;
                 _area = gb.areaID;
                 _event = null;
@@ -76,13 +76,13 @@ namespace NocturneAccess.Systems.Navigation
                 if (now - _changeMs > PendingMs)
                 {
                     _pending = false;
-                    Log.Info("[Nav:Plane] The player did not take control in time: nothing said.");
+                    Log.Detail("[Nav:Plane] The player did not take control in time: nothing said.");
                 }
                 else if (FieldState.IsExploring)
                 {
                     _pending = false;
                     float dx = gb.playerX - _eventX, dz = gb.playerZ - _eventZ;
-                    Log.Info($"[Nav:Plane] Walking plane shifted in field {gb.fieldID}: now area {gb.areaID}, {FieldData.F((float)Math.Sqrt(dx * dx + dz * dz))} from where the player stood, {now - _changeMs} ms after the change.");
+                    Log.Detail($"[Nav:Plane] Walking plane shifted in field {gb.fieldID}: now area {gb.areaID}, {FieldData.F((float)Math.Sqrt(dx * dx + dz * dz))} from where the player stood, {now - _changeMs} ms after the change.");
                     SpeechManager.SayHeld(Words, HoldMs);
                 }
             }

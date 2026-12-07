@@ -68,7 +68,7 @@ namespace NocturneAccess.Systems.Battle
                     if (all || u.Form == w.nowtform)
                         check.Targets[u.Form] = (u.Bad, u.Hp);
                 }
-                Log.Info($"{Tag} Ailment check: skill {id} (badlevel {s.badlevel}, deadtype {s.deadtype}, targetarea {s.targetarea}, " +
+                Log.Detail($"{Tag} Ailment check: skill {id} (badlevel {s.badlevel}, deadtype {s.deadtype}, targetarea {s.targetarea}, " +
                          $"help \"{help}\"), {(all ? "all" : $"target {w.nowtform}")}: forms [{string.Join(" ", check.Targets.Keys)}].");
                 if (check.Targets.Count > 0)
                     _ailment = check;
@@ -109,7 +109,7 @@ namespace NocturneAccess.Systems.Battle
                     if (name.Length > 0)
                         untouched.Add(name);
                 }
-                Log.Info($"{Tag} Ailment check done: no effect on [{string.Join(", ", untouched)}].");
+                Log.Detail($"{Tag} Ailment check done: no effect on [{string.Join(", ", untouched)}].");
                 if (untouched.Count == 0)
                     return;
                 string text = $"No effect on {string.Join(", ", untouched)}.";

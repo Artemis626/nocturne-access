@@ -50,7 +50,7 @@ namespace NocturneAccess.Systems.Navigation
             _alignPressed = false;
             _phase = OffSquare(gb) > 2 ? Phase.Align : Phase.Side;
             Offsets(gb, out float along, out float left);
-            Log.Info($"[Nav:Blob] Centring from {FieldData.F(gb.playerX)} {FieldData.F(gb.playerZ)} to {FieldData.F(_cx)} {FieldData.F(_cz)}, " +
+            Log.Detail($"[Nav:Blob] Centring from {FieldData.F(gb.playerX)} {FieldData.F(gb.playerZ)} to {FieldData.F(_cx)} {FieldData.F(_cz)}, " +
                      $"facing {_facing0}: {FieldData.F(along)} ahead, {FieldData.F(left)} to the left{(_phase == Phase.Align ? $", facing {FieldData.F(gb.PlayerKakudo)} not square" : "")}.");
         }
 
@@ -60,7 +60,7 @@ namespace NocturneAccess.Systems.Navigation
                 return;
             PadInput.ReleaseAll();
             _phase = Phase.None;
-            Log.Info($"[Nav:Blob] Centring stopped: {why}.");
+            Log.Detail($"[Nav:Blob] Centring stopped: {why}.");
         }
 
         /// <summary>
@@ -98,7 +98,7 @@ namespace NocturneAccess.Systems.Navigation
                     else if (OffSquare(gb) <= 2 && Eased(gb) && fldPlayer.gFldPlayerSyukanDly == 0)
                     {
                         _facing0 = GridSense.Normalize90(gb.PlayerKakudoGoal);
-                        Log.Info($"[Nav:Blob] Centring: facing squared to {_facing0}.");
+                        Log.Detail($"[Nav:Blob] Centring: facing squared to {_facing0}.");
                         Enter(Phase.Side);
                     }
                     else if (now - _phaseMs > TurnWaitMs)
@@ -111,7 +111,7 @@ namespace NocturneAccess.Systems.Navigation
                     else if (Stalled(moved, counts))
                     {
                         _blocked = true;
-                        Log.Info("[Nav:Blob] Centring: side step blocked.");
+                        Log.Detail("[Nav:Blob] Centring: side step blocked.");
                         Enter(Phase.Ahead);
                     }
                     else
@@ -148,7 +148,7 @@ namespace NocturneAccess.Systems.Navigation
                     else if (Stalled(moved, counts))
                     {
                         _blocked = true;
-                        Log.Info("[Nav:Blob] Centring: walk back blocked.");
+                        Log.Detail("[Nav:Blob] Centring: walk back blocked.");
                         TurnRound(Phase.TurnBack, _facing0);
                     }
                     else
@@ -200,7 +200,7 @@ namespace NocturneAccess.Systems.Navigation
             _turnTo = facing;
             PadInput.Hold(SDF_PADMAP.SDF_PADMAP_D, true);
             Enter(next);
-            Log.Info($"[Nav:Blob] Centring: turning round to {facing}.");
+            Log.Detail($"[Nav:Blob] Centring: turning round to {facing}.");
         }
 
         private static bool TurnFinished(fldGlobalWork_t gb)
@@ -224,7 +224,7 @@ namespace NocturneAccess.Systems.Navigation
             float ex = gb.playerX - _cx, ez = gb.playerZ - _cz;
             bool centred = Math.Abs(ex) <= Tolerance + 0.5f && Math.Abs(ez) <= Tolerance + 0.5f
                            && GridSense.Normalize90(gb.PlayerKakudoGoal) == _facing0;
-            Log.Info($"[Nav:Blob] Centring {how}{(_blocked ? " (a move was blocked)" : "")}: now {FieldData.F(gb.playerX)} {FieldData.F(gb.playerZ)}, " +
+            Log.Detail($"[Nav:Blob] Centring {how}{(_blocked ? " (a move was blocked)" : "")}: now {FieldData.F(gb.playerX)} {FieldData.F(gb.playerZ)}, " +
                      $"off by {FieldData.F(ex)} {FieldData.F(ez)}, facing {GridSense.Normalize90(gb.PlayerKakudoGoal)}, " +
                      $"{(Clock.ElapsedMilliseconds - _startMs)} ms: {(centred ? "centred" : "not centred")}.");
             return centred;

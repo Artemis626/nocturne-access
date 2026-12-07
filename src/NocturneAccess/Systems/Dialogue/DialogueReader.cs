@@ -182,14 +182,14 @@ namespace NocturneAccess.Systems.Dialogue
             // confirm a page that fast, so it is not a new one.
             if (page == _lastPage && Clock.ElapsedMilliseconds - _lastSpokenAt < RepeatWindowMs)
             {
-                Log.Info($"{Tag} Same page again after {Clock.ElapsedMilliseconds - _lastSpokenAt} ms, not spoken: \"{page}\"");
+                Log.Detail($"{Tag} Same page again after {Clock.ElapsedMilliseconds - _lastSpokenAt} ms, not spoken: \"{page}\"");
                 return;
             }
 
             if (!AnyLineVisible())
             {
                 _requestedAt = -1;
-                Log.Info($"{Tag} Skipped a page written while the window is hidden: \"{page}\"");
+                Log.Detail($"{Tag} Skipped a page written while the window is hidden: \"{page}\"");
                 return;
             }
 
@@ -206,7 +206,7 @@ namespace NocturneAccess.Systems.Dialogue
             _windowReopened = false;
             _requestedAt = -1;
 
-            Log.Info($"{Tag} Page. Speaker box {(_speakerOn ? "on" : "off")}, name \"{_speaker}\", named {(nameIt ? "yes" : "no")}.");
+            Log.Detail($"{Tag} Page. Speaker box {(_speakerOn ? "on" : "off")}, name \"{_speaker}\", named {(nameIt ? "yes" : "no")}.");
             SpeechManager.Say(nameIt ? $"{speaker}: {page}" : page, interrupt: true, force: true);
         }
 

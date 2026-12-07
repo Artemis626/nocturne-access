@@ -92,7 +92,7 @@ namespace NocturneAccess.Systems.Menus
         {
             long now = Clock.ElapsedMilliseconds;
             if (PayNamesLogged.Add(__0 ?? ""))
-                Log.Info($"{Tag} Pay drawn as \"{__0}\": {__3}.");
+                Log.Detail($"{Tag} Pay drawn as \"{__0}\": {__3}.");
             if (now - _quantityAt <= DrawnWithinMs)
             {
                 if (__3 != _shopPay)
@@ -102,7 +102,7 @@ namespace NocturneAccess.Systems.Menus
                 return;
             }
             if (__3 != _fee)
-                Log.Info($"{Tag} Fountain fee {__3}.");
+                Log.Detail($"{Tag} Fountain fee {__3}.");
             _fee = __3;
             _feeAt = now;
         }
@@ -113,7 +113,7 @@ namespace NocturneAccess.Systems.Menus
                 return;
             ShopRows[__0] = new ShopRow { Item = __2, Price = __3 };
             if (PathsLogged.Count < 24 && PathsLogged.Add(__0))
-                Log.Info($"{Tag} Shop row \"{__0}\": item {__2}, price {__3}.");
+                Log.Detail($"{Tag} Shop row \"{__0}\": item {__2}, price {__3}.");
         }
 
         private static bool _buyList;
@@ -185,7 +185,7 @@ namespace NocturneAccess.Systems.Menus
             long now = Clock.ElapsedMilliseconds;
             if (__1 != _quantity)
             {
-                Log.Info($"{Tag} Quantity {__1} (mode {__2}), pay {_shopPay}.");
+                Log.Detail($"{Tag} Quantity {__1} (mode {__2}), pay {_shopPay}.");
                 _quantity = __1;
                 _quantityChangedAt = now;
             }
@@ -207,7 +207,7 @@ namespace NocturneAccess.Systems.Menus
                     string dataName = TextUtil.Clean(datItemName.Get(kv.Value.Item) ?? "");
                     if (dataName != name)
                     {
-                        Log.Info($"{Tag} Shop row {row}: item {kv.Value.Item} is \"{dataName}\", the row shows \"{name}\".");
+                        Log.Detail($"{Tag} Shop row {row}: item {kv.Value.Item} is \"{dataName}\", the row shows \"{name}\".");
                         return "";
                     }
                     string detail = $"{kv.Value.Price.ToString(CultureInfo.InvariantCulture)} Macca";
@@ -244,7 +244,7 @@ namespace NocturneAccess.Systems.Menus
             {
             }
             if (_fountainLogs++ < 6)
-                Log.Info($"{Tag} Fountain cursor (slot {slot}): GBWK {Describe(a)}; rcv_data {Describe(b)}.");
+                Log.Detail($"{Tag} Fountain cursor (slot {slot}): GBWK {Describe(a)}; rcv_data {Describe(b)}.");
             return Position(a, slot) ?? Position(b, slot);
         }
 
@@ -303,7 +303,7 @@ namespace NocturneAccess.Systems.Menus
                     }
                 }
                 if (PathsLogged.Add("fountain:" + (row != null ? row.name : "")))
-                    Log.Info($"{Tag} Fountain row {(row != null ? row.name : "?")}: {string.Join("; ", names)}.");
+                    Log.Detail($"{Tag} Fountain row {(row != null ? row.name : "?")}: {string.Join("; ", names)}.");
                 if (hp.HasValue && max.HasValue)
                     parts.Add(TextUtil.Points("HP", hp.Value, max.Value));
                 if (mp.HasValue && mpMax.HasValue)
@@ -328,7 +328,7 @@ namespace NocturneAccess.Systems.Menus
                 if (now - _quantityAt > DrawnWithinMs)
                 {
                     if (_quantityOpen)
-                        Log.Info($"{Tag} Quantity closed.");
+                        Log.Detail($"{Tag} Quantity closed.");
                     _quantityOpen = false;
                     _quantitySpoken = -1;
                     return;

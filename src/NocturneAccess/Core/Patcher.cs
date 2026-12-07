@@ -71,7 +71,7 @@ namespace NocturneAccess.Core
                 else
                     _harmony.Patch(target, postfix: harmonyMethod);
                 _patched++;
-                Log.Info($"[Patch] {feature}: {signature} {kind} patched");
+                Log.Detail($"[Patch] {feature}: {signature} {kind} patched");
                 Capture.PerfProbe.WatchHook(_harmony, target, signature);   // 0.0.246 timing probe: a call counter, log only
                 return true;
             }

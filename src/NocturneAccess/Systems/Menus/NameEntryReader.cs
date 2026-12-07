@@ -176,7 +176,7 @@ namespace NocturneAccess.Systems.Menus
             _mode = -1;
             _confirmPending = false;
             _confirmSpoken = false;
-            Log.Info($"{Tag} Opened.");
+            Log.Detail($"{Tag} Opened.");
         }
 
         private static void OnGrid(TMP_Text component, string raw)
@@ -236,7 +236,7 @@ namespace NocturneAccess.Systems.Menus
                         _open = false;
                         Inputs.Clear();
                         ConfirmLetters.Clear();
-                        Log.Info($"{Tag} Closed.");
+                        Log.Detail($"{Tag} Closed.");
                     }
                 }
             }
@@ -310,11 +310,11 @@ namespace NocturneAccess.Systems.Menus
                 // Back on the letter grid: its next blink is said even on the letter left before.
                 _cursorComponent = null;
                 _cursorText = "";
-                Log.Info($"{Tag} Button cursor left (was {was}).");
+                Log.Detail($"{Tag} Button cursor left (was {was}).");
                 return;
             }
             string word = button < ButtonWords.Length ? ButtonWords[button] : $"Button {button + 1}";
-            Log.Info($"{Tag} Button cursor {button}: {word}.");
+            Log.Detail($"{Tag} Button cursor {button}: {word}.");
             _pendingCursor = null;
             Say(word, interrupt: true);
         }
@@ -376,7 +376,7 @@ namespace NocturneAccess.Systems.Menus
                 parts.Add(question);
 
             string text = string.Join(". ", parts.Select(p => p.TrimEnd('.')));
-            Log.Info($"{Tag} Confirmation.");
+            Log.Detail($"{Tag} Confirmation.");
             Say(text, interrupt: false);
         }
 

@@ -84,10 +84,10 @@ namespace NocturneAccess.Systems.Navigation
         {
             if (!(Config.PipeNoDamage?.Value ?? true))
             {
-                Log.Info($"[Pipe] Party damage at the end: {__0} big hits, {__1} small (left as the game's: off in the config).");
+                Log.Detail($"[Pipe] Party damage at the end: {__0} big hits, {__1} small (left as the game's: off in the config).");
                 return;
             }
-            Log.Info($"[Pipe] Party damage at the end: {__0} big hits, {__1} small, cancelled (PipeNoDamage).");
+            Log.Detail($"[Pipe] Party damage at the end: {__0} big hits, {__1} small, cancelled (PipeNoDamage).");
             __0 = 0;
             __1 = 0;
         }
@@ -97,7 +97,7 @@ namespace NocturneAccess.Systems.Navigation
         {
             _on = !_on;
             Release();
-            Log.Info($"[Pipe] Autopilot {(_on ? "on" : "off")}.");
+            Log.Detail($"[Pipe] Autopilot {(_on ? "on" : "off")}.");
             SpeechManager.Say(_on ? "Autopilot on." : "Autopilot off.", interrupt: true, force: true);
         }
 
@@ -119,7 +119,7 @@ namespace NocturneAccess.Systems.Navigation
             // 0.0.204: on or off from the settings window's "Falling minigame autopilot" row, read at the start of each fall (it was in
             // memory, on at every launch, switched with F4 during the fall; the Blobber key still switches it while falling if bound).
             _on = Config.PipeAutopilot?.Value ?? true;
-            Log.Info($"[Pipe] Autopilot {(_on ? "on" : "off")} for this fall.");
+            Log.Detail($"[Pipe] Autopilot {(_on ? "on" : "off")} for this fall.");
             // The start line (0.0.142; Francesco, 2 Nov 2026, his words, the key named as the pilot really works: a held
             // direction key takes over at once, ManualMs; it replaces 0.0.112's silent start).
             bool noDamage = Config.PipeNoDamage?.Value ?? true;
@@ -303,7 +303,7 @@ namespace NocturneAccess.Systems.Navigation
             if (target != _target)
             {
                 _target = target;
-                Log.Info($"[Pipe] Autopilot: {doing} at {tx:0} {ty:0} (player {px:0} {py:0}, {ahead.Count} ahead).");
+                Log.Detail($"[Pipe] Autopilot: {doing} at {tx:0} {ty:0} (player {px:0} {py:0}, {ahead.Count} ahead).");
             }
             Doing = doing;
 

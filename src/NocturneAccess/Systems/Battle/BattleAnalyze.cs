@@ -93,7 +93,7 @@ namespace NocturneAccess.Systems.Battle
             if (skills.Count > 0)
                 parts.Add("Skills: " + string.Join(", ", skills) + ".");
             string text = string.Join(" ", parts);
-            Log.Info("[Battle] Analyze: " + text);
+            Log.Detail("[Battle] Analyze: " + text);
             SpeechManager.Say(text, interrupt: true, force: true);
         }
 

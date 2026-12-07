@@ -252,7 +252,7 @@ namespace NocturneAccess.Systems.Navigation
             {
                 _w = _h = 0;
                 _count = Array.Empty<byte>();
-                Log.Info($"[Nav:Walk] Grid: no floor in field {field} area {area}.");
+                Log.Detail($"[Nav:Walk] Grid: no floor in field {field} area {area}.");
                 return;
             }
 
@@ -402,7 +402,7 @@ namespace NocturneAccess.Systems.Navigation
                     if (_state[c * Layers + l] == 1)
                         walkable++;
             }
-            Log.Info($"[Nav:Walk] Grid for field {field} area {area}: {_w} x {_h} cells of {CellSize} from {FieldData.F(_x0)} {FieldData.F(_z0)}, " +
+            Log.Detail($"[Nav:Walk] Grid for field {field} area {area}: {_w} x {_h} cells of {CellSize} from {FieldData.F(_x0)} {FieldData.F(_z0)}, " +
                      $"{floors.Count} floors, {(world ? worldWalls.Count + " world-map" : walls.Count.ToString())} walls, {(world ? crossings + " moves through walls blocked, " : "")}{walkable} walkable places, {multi} cells with more than one level" +
                      $"{(dropped > 0 ? $", {dropped} floor heights over the limit of {Layers} left out" : "")}" +
                      $"{(markedCells > 0 ? $", {markedCells} cells of marked floors standing alone" : "")}" +
@@ -657,7 +657,7 @@ namespace NocturneAccess.Systems.Navigation
                 });
             }
             if (zones.Count > 0)
-                Log.Info($"[Nav:Walk] {zones.Count} warp volumes kept out of routes ({marked} places).");
+                Log.Detail($"[Nav:Walk] {zones.Count} warp volumes kept out of routes ({marked} places).");
         }
 
         private static bool Avoided(int k) => _avoid.Length == _state.Length && _avoid[k] != 0 && _avoid[k] != _allow;
@@ -711,7 +711,7 @@ namespace NocturneAccess.Systems.Navigation
                 });
             }
             if (_softZones.Count > 0)
-                Log.Info($"[Nav:Walk] {_softZones.Count} story event volumes avoided by routes where another way exists ({marked} places).");
+                Log.Detail($"[Nav:Walk] {_softZones.Count} story event volumes avoided by routes where another way exists ({marked} places).");
         }
 
         /// <summary>The connected region of the node nearest (x, y, z) (as a route would start there), or -1.</summary>
@@ -971,7 +971,7 @@ namespace NocturneAccess.Systems.Navigation
             }
             _reachBuild = -1;        // floods and regions are stale
             _componentBuild = -1;
-            Log.Info($"[Nav:Walk] Learned: the game refused the move {dir * 45} degrees from {FieldData.F(x)} {FieldData.F(z)}; {steps} cells blocked both ways ({Learned.Count} learned in this area).");
+            Log.Detail($"[Nav:Walk] Learned: the game refused the move {dir * 45} degrees from {FieldData.F(x)} {FieldData.F(z)}; {steps} cells blocked both ways ({Learned.Count} learned in this area).");
             // The player came into this square, so some way out exists: refusals in all eight directions mean the marker is held
             // (wedged in a corner), not that every move is a wall. Kept, they cut the player off from everything: "No path." and
             // the Page Up list "All, 0" (14 Oct 2026, 20:22:32, the highway corner). Forget this square's refusals (0.0.79).
@@ -983,7 +983,7 @@ namespace NocturneAccess.Systems.Navigation
             if (refused == (fourWays ? 4 : 8))
             {
                 Learned.RemoveWhere(e => e.Item1 == pi && e.Item2 == pj);
-                Log.Info($"[Nav:Walk] Learned: every move from {FieldData.F(x)} {FieldData.F(z)} refused; the marker is held there, its square's refusals forgotten ({Learned.Count} learned in this area).");
+                Log.Detail($"[Nav:Walk] Learned: every move from {FieldData.F(x)} {FieldData.F(z)} refused; the marker is held there, its square's refusals forgotten ({Learned.Count} learned in this area).");
             }
         }
 
@@ -1100,7 +1100,7 @@ namespace NocturneAccess.Systems.Navigation
             _latticeCell = cell;
             _latticeX = ox;
             _latticeZ = oz;
-            Log.Info($"[Nav:Walk] Square centres for field {field} area {area}: offset {FieldData.F(ox)} {FieldData.F(oz)} " +
+            Log.Detail($"[Nav:Walk] Square centres for field {field} area {area}: offset {FieldData.F(ox)} {FieldData.F(oz)} " +
                      $"(score {FieldData.F(best)}, offset 0 scores {FieldData.F(zeroScore)}), {clock.ElapsedMilliseconds} ms.");
         }
 
@@ -1155,7 +1155,7 @@ namespace NocturneAccess.Systems.Navigation
                 {
                     int crossed = LastPath.Where(k => _soft[k] != 0 && _soft[k] != _allow).Select(k => _soft[k]).Distinct().Count();
                     if (crossed > 0 && !_quiet)
-                        Log.Info($"[Nav:Walk] The route crosses {crossed} story event{(crossed == 1 ? "" : "s")}: no way round {(crossed == 1 ? "it" : "them")}.");
+                        Log.Detail($"[Nav:Walk] The route crosses {crossed} story event{(crossed == 1 ? "" : "s")}: no way round {(crossed == 1 ? "it" : "them")}.");
                 }
                 return runs;
             }

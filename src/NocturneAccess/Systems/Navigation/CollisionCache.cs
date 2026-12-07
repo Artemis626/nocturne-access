@@ -175,7 +175,7 @@ namespace NocturneAccess.Systems.Navigation
                         a = new Vector4(a.x + m.Value.x, a.y + m.Value.y, a.z + m.Value.z, a.w);
                     if (Math.Abs(a.x - b.x) > 1f || Math.Abs(a.y - b.y) > 1f || Math.Abs(a.z - b.z) > 1f)
                     {
-                        Log.Info($"[Nav] Collision polygon {p.Index} moved from {FieldData.F(b.x)} {FieldData.F(b.y)} {FieldData.F(b.z)} to {FieldData.F(a.x)} {FieldData.F(a.y)} {FieldData.F(a.z)}: the walking map is rebuilt.");
+                        Log.Detail($"[Nav] Collision polygon {p.Index} moved from {FieldData.F(b.x)} {FieldData.F(b.y)} {FieldData.F(b.z)} to {FieldData.F(a.x)} {FieldData.F(a.y)} {FieldData.F(a.z)}: the walking map is rebuilt.");
                         return true;
                     }
                 }
@@ -261,7 +261,7 @@ namespace NocturneAccess.Systems.Navigation
             _switchKey = key;
             if (!rebuilt)
                 Version++;
-            Log.Info($"[Nav] Collision switches in field {field} area {area}: {key}.");
+            Log.Detail($"[Nav] Collision switches in field {field} area {area}: {key}.");
         }
 
         private static CollisionPoly Copy(int index, collision_s c)

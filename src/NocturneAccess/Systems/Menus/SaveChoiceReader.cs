@@ -74,7 +74,7 @@ namespace NocturneAccess.Systems.Menus
         private static void AfterQuery(MethodBase __originalMethod, int __2)
         {
             _queryDefault = __2;
-            Log.Info($"{Tag} {__originalMethod.Name}(default {__2}), cursor {SafeCursor()}.");
+            Log.Detail($"{Tag} {__originalMethod.Name}(default {__2}), cursor {SafeCursor()}.");
             Arm();
         }
 
@@ -112,7 +112,7 @@ namespace NocturneAccess.Systems.Menus
             {
                 if (_open)
                 {
-                    Log.Info($"{Tag} Closed.");
+                    Log.Detail($"{Tag} Closed.");
                     Reset();
                     _armedAt = now;   // stay armed briefly in case the same query shows again
                 }
@@ -134,7 +134,7 @@ namespace NocturneAccess.Systems.Menus
                 _nearestChangedAt = now;
                 _nearestPending = true;   // cross-check (log only) once the highlight has settled
                 _index = InRange(cursor, options) ? cursor : nearest;
-                Log.Info($"{Tag} Opened: {DescribeOptions(options)}; cursor {cursor}, default {_queryDefault}, highlight over option {nearest}.");
+                Log.Detail($"{Tag} Opened: {DescribeOptions(options)}; cursor {cursor}, default {_queryDefault}, highlight over option {nearest}.");
             }
 
             // Primary source: the engine's cursor field.
@@ -144,7 +144,7 @@ namespace NocturneAccess.Systems.Menus
                 _cursorMoved = true;
                 if (InRange(cursor, options))
                     _index = cursor;
-                Log.Info($"{Tag} Cursor {cursor}, highlight over option {nearest}.");
+                Log.Detail($"{Tag} Cursor {cursor}, highlight over option {nearest}.");
             }
 
             // Cross-check and fallback: the option the highlight object is drawn over.
@@ -169,7 +169,7 @@ namespace NocturneAccess.Systems.Menus
                     // At opening the cursor field is trusted; only a highlight that moves while the field stays still overrides it.
                     if (_highlightMoved && !_cursorMoved)
                     {
-                        Log.Info($"{Tag} Using the highlight position: option {nearest}.");
+                        Log.Detail($"{Tag} Using the highlight position: option {nearest}.");
                         _index = nearest;
                     }
                 }

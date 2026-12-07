@@ -86,7 +86,7 @@ namespace NocturneAccess.Systems.Dialogue
             _active = true;
             _announced = false;
             _current = -1;
-            Log.Info($"{Tag} Opened.");
+            Log.Detail($"{Tag} Opened.");
         }
 
         private static void AfterChangeSelection(int __0, int __1)
@@ -126,7 +126,7 @@ namespace NocturneAccess.Systems.Dialogue
             if (!_active)
                 return;
             _active = false;
-            Log.Info($"{Tag} Closed.");
+            Log.Detail($"{Tag} Closed.");
         }
 
         private static string Describe(int index)

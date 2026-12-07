@@ -54,7 +54,7 @@ namespace NocturneAccess.Systems.Navigation
             if (!Available || On == on)
                 return;
             On = on;
-            Log.Info($"[Nav] First person {(on ? "on" : "off")} (blobber mode).");
+            Log.Detail($"[Nav] First person {(on ? "on" : "off")} (blobber mode).");
             if (speak)
                 SpeechManager.Say(on ? "First person" : "Third person", interrupt: true);
         }
@@ -65,7 +65,7 @@ namespace NocturneAccess.Systems.Navigation
         {
             if (!Config.UnlockFirstPerson.Value)
             {
-                Log.Info("[Nav] First person off (UnlockFirstPerson = false in the config).");
+                Log.Detail("[Nav] First person off (UnlockFirstPerson = false in the config).");
                 return;
             }
 
@@ -78,7 +78,7 @@ namespace NocturneAccess.Systems.Navigation
                 AccessTools.Method(typeof(FirstPersonView), nameof(AfterOff)));
             _installed = ok;
             if (ok)
-                Log.Info($"[Nav] First person available: V toggles it while exploring; flag {ViewFlag} is answered in memory, never written.");
+                Log.Detail($"[Nav] First person available: V toggles it while exploring; flag {ViewFlag} is answered in memory, never written.");
         }
 
         internal static void Tick()
@@ -89,7 +89,7 @@ namespace NocturneAccess.Systems.Navigation
             lock (Lock)
             {
                 while (Pending.Count > 0)
-                    Log.Info(Pending.Dequeue());
+                    Log.Detail(Pending.Dequeue());
             }
 
             if (_gameOwnsFlag || !FieldState.IsExploring)
@@ -107,7 +107,7 @@ namespace NocturneAccess.Systems.Navigation
 
             On = !On;
             UserTurnedOff = !On;
-            Log.Info($"[Nav] First person {(On ? "on" : "off")} (by {(key ? "key V" : "pad R3 trigger")}).");
+            Log.Detail($"[Nav] First person {(On ? "on" : "off")} (by {(key ? "key V" : "pad R3 trigger")}).");
             Tutorial.Event("view toggled");
             SpeechManager.Say(On ? "First person" : "Third person", interrupt: true);
         }

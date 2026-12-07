@@ -39,13 +39,13 @@ namespace NocturneAccess.Systems
             if (holdSince < 0)
             {
                 holdSince = now;
-                Log.Info($"{Tag} {follower} waits for the {leader}.");
+                Log.Detail($"{Tag} {follower} waits for the {leader}.");
                 return true;
             }
             if (now - holdSince < MaxHoldMs)
                 return true;
 
-            Log.Info($"{Tag} {follower} stopped waiting for the {leader} after {MaxHoldMs} ms.");
+            Log.Detail($"{Tag} {follower} stopped waiting for the {leader} after {MaxHoldMs} ms.");
             return false;
         }
     }

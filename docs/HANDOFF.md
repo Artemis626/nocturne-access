@@ -1463,3 +1463,35 @@ Read afterwards: `[Tutorial]` (cut, resumed), `[Name] Button cursor`, `[Difficul
 **7 Dec 2026, 18:27 session (`session_2026-12-07_18-27-28.log`, 0.0.248) and 0.0.249 (built and pushed, not yet tested).** Francesco: the conference hall, "Speak only mod keys" and the rest work; the whole-side words did not. No mod error. **VERIFIED:** the conference hall doors (0.0.248 seams), "Speak only mod keys" (muted lines logged as `[SPEECH-MUTED]`, mod keys spoken). **Fixed:** the game does have a confirm step for a skill on a whole side, every unit lit with no help banner (18:33:59 to 18:34:10: Javelin Rain picked, 11 s of silence, then cancelled); 0.0.248 said the words only on the action line after the cast (once, Trafuri, 18:34:35, `targettype 1, targetarea 9`). 0.0.249: `BattleReader.GroupTarget` says "all enemy units", "all friendly units" or "all units" while that pick is up, from the pick's own data (`nbTarSelProcessData_t.ctype` not 0, side from `carea`), after it has held 200 ms (Attack All flashes the same data for about 100 ms with nothing on screen), once per pick; logged as `[Battle] Group target`. The party's own action line no longer adds the words; an enemy's still does ("Rangda 1: Mazio, all friendly units"), since enemies have no pick. **To test:** pick Mishaguji Raiden or Javelin Rain: "all enemy units" before you confirm; Mediarahan or Tarukaja: "all friendly units"; cancel and pick again: said again; single targets as before. If silent, the log's `Group target` lines (or their absence) say why.
 
 **7 Dec 2026, 18:39 session (`session_2026-12-07_18-39-38.log`, 0.0.249): VERIFIED.** No mod error. Whole-side picks said at the confirm step, six times (`Group target: ctype 1, carea 2` "all enemy units", `carea 1` "all friendly units"); the action lines matched (`Target scope` skills 100, 274, 67); an enemy's random-target skill (183, `targetrandom 1`) correctly said nothing extra. Francesco: "sounds good and works well". **Release step 4 studied (no code changed):** findings and the proposed design in `docs/RELEASE-PLAN.md` step 4; the prompt for the next chat in `docs/STEP4-PROMPT.md`.
+
+**7 Dec 2026, night: release step 4, log levels, 0.0.250 (built and pushed, not yet run).** Francesco took all six recommendations (names Normal / Detailed / Off, Normal the default; `[SPEECH]` kept at Normal; debug keys active at every level; dormant probes kept as files; archive keeps 20; dump keys write their full content at Normal as today). Rule: nothing the mod says, plays, presses or decides changes; only what is written to the log.
+
+- **Inventory (20 archived sessions, 2 to 7 Dec, 9.8 hours):**
+  - Today: 6469 lines and 1071 KB an hour.
+  - Biggest tags, lines an hour: `[SPEECH]` 1645, `[Battle:Data]` 773 (298 KB), `[Nav:Trace]` 687, `[Nav:Walk]` 444, `[Menu]` 359, `[Text]` 350, `[Nav:Dump]` 348 (on demand), `[Nav:Change]` 325, `[Battle]` 314, `[Nav:Poi]` 191, `[Dialogue]` 118, `[Patch]` 114 (56 lines a start), `[Nav:Blob]` 101.
+  - The whole table and the level of each tag: `docs/RELEASE-PLAN.md` step 4, "Built".
+- **Code:**
+  - `Core/Log.cs`: `LogLevel`, `Log.Level`, `Log.Detailed`, `Log.Detail` (an interpolated string handler, `DetailHandler`: no string and no hole evaluated below Detailed), and `Log.Always` for the start line. Info and Speech are silent at Off; Warn and Error are always written.
+  - `Core/Config.cs`: `LogDetail` (new entry, default "Normal", `Config.LogLevelOf`); `Diagnostics` retired.
+  - `Core/ModMain.cs`: sets the level after `Config.Init`. The start line says "Log detail: X".
+  - `Capture/NavProbe.cs`: always installed, as with the old default `Diagnostics = true`; its trace calls `CollisionCache.Refresh`, so keeping it running keeps navigation identical. `fieldID` and `areaID` changes are logged at Normal, the rest at Detailed.
+  - Every `Log.Info` in `Systems/` became `Log.Detail`, except the lines kept at Normal: `ExploredDoors`, `ModSettings`, `Tutorial`, `PrizeGifts`, `ChaseCues`, the battle start, UI and results lines, "No way on", and the "Off in the config" lines. In `Core`, the `TmpRouter` lines and the per-hook `Patcher` lines became Detail.
+  - Every hole in a Detail line was checked to be a read (`FirstPersonView`'s `Log.Detail(Pending.Dequeue())` is a plain string argument, still evaluated). Costly builders are guarded with `Log.Detailed`: the Pages list, `LogData`, the switching-blocks line, the target scope and group target lines.
+- **Configs:** a new or existing config gets `LogDetail = "Normal"`. Francesco's own cfg was set to `"Detailed"` by hand (backup of the file before: scratchpad, not in the repo). For the fresh-config run his cfg was moved to `UserData/NocturneAccess.cfg.francesco` (restore after the run).
+- **Fresh-config defaults (from `Config.cs`, checked):** every entry is as a new player should have it: speech on, braille on, totals on, speak only mod keys off; Enemy HP, HP left, MP left and the longer battle log off; blobber on, way on on, all sounds on, chase off, falling minigame without damage with autopilot, Geis gift on; routes through other areas off; the 0.0.204 keys (KeyLayout 1 resets to the same defaults and writes 3); tutorial offered; LogDetail Normal, VerboseLogging and TextProbe off.
+- **Docs:**
+  - README "Logs and bug reports";
+  - `docs/USER-GUIDE.md` chapter 11 (log, reporting, dumps, levels);
+  - `docs/TECHNICAL-OVERVIEW.md` (log levels; website page 13 not updated, his consent needed);
+  - `docs/RELEASE-PLAN.md` step 4.
+- **To test (0.0.250), three short runs (about 5 minutes each), Claude swaps the cfg between them:**
+  - **A, Normal on a fresh cfg:**
+    1. Start. You should hear "Nocturne Access loaded", as before.
+    2. Load a save. Walk, use Page Up, Home and Shift+End.
+    3. Fight a battle and use F3 to F5 in it. Press Ctrl+F3 during the battle.
+    4. In the field, press Ctrl+Shift+F6 and Ctrl+F6.
+    5. Open Shift+F and switch one setting off and on.
+    6. Quit.
+    7. Expected: everything sounds as before. The log has the start line with "Log detail: Normal", `[SPEECH]` lines, `[Nav:Change] fieldID` / `areaID`, the battle lines, `[Settings]`, the three dumps, and no `[Nav:Trace]`, `[Battle:Data]`, `[Nav:Poi]` or `[Text]`. A new `NocturneAccess.cfg` holds the defaults above.
+  - **B, Off (the fresh cfg set to Off):** the same steps. The log has only the start line, the three dumps, MelonLoader's own lines and any error. The dumps still say "data saved", and the nav and battle files are still written.
+  - **C, Detailed (his own cfg restored):** the same steps. The log is as with 0.0.249.

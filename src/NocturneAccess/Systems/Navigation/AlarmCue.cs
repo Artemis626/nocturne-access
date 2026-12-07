@@ -56,7 +56,7 @@ namespace NocturneAccess.Systems.Navigation
                 _state = on;
                 _pending = false;
                 _lastCueAt = now;
-                Log.Info($"[Nav:Alarm] Field {gb.fieldID} area {gb.areaID}: flag {Flag} {(on ? "on (the shadows' alarm)" : "off (reset)")}: tone{((Config.AlarmSound?.Value ?? true) ? "" : " (off in the config)")}.");
+                Log.Detail($"[Nav:Alarm] Field {gb.fieldID} area {gb.areaID}: flag {Flag} {(on ? "on (the shadows' alarm)" : "off (reset)")}: tone{((Config.AlarmSound?.Value ?? true) ? "" : " (off in the config)")}.");
                 if (Config.AlarmSound?.Value ?? true)
                 {
                     if (on)

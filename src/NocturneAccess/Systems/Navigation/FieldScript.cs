@@ -136,7 +136,7 @@ namespace NocturneAccess.Systems.Navigation
                 _data = new Il2CppStructArray<byte>(obj.Pointer);
                 Parse();
                 Cache.Clear();
-                Log.Info($"{Tag} Script of {scene.name}: {LoadNote}.");
+                Log.Detail($"{Tag} Script of {scene.name}: {LoadNote}.");
                 return _codeCount > 0;
             }
             catch (Exception ex)
@@ -294,14 +294,14 @@ namespace NocturneAccess.Systems.Navigation
                 if (Commands[k].Name.StartsWith("fldCommand_ACT_WIN", StringComparison.Ordinal))
                     PromptCommands.Add(k);
             }
-            Log.Info($"{Tag} Script machine: {Ops.Length} opcodes, {Commands.Count} commands; BIT_CHK {Hex(_bitChk)}, BIT_ON {Hex(_bitOn)}, BIT_OFF {Hex(_bitOff)}, " +
+            Log.Detail($"{Tag} Script machine: {Ops.Length} opcodes, {Commands.Count} commands; BIT_CHK {Hex(_bitChk)}, BIT_ON {Hex(_bitOn)}, BIT_OFF {Hex(_bitOff)}, " +
                      $"SYNC {Hex(_sync)}, message {Hex(_message)}, prompts {string.Join(" ", System.Linq.Enumerable.Select(PromptCommands, Hex))}.");
             // 0.0.97: the whole table, once, for reading field scripts offline (tools/unity/flowscript.pl prints COMM numbers only):
             // the Obelisk's time tiles move objects through commands not yet named in the docs.
             var names = new System.Text.StringBuilder();
             for (int k = 0; k < Commands.Count; k++)
                 names.Append(k == 0 ? "" : "; ").Append(Hex(k)).Append(' ').Append(Commands[k].Name).Append('/').Append(Commands[k].Params);
-            Log.Info($"{Tag} Command table: {names}");
+            Log.Detail($"{Tag} Command table: {names}");
         }
 
         private static string Hex(int k) => k < 0 ? "none" : "0x" + k.ToString("X");
@@ -404,7 +404,7 @@ namespace NocturneAccess.Systems.Navigation
                     if (f.Length >= 4 && !f[0].StartsWith("#", StringComparison.Ordinal) && int.TryParse(f[0], out int field) && int.TryParse(f[1], out int area))
                         ScriptNames[(field, area, f[2])] = f[3];
                 }
-                Log.Info($"{Tag} Procedures named by the area files: {ScriptNames.Count}.");
+                Log.Detail($"{Tag} Procedures named by the area files: {ScriptNames.Count}.");
             }
             catch (Exception ex)
             {
@@ -546,7 +546,7 @@ namespace NocturneAccess.Systems.Navigation
                 set.Clear();
             SwitchedCache[area] = set;
             if (set.Count > 0)
-                Log.Info($"{Tag} Area {area}: switching blocks (held objects whose collision its procedures turn on and off): {string.Join(" ", set.OrderBy(i => i))}.");
+                Log.Detail($"{Tag} Area {area}: switching blocks (held objects whose collision its procedures turn on and off): {string.Join(" ", set.OrderBy(i => i))}.");
             return set;
         }
 

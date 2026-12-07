@@ -114,7 +114,7 @@ namespace NocturneAccess.Systems.Navigation
                 return;
             if (Clock.ElapsedMilliseconds - _landMs > LandWindowMs)
             {
-                Log.Info($"{Tag} The doors at the landing of {_landDoor} were not learned: no list was built there in time.");
+                Log.Detail($"{Tag} The doors at the landing of {_landDoor} were not learned: no list was built there in time.");
                 _landDoor = null;
                 return;
             }
@@ -123,7 +123,7 @@ namespace NocturneAccess.Systems.Navigation
             float dx = gb.playerX - _landX, dz = gb.playerZ - _landZ;
             if (dx * dx + dz * dz > LandReach * LandReach)
             {
-                Log.Info($"{Tag} The doors at the landing of {_landDoor} were not learned: the player walked on {FieldData.F((float)Math.Sqrt(dx * dx + dz * dz))} first.");
+                Log.Detail($"{Tag} The doors at the landing of {_landDoor} were not learned: the player walked on {FieldData.F((float)Math.Sqrt(dx * dx + dz * dz))} first.");
                 _landDoor = null;
                 return;
             }
@@ -133,7 +133,7 @@ namespace NocturneAccess.Systems.Navigation
             if (Lands.TryGetValue(key, out var old) && old.Area == at && old.Names.SetEquals(names))
                 return;
             Lands[key] = (at, names);
-            Log.Info($"{Tag} {key} lands in {at} by the doors {string.Join(" ", names.OrderBy(n => n, StringComparer.Ordinal))}: learned.");
+            Log.Detail($"{Tag} {key} lands in {at} by the doors {string.Join(" ", names.OrderBy(n => n, StringComparer.Ordinal))}: learned.");
             ExploredDoors.Append(LandsLine(key, at, names), $"The landing of {key}");
         }
 
@@ -208,12 +208,12 @@ namespace NocturneAccess.Systems.Navigation
                 return;
             if (Add(Passes, from, to))
             {
-                Log.Info($"{Tag} Through {from} to {to}: learned.");
+                Log.Detail($"{Tag} Through {from} to {to}: learned.");
                 ExploredDoors.Append($"pass {from} {to}", $"The way through {from}");
             }
             if (DoorTable.Leads(tf, ta, tn, out int bf, out int ba) && bf == ff && ba == fa && Add(Passes, to, from))
             {
-                Log.Info($"{Tag} Back through {to} to {from}: learned (the door table leads back).");
+                Log.Detail($"{Tag} Back through {to} to {from}: learned (the door table leads back).");
                 ExploredDoors.Append($"pass {to} {from}", $"The way through {to}");
             }
         }
@@ -341,7 +341,7 @@ namespace NocturneAccess.Systems.Navigation
                 }
             }
             if (changed > 0)
-                Log.Info($"{Tag} Field {gb.fieldID} area {gb.areaID}: {doors.Count} doors, {changed} links learned; parts: {string.Join(" | ", groups)}.");
+                Log.Detail($"{Tag} Field {gb.fieldID} area {gb.areaID}: {doors.Count} doors, {changed} links learned; parts: {string.Join(" | ", groups)}.");
         }
 
         /// <summary>
@@ -410,7 +410,7 @@ namespace NocturneAccess.Systems.Navigation
             Config.Save(Config.AreaRoutes);
             if (!on)
                 AutoWalk.CancelJourney("routes through other areas turned off");
-            Log.Info($"{Tag} Routes through other areas {(on ? "on" : "off")}; {Summary}.");
+            Log.Detail($"{Tag} Routes through other areas {(on ? "on" : "off")}; {Summary}.");
             SpeechManager.Say($"Routes through other areas {(on ? "on" : "off")}.", interrupt: true, force: true);
         }
     }

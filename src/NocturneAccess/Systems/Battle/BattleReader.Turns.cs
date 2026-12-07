@@ -37,7 +37,7 @@ namespace NocturneAccess.Systems.Battle
                 name = u.Name;
             if (name.Length == 0)
                 return "";
-            Log.Info($"{Tag} Turn: activeunit {form} ({name}), press4_p {d.press4_p}, press4_ten {d.press4_ten}.");
+            Log.Detail($"{Tag} Turn: activeunit {form} ({name}), press4_p {d.press4_p}, press4_ten {d.press4_ten}.");
             string side = _playerTurnUnsaid ? "Player turn. " : "";
             _playerTurnUnsaid = false;
             return $"{side}{name}'s turn";
@@ -68,7 +68,7 @@ namespace NocturneAccess.Systems.Battle
                 if (p.formindex != unit && unit != _formLoggedFor)
                 {
                     _formLoggedFor = unit;
-                    Log.Info($"{Tag} Acting unit: activeunit {unit} is formindex {p.formindex} ({ActorName(p.formindex)}).");
+                    Log.Detail($"{Tag} Acting unit: activeunit {unit} is formindex {p.formindex} ({ActorName(p.formindex)}).");
                 }
                 return p.formindex;
             }
@@ -91,12 +91,12 @@ namespace NocturneAccess.Systems.Battle
                 if (byEntry.Length == 0)
                     return bySlot;
                 if (byEntry != bySlot || p.formindex != form)
-                    Log.Info($"{Tag} Acting unit: activeunit {form} is party entry formindex {p.formindex} \"{byEntry}\" (id {w.id}); slot {form} holds \"{bySlot}\": the entry is said.");
+                    Log.Detail($"{Tag} Acting unit: activeunit {form} is party entry formindex {p.formindex} \"{byEntry}\" (id {w.id}); slot {form} holds \"{bySlot}\": the entry is said.");
                 return byEntry;
             }
             catch (Exception e)
             {
-                Log.Info($"{Tag} Acting unit: party entry {form} not read ({e.Message}); slot name said.");
+                Log.Detail($"{Tag} Acting unit: party entry {form} not read ({e.Message}); slot name said.");
                 return bySlot;
             }
         }
@@ -117,7 +117,7 @@ namespace NocturneAccess.Systems.Battle
             _sideEnemy = enemy;
             _sideAt = Clock.ElapsedMilliseconds;
             BattleLog.NewSide(enemy ? "Enemy turn" : "Player turn");
-            Log.Info($"{Tag} Side: {(enemy ? "enemies" : "party")} (turn {d.turn}, activeunit {d.activeunit}).");
+            Log.Detail($"{Tag} Side: {(enemy ? "enemies" : "party")} (turn {d.turn}, activeunit {d.activeunit}).");
             if (enemy)
             {
                 _playerTurnUnsaid = false;
@@ -160,7 +160,7 @@ namespace NocturneAccess.Systems.Battle
             if (element < 0)
             {
                 text = "Half a turn used.";
-                Log.Info($"{Tag} Half turn: actor {actor}, nowcommand {w.nowcommand}, nowindex {w.nowindex}: no element.");
+                Log.Detail($"{Tag} Half turn: actor {actor}, nowcommand {w.nowcommand}, nowindex {w.nowindex}: no element.");
             }
             else
             {
@@ -192,7 +192,7 @@ namespace NocturneAccess.Systems.Battle
                     text = "Critical hit, only half a turn used.";
                 else
                     text = "Half a turn used.";
-                Log.Info($"{Tag} Half turn: actor {actor}, nowcommand {w.nowcommand}, nowindex {w.nowindex}, element {element}, target {target}; hurt units checked (form aisyo): {string.Join(", ", checkedForms)}; weak: [{string.Join(", ", weakOnes)}].");
+                Log.Detail($"{Tag} Half turn: actor {actor}, nowcommand {w.nowcommand}, nowindex {w.nowindex}, element {element}, target {target}; hurt units checked (form aisyo): {string.Join(", ", checkedForms)}; weak: [{string.Join(", ", weakOnes)}].");
             }
             SpeechManager.Say(text, interrupt: false, force: true);
             BattleLog.Add(text);

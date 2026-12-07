@@ -62,7 +62,7 @@ namespace NocturneAccess.Systems.Navigation
             if (!IsMarked(field, area, name))
                 return;
             _rechooseAt = Clock.ElapsedMilliseconds + RechooseDelayMs;
-            Log.Info($"{Tag} Field {field} area {area}: the way-on door {name} taken inside the area; choosing again.");
+            Log.Detail($"{Tag} Field {field} area {area}: the way-on door {name} taken inside the area; choosing again.");
         }
 
         /// <summary>The way on is on (0.0.198, Francesco: some players dislike this kind of guidance; config WayOnEnabled, settings window).</summary>
@@ -74,7 +74,7 @@ namespace NocturneAccess.Systems.Navigation
             _markField = int.MinValue;
             _markArea = int.MinValue;
             _rechooseAt = -1;
-            Log.Info($"{Tag} Turned off: the chosen way on is forgotten.");
+            Log.Detail($"{Tag} Turned off: the chosen way on is forgotten.");
         }
 
         internal static void Tick()
@@ -100,7 +100,7 @@ namespace NocturneAccess.Systems.Navigation
             Load();
             if (!Known(gb.fieldID, gb.areaID, out _) || !Heard.Add((gb.fieldID, gb.areaID)))
                 return;
-            Log.Info($"{Tag} Field {gb.fieldID} area {gb.areaID} has a way on: tone{((Config.WayOnSound?.Value ?? true) ? "" : " (off in the config)")}.");
+            Log.Detail($"{Tag} Field {gb.fieldID} area {gb.areaID} has a way on: tone{((Config.WayOnSound?.Value ?? true) ? "" : " (off in the config)")}.");
             if (Config.WayOnSound?.Value ?? true)
                 Earcons.WayOn();
         }
@@ -160,7 +160,7 @@ namespace NocturneAccess.Systems.Navigation
             if (FourthKalpaCues.InChallenge(gb.fieldID, gb.areaID))
             {
                 // 0.0.168: no way on beyond the Twelve Meters of Eternity, by Francesco's choice; say why (16 Nov 2026).
-                Log.Info($"{Tag} Field {gb.fieldID} area {gb.areaID}: beyond the Twelve Meters of Eternity, the challenge line.");
+                Log.Detail($"{Tag} Field {gb.fieldID} area {gb.areaID}: beyond the Twelve Meters of Eternity, the challenge line.");
                 SpeechManager.Say(FourthKalpaCues.ChallengeWords, interrupt: true, force: true);
                 return;
             }
@@ -204,7 +204,7 @@ namespace NocturneAccess.Systems.Navigation
             var spent = candidates.Where(q => q.Reachable && LandsWithinReach(gb, q)).ToList();
             if (spent.Count > 0 && spent.Count < candidates.Count)
             {
-                Log.Info($"{Tag} Field {gb.fieldID} area {gb.areaID}: {string.Join(", ", spent.Select(q => q.ResName))} land where the player can walk already: left out.");
+                Log.Detail($"{Tag} Field {gb.fieldID} area {gb.areaID}: {string.Join(", ", spent.Select(q => q.ResName))} land where the player can walk already: left out.");
                 candidates = candidates.Except(spent).ToList();
             }
             var crossings = new Dictionary<Poi, int>();
@@ -228,7 +228,7 @@ namespace NocturneAccess.Systems.Navigation
             if (_puzzleTile != null)
                 pick = candidates.FirstOrDefault(q => !q.Names.Contains(_puzzleTile) && crossings.TryGetValue(q, out int c0) && c0 == 0)
                        ?? candidates.FirstOrDefault(q => q.Names.Contains(_puzzleTile)) ?? pick;
-            Log.Info($"{Tag} Field {gb.fieldID} area {gb.areaID}: " + string.Join(", ", names.Select(n =>
+            Log.Detail($"{Tag} Field {gb.fieldID} area {gb.areaID}: " + string.Join(", ", names.Select(n =>
             {
                 Poi q = candidates.FirstOrDefault(c => c.Names.Contains(n));
                 string state = q == null ? "not here"
@@ -278,7 +278,7 @@ namespace NocturneAccess.Systems.Navigation
             if (at >= 0)
             {
                 string tile = TilePuzzle.Next(fldGlobal.fldGb, out string state);
-                Log.Info($"{Tag} Field {field} area {area} puzzle: {state}.");
+                Log.Detail($"{Tag} Field {field} area {area} puzzle: {state}.");
                 names = tile != null ? names.Take(at).Append(tile).ToList() : names.Where((n, i) => i != at).ToList();
                 _puzzleTile = tile;
             }
@@ -335,7 +335,7 @@ namespace NocturneAccess.Systems.Navigation
                 RouteWord[v] = passes ? $"{s.Word}, {best.Name}, {best.Have} of {need}"
                     : best.Name != null ? $"{s.Word}, {NoDemonWords}: best {best.Name}, {best.Have} of {need}, {MitamaWords}"
                     : $"{s.Word}, {NoDemonWords}";
-                Log.Info($"{Tag} Demon door {v}: {s.Word} {need}; best owned {best.Name ?? "none"} with {best.Have}{(passes ? "" : ", not passed")}.");
+                Log.Detail($"{Tag} Demon door {v}: {s.Word} {need}; best owned {best.Name ?? "none"} with {best.Have}{(passes ? "" : ", not passed")}.");
             }
             return result;
         }
@@ -398,7 +398,7 @@ namespace NocturneAccess.Systems.Navigation
                 pool = routes;
             int best = pool.Max(r => r.Have);
             var kept = pool.Where(r => r.Have == best).ToList();
-            Log.Info($"{Tag} Stats: " + string.Join(", ", Stats.Select(s => $"{s.Word} {datCalc.datGetPlayerParam(s.Id)}"))
+            Log.Detail($"{Tag} Stats: " + string.Join(", ", Stats.Select(s => $"{s.Word} {datCalc.datGetPlayerParam(s.Id)}"))
                      + "; routes " + string.Join(", ", routes.Select(r => $"{r.Name} ({r.Word} {r.Need}{(r.Have >= r.Need ? "" : ", not passed")})"))
                      + $"; kept " + string.Join(" and ", kept.Select(r => r.Word).Distinct()) + ".");
             var keep = new List<string>();
@@ -499,7 +499,7 @@ namespace NocturneAccess.Systems.Navigation
                         continue;
                     _table[(field, area)] = parts.Skip(2).ToList();
                 }
-                Log.Info($"{Tag} Way-on data: {_table.Count} areas in {_table.Keys.Select(k => k.Field).Distinct().Count()} fields.");
+                Log.Detail($"{Tag} Way-on data: {_table.Count} areas in {_table.Keys.Select(k => k.Field).Distinct().Count()} fields.");
             }
             catch (Exception ex)
             {

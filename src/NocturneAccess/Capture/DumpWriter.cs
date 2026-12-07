@@ -71,14 +71,14 @@ namespace NocturneAccess.Capture
             {
                 foreach (string line in _file.ToString().Split('\n'))
                     if (line.Trim().Length > 0)
-                        Log.Info($"{_tag} " + line.TrimEnd('\r'));
+                        Log.Always($"{_tag} " + line.TrimEnd('\r'));
             }
             else
             {
                 foreach (string line in _summary)
-                    Log.Info($"{_tag} " + line);
+                    Log.Always($"{_tag} " + line);
             }
-            Log.Info($"{_tag} Full dump: {(path.Length == 0 ? "not written" : path)}");
+            Log.Always($"{_tag} Full dump: {(path.Length == 0 ? "not written" : path)}");
             SpeechManager.Say(path.Length == 0 ? $"{_subject} dump failed." : $"{_subject} data saved.", interrupt: true, force: true);
         }
     }

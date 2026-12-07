@@ -50,13 +50,13 @@ namespace NocturneAccess.Systems.Navigation
                 string name = ranges != null && idx >= 0 && idx < ranges.Length && idx < fldEveHit.gEvnRngNum ? ranges[idx]?.resourceName ?? "" : "";
                 if (name.Length == 0)
                 {
-                    Log.Info($"{Tag} CALL_FIELD2 in field {gb.fieldID} area {gb.areaID} with no event volume under the player: not said.");
+                    Log.Detail($"{Tag} CALL_FIELD2 in field {gb.fieldID} area {gb.areaID} with no event volume under the player: not said.");
                     return;
                 }
                 var paths = FieldScript.Placements(gb.areaID, name);
                 if (paths == null || !paths.Any(p => p.Count > 0))
                 {
-                    Log.Info($"{Tag} CALL_FIELD2 in field {gb.fieldID} area {gb.areaID} while in {name}, whose procedure places no one: not said.");
+                    Log.Detail($"{Tag} CALL_FIELD2 in field {gb.fieldID} area {gb.areaID} while in {name}, whose procedure places no one: not said.");
                     return;
                 }
                 _calledMs = Clock.ElapsedMilliseconds;
@@ -78,7 +78,7 @@ namespace NocturneAccess.Systems.Navigation
             long now = Clock.ElapsedMilliseconds;
             if (now - _calledMs > GiveUpMs)
             {
-                Log.Info($"{Tag} {_volume}: the player had no control within {GiveUpMs / 1000} s; not said.");
+                Log.Detail($"{Tag} {_volume}: the player had no control within {GiveUpMs / 1000} s; not said.");
                 _calledMs = -1;
                 return;
             }
@@ -97,7 +97,7 @@ namespace NocturneAccess.Systems.Navigation
             // 0, field 17's 01eve_01 to area 8); every Diet Building painting heard (33/9, 33/14) stayed in its area.
             if (gb == null || gb.fieldID != _field || gb.areaID != _area)
             {
-                Log.Info($"{Tag} {_field}/{_area}/{_volume} moved the player to field {gb?.fieldID} area {gb?.areaID}: another area, not said.");
+                Log.Detail($"{Tag} {_field}/{_area}/{_volume} moved the player to field {gb?.fieldID} area {gb?.areaID}: another area, not said.");
                 _calledMs = -1;
                 return;
             }
@@ -110,11 +110,11 @@ namespace NocturneAccess.Systems.Navigation
             if (bannerAgo <= sinceCall + BannerBeforeMs
                 && Menus.AnnouncementReader.LocationShownText != Menus.AnnouncementReader.LocationPreviousText)
             {
-                Log.Info($"{Tag} {_field}/{_area}/{_volume}: the banner named a new place (\"{Menus.AnnouncementReader.LocationPreviousText}\" to \"{Menus.AnnouncementReader.LocationShownText}\"): not said.");
+                Log.Detail($"{Tag} {_field}/{_area}/{_volume}: the banner named a new place (\"{Menus.AnnouncementReader.LocationPreviousText}\" to \"{Menus.AnnouncementReader.LocationShownText}\"): not said.");
                 _calledMs = -1;
                 return;
             }
-            Log.Info($"{Tag} {_field}/{_area}/{_volume} moved the player to area {gb?.areaID} at {FieldData.F(gb?.playerX ?? 0)} {FieldData.F(gb?.playerZ ?? 0)}: \"{Words}\"");
+            Log.Detail($"{Tag} {_field}/{_area}/{_volume} moved the player to area {gb?.areaID} at {FieldData.F(gb?.playerX ?? 0)} {FieldData.F(gb?.playerZ ?? 0)}: \"{Words}\"");
             SpeechManager.SayHeld(Words, HoldMs);
             _calledMs = -1;
         }

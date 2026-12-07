@@ -282,7 +282,7 @@ namespace NocturneAccess.Systems.Menus
                             }
                             if (waited && (e.Options & Options.DropAfterQuestion) != 0 && e.Text.Trim().Length <= 3)
                             {
-                                Log.Info($"{Tag} \"{e.Text}\" written with a dialogue page: the floor the elevator is on, not spoken.");
+                                Log.Detail($"{Tag} \"{e.Text}\" written with a dialogue page: the floor the elevator is on, not spoken.");
                                 continue;
                             }
                             if (EntryOfPath.TryGetValue(PromptPath, out Entry prompt) && prompt == e)

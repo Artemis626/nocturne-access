@@ -121,7 +121,7 @@ namespace NocturneAccess.Systems.Menus
                     ResultIconTypes[name] = __2;
                     if (++_resultIconLogs > 40)
                         return;
-                    Log.Info($"{Tag} Result icon type {__2} on {(__0 == null ? "(null)" : UiUtil.PathOf(__0.transform))}.");
+                    Log.Detail($"{Tag} Result icon type {__2} on {(__0 == null ? "(null)" : UiUtil.PathOf(__0.transform))}.");
                 }
             }
             catch
@@ -138,7 +138,7 @@ namespace NocturneAccess.Systems.Menus
                 if (now - _drawnAt > DrawnWithinMs || _cursor == null || _root == null)
                 {
                     if (_open)
-                        Log.Info($"{Tag} Table closed.");
+                        Log.Detail($"{Tag} Table closed.");
                     _open = false;
                     _key = _pendingKey = -1;
                     _covered = false;
@@ -164,7 +164,7 @@ namespace NocturneAccess.Systems.Menus
                     _table = 0;
                     _key = -1;
                     RowsLogged.Clear();
-                    Log.Info($"{Tag} Table opened: type {_type}, Index {pos.Index} Shift {pos.Shift} ListNums {pos.ListNums} ShiftMax {pos.ShiftMax}.");
+                    Log.Detail($"{Tag} Table opened: type {_type}, Index {pos.Index} Shift {pos.Shift} ListNums {pos.ListNums} ShiftMax {pos.ShiftMax}.");
                     LogVocabulary();
                 }
                 if (key != _pendingKey)
@@ -387,7 +387,7 @@ namespace NocturneAccess.Systems.Menus
                     part += " [" + sprite + "]";
                 parts.Add(part);
             }
-            Log.Info($"{Tag} Table {table} row {row:D2}: {string.Join("; ", parts)}");
+            Log.Detail($"{Tag} Table {table} row {row:D2}: {string.Join("; ", parts)}");
         }
 
         /// <summary>
@@ -408,7 +408,7 @@ namespace NocturneAccess.Systems.Menus
                         continue;
                     var names = t.GetComponentsInChildren<Transform>(true).Select(d => d.name + (SpriteName(d) is var s && s.Length > 0 ? $" [{s}]" : "")).ToList();
                     TMP_Text label = FindText(_root, "Text_comicon" + m.Groups["n"].Value + "TM");
-                    Log.Info($"{Tag} Legend {m.Groups["n"].Value}: \"{(label == null ? "(no text)" : TextUtil.Clean(label.text))}\"; {string.Join(", ", names)}");
+                    Log.Detail($"{Tag} Legend {m.Groups["n"].Value}: \"{(label == null ? "(no text)" : TextUtil.Clean(label.text))}\"; {string.Join(", ", names)}");
                 }
                 for (int i = 0; i <= 40; i++)
                 {
@@ -425,7 +425,7 @@ namespace NocturneAccess.Systems.Menus
                         }
                         if (!string.IsNullOrEmpty(text) && text != id)
                         {
-                            Log.Info($"{Tag} Text {id} = \"{UiUtil.Escape(text)}\"");
+                            Log.Detail($"{Tag} Text {id} = \"{UiUtil.Escape(text)}\"");
                             break;
                         }
                     }

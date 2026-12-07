@@ -155,7 +155,7 @@ namespace NocturneAccess.Systems.Navigation
                 {
                     _donePending = true;
                     _doneMs = Clock.ElapsedMilliseconds;
-                    Log.Info("[Nav:Puzzle] Solved: every step taken, then a new area; said once the player has control.");
+                    Log.Detail("[Nav:Puzzle] Solved: every step taken, then a new area; said once the player has control.");
                 }
                 _field = gb.fieldID;
                 _area = gb.areaID;
@@ -170,7 +170,7 @@ namespace NocturneAccess.Systems.Navigation
                 if (Clock.ElapsedMilliseconds - _doneMs > DonePendingMs)
                 {
                     _donePending = false;
-                    Log.Info("[Nav:Puzzle] The player did not take control in time: the solved line not said.");
+                    Log.Detail("[Nav:Puzzle] The player did not take control in time: the solved line not said.");
                 }
                 else if (FieldState.IsExploring)
                 {
@@ -200,14 +200,14 @@ namespace NocturneAccess.Systems.Navigation
                 {
                     _donePending = true;
                     _doneMs = Clock.ElapsedMilliseconds;
-                    Log.Info("[Nav:Puzzle] Solved: every step taken and the puzzle ended; said once the player has control.");
+                    Log.Detail("[Nav:Puzzle] Solved: every step taken and the puzzle ended; said once the player has control.");
                 }
                 _on = on;
                 _steps = on ? steps : null;
                 if (on)
                     _lastStep = "";   // kept when it goes off: the walk to the exit tile ends in the same moment
                 _done = 0;
-                Log.Info($"[Nav:Puzzle] Time puzzle {(on ? "on" : "off")} in field {gb.fieldID} area {gb.areaID}, sphere {(_sphere.Length > 0 ? _sphere : "unknown")}: " +
+                Log.Detail($"[Nav:Puzzle] Time puzzle {(on ? "on" : "off")} in field {gb.fieldID} area {gb.areaID}, sphere {(_sphere.Length > 0 ? _sphere : "unknown")}: " +
                          (steps != null ? $"{steps.Length} steps known." : "no solution table, the full list stays."));
             }
             // A tile fires when the game takes movement over (0.0.103): its scene stops the movement routine (FieldState.MoveCount
@@ -233,7 +233,7 @@ namespace NocturneAccess.Systems.Navigation
             float dx = gb.playerX - at.x, dz = gb.playerZ - at.z;
             if (dx * dx + dz * dz > TileReach * TileReach)
             {
-                Log.Info($"[Nav:Puzzle] The game took movement {FieldData.F((float)Math.Sqrt(dx * dx + dz * dz))} from {name}: not a tile firing.");
+                Log.Detail($"[Nav:Puzzle] The game took movement {FieldData.F((float)Math.Sqrt(dx * dx + dz * dz))} from {name}: not a tile firing.");
                 return;
             }
             // The tile just fired: the step after it is next (a later step counts too, so a run that skips ahead follows on).
@@ -243,7 +243,7 @@ namespace NocturneAccess.Systems.Navigation
                     continue;
                 _done = k + 1;
                 _lastStep = name;
-                Log.Info($"[Nav:Puzzle] Step {k + 1} of {steps.Length} done ({name}); {(_done < steps.Length ? $"next {steps[_done].Volume}" : "all done")}.");
+                Log.Detail($"[Nav:Puzzle] Step {k + 1} of {steps.Length} done ({name}); {(_done < steps.Length ? $"next {steps[_done].Volume}" : "all done")}.");
                 return;
             }
         }

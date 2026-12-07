@@ -108,6 +108,29 @@ says so. The study further down (format, packaging, checks) is the background fo
   stay on at every level, so a tester can send a dump on request (Francesco's call). The dormant probes stay as files (or
   are removed: his call). A fresh-config start checks every default.
 
+- **Built (7 Dec 2026, night): 0.0.250, Francesco's choices (all six recommendations taken):**
+  - **Setting:** `[NocturneAccess_Debug] LogDetail` = Normal (default), Detailed or Off. Cfg file only, not in the settings window; needs a restart. It is a new entry, so every saved config starts at Normal. Francesco's own cfg was set to Detailed by hand.
+  - **Normal keeps:**
+    - the start line (with the level);
+    - the speech backend, the key bindings, `[Patch] Summary`, `[Scene]`;
+    - `[SPEECH]` and `[SPEECH-MUTED]`;
+    - `[Settings]`;
+    - `[Battle]` UI up, back, gone, "Start:", "Results screen", HP-left toggle;
+    - `[Nav:Change] fieldID` and `areaID`;
+    - `[Nav:Explored]`, `[Tutorial]`, `[Prize]`, `[Chase]`;
+    - `[Nav:WayOn]` "No way on";
+    - the "Off in the config" lines;
+    - `[LogArchive]` and `[Sound]` drops;
+    - the dumps, in full as today;
+    - the probes when switched on;
+    - every Warn and Error.
+  - **Detailed adds** every other line of `Systems/` and `Core/TmpRouter`, the per-hook `[Patch]` lines and the rest of `NavProbe`.
+  - **Off:** Warn, Error, the start line and the dumps (`Log.Always`: `DumpWriter`, `UiTreeDumper`, so a dump key works at every level).
+  - **Gate:** `Log.Detail(...)` takes an interpolated string handler (`Core/Log.cs`, `DetailHandler`), so below Detailed the string is not built. Every hole was checked to be a read. Costly builders also check `Log.Detailed` first: the Pages list, `[Battle:Data]` (`LogData` returns at once), the switching-blocks line, and the target scope and group target lines.
+  - **`Diagnostics` retired:** `NavProbe` runs at every level, as with the old default true, because its trace also refreshes the collision copy; only its lines follow the level. `TraceIntervalMsV2` kept.
+  - **Unchanged:** `VerboseLogging` (5 `Log.Debug` sites) and `TextProbe` stay as they were. The debug keys stay active at every level. The dormant probes are kept as files. The archive keeps 20 sessions.
+  - **Measured before the change:** 9.8 hours of archived logs, 6469 lines and 1071 KB an hour. Expected at Normal: about 1800 lines and 160 KB an hour, nine tenths of them `[SPEECH]`.
+
 ### Step 5: Francesco's rundown of future work
 
 - His own list of what must be implemented after the release, so it is public and on record. Items he named: **cutscene

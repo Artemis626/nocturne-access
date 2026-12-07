@@ -62,7 +62,7 @@ namespace NocturneAccess.Systems.Battle
             {
                 _joinedAt = -1;
                 string list = EnemyList();
-                Log.Info($"{Tag} Enemies joined: {list}.");
+                Log.Detail($"{Tag} Enemies joined: {list}.");
                 if (list.Length > 0)
                     SpeechManager.Say(list + ".", interrupt: false, force: true);
             }
@@ -156,7 +156,7 @@ namespace NocturneAccess.Systems.Battle
             {
                 List<string> added = Menus.PartyStatus.WordsFor(u.Bad & ~oldBad);
                 List<string> gone = Menus.PartyStatus.WordsFor(oldBad & ~u.Bad);
-                Log.Info($"{Tag} Status of {DisplayName(u)} (form {form}): 0x{oldBad:X} -> 0x{u.Bad:X}; new [{string.Join(", ", added)}], ended [{string.Join(", ", gone)}].");
+                Log.Detail($"{Tag} Status of {DisplayName(u)} (form {form}): 0x{oldBad:X} -> 0x{u.Bad:X}; new [{string.Join(", ", added)}], ended [{string.Join(", ", gone)}].");
                 if (added.Count > 0)
                 {
                     string line = $"{DisplayName(u)}: {string.Join(", ", added)}.";
@@ -193,7 +193,7 @@ namespace NocturneAccess.Systems.Battle
                 if (data.Length == 0)
                     return panel;
                 if (panel.Length > 0 && panel != data)
-                    Log.Info($"{Tag} Party slot {form}: the panel says \"{panel}\", the unit data \"{data}\" (id {w.id}): the data is said.");
+                    Log.Detail($"{Tag} Party slot {form}: the panel says \"{panel}\", the unit data \"{data}\" (id {w.id}): the data is said.");
                 return data;
             }
             catch
@@ -235,6 +235,9 @@ namespace NocturneAccess.Systems.Battle
         /// <summary>Logs the raw battle state when it changes, to check the field meanings against the screen.</summary>
         private static void LogData(bool force)
         {
+            // 0.0.250: built only at LogDetail = Detailed (_lastData serves only this line).
+            if (!Log.Detailed)
+                return;
             nbMainProcessData_t d = nbMainProcess.nbGetMainProcessData();
             if (d == null)
                 return;
@@ -246,7 +249,7 @@ namespace NocturneAccess.Systems.Battle
             if (!force && line == _lastData)
                 return;
             _lastData = line;
-            Log.Info($"{DataTag} {line}");
+            Log.Detail($"{DataTag} {line}");
         }
 
         /// <summary>For the Analyze screen, whose level, HP and MP are images: "Level 4. HP 30 of 30. MP 24 of 24." for the

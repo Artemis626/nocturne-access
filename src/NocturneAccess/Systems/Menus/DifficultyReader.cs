@@ -64,7 +64,7 @@ namespace NocturneAccess.Systems.Menus
             {
                 _nextPoll += 150;   // not on screen: a slower poll
                 if (_shown)
-                    Log.Info($"{Tag} Closed.");
+                    Log.Detail($"{Tag} Closed.");
                 _shown = false;
                 _note = "";
                 _cursor = int.MinValue;
@@ -90,7 +90,7 @@ namespace NocturneAccess.Systems.Menus
                 return;   // the cursor moved but the note is not rewritten yet: wait for it
 
             string name = NameFor(note);
-            Log.Info($"{Tag} Cursor {cursor}, level \"{name}\", note \"{note}\".");
+            Log.Detail($"{Tag} Cursor {cursor}, level \"{name}\", note \"{note}\".");
             string line = (name.Length > 0 ? name + ". " : "") + note;
             if (opening)
                 line = "Choose a difficulty. " + line;   // Francesco, 5 Dec 2026: context before the level, once per opening
@@ -127,7 +127,7 @@ namespace NocturneAccess.Systems.Menus
                     if (h.Length > 0 && n.Length > 0)
                         _levels.Add((h, n));
                 }
-                Log.Info($"{Tag} Levels: {string.Join("; ", _levels.ConvertAll(l => $"{l.Item2} = \"{l.Item1}\""))}.");
+                Log.Detail($"{Tag} Levels: {string.Join("; ", _levels.ConvertAll(l => $"{l.Item2} = \"{l.Item1}\""))}.");
             }
             foreach (var (help, name) in _levels)
             {

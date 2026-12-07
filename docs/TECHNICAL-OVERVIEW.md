@@ -112,7 +112,11 @@
 ## Diagnostics and quality checks
 
 - Every session log is archived.
-- On-demand dumps:
+- Three log levels (0.0.250), set in the config file:
+  - Normal, the default: what was spoken, settings, battles, area changes, errors;
+  - Detailed: also the navigation trace and the raw battle data, for finding a bug;
+  - Off: errors and warnings only.
+- On-demand dumps, at every log level:
   - all visible text;
   - the navigation state: collision, volumes, door table, the walking map drawn as text;
   - battle data.

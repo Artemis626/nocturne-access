@@ -52,7 +52,7 @@ namespace NocturneAccess.Systems.Navigation
             // The target named first, always (0.0.117; Francesco, 26 Oct 2026: End confirms the selection, so Insert went):
             // "Door. Ahead, 12 metres." / "Explored door to area 12, passage. Ahead, ..." (before, only points with details).
             text = $"{lead}{TextUtil.Capitalize(target.InSentence)}. {text}";
-            Log.Info($"[Nav:Guide] To {target.Label} {target.ResName} (gEvnRng {target.Index}) from {FieldData.F(gb.playerX)} {FieldData.F(gb.playerZ)}: {text}");
+            Log.Detail($"[Nav:Guide] To {target.Label} {target.ResName} (gEvnRng {target.Index}) from {FieldData.F(gb.playerX)} {FieldData.F(gb.playerZ)}: {text}");
             SpeechManager.Say(text, interrupt: true);
         }
 

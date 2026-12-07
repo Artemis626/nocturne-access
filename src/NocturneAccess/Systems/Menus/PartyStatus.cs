@@ -141,7 +141,7 @@ namespace NocturneAccess.Systems.Menus
             {
                 Logged[key] = seen;
                 if (bad != 0 || unit.hp == 0 || last != null)
-                    Log.Info($"{Tag} Party panel status: {name} (row {row}, unit {index}, id {unit.id}) badstatus {seen} -> \"{said}\".");
+                    Log.Detail($"{Tag} Party panel status: {name} (row {row}, unit {index}, id {unit.id}) badstatus {seen} -> \"{said}\".");
             }
             return said;
         }
@@ -179,7 +179,7 @@ namespace NocturneAccess.Systems.Menus
             if (bad == _watchBad)
                 return;
             List<string> gone = WordsFor(_watchBad & ~bad);
-            Log.Info($"{Tag} Watched unit {_watchName}: badstatus 0x{_watchBad:X} -> 0x{bad:X}, ended [{string.Join(", ", gone)}].");
+            Log.Detail($"{Tag} Watched unit {_watchName}: badstatus 0x{_watchBad:X} -> 0x{bad:X}, ended [{string.Join(", ", gone)}].");
             _watchBad = bad;
             if (gone.Count > 0)
                 SpeechManager.Say($"{_watchName}: {string.Join(", ", gone)} ended.", interrupt: false);
@@ -220,7 +220,7 @@ namespace NocturneAccess.Systems.Menus
                 }
                 string word = Pick(line, place);
                 _words[bit] = word;
-                Log.Info($"{Tag} Status word for bit {bit}: \"{word}\" from {id} \"{line}\".");
+                Log.Detail($"{Tag} Status word for bit {bit}: \"{word}\" from {id} \"{line}\".");
             }
             return _words;
         }
@@ -276,7 +276,7 @@ namespace NocturneAccess.Systems.Menus
                 Log.Warn($"{Tag} Field party status: {ex.Message}");
             }
             string text = parts.Count > 0 ? string.Join(" ", parts) : "No party data.";
-            Log.Info($"{Tag} Field party status: {text}");
+            Log.Detail($"{Tag} Field party status: {text}");
             SpeechManager.Say(text, interrupt: true, force: true);
         }
     }

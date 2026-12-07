@@ -54,7 +54,7 @@ namespace NocturneAccess.Systems.Battle
                 int form = __3.formindex;
                 long delay = Math.Min(Math.Max(__0, 0) * FrameMs, MaxDelayMs);
                 Words.Add(new Word { DueMs = Clock.ElapsedMilliseconds + delay, Form = form, Type = __4 });
-                Log.Info($"{Tag} Word popup type {__4} on form {form} ({ActorName(form)}), in {delay} ms.");
+                Log.Detail($"{Tag} Word popup type {__4} on form {form} ({ActorName(form)}), in {delay} ms.");
             }
             catch (Exception ex)
             {

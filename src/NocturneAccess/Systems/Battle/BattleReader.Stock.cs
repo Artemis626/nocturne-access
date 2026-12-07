@@ -38,7 +38,7 @@ namespace NocturneAccess.Systems.Battle
             if (open != _stockOpen)
             {
                 _stockOpen = open;
-                Log.Info($"{Tag} Stock pick {(open ? "open" : "closed")}: run {run}, count {count}, cursor {cursor}, top {top}.");
+                Log.Detail($"{Tag} Stock pick {(open ? "open" : "closed")}: run {run}, count {count}, cursor {cursor}, top {top}.");
                 _stockCursor = _stockTop = int.MinValue;
                 _stockName = "";
             }
@@ -52,7 +52,7 @@ namespace NocturneAccess.Systems.Battle
             _stockName = name;
             if (name.Length == 0)
                 return;
-            Log.Info($"{Tag} Stock pick: row {cursor}, entry {top + cursor} of {count}, \"{name}\".");
+            Log.Detail($"{Tag} Stock pick: row {cursor}, entry {top + cursor} of {count}, \"{name}\".");
             SpeechManager.Say(name, interrupt: true, force: true);
         }
     }
