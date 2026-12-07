@@ -160,8 +160,9 @@ namespace NocturneAccess.Systems.Battle
             {
                 // Enemies act without a menu: say who ("Preta 2: Feral Claw"). The party's own choice needs no name.
                 string actor = ActorName(_pendingActor);
-                if (_pendingScope.Length > 0)
-                    text = $"{text}, {_pendingScope}";   // 0.0.248: "Mishaguji Raiden, all enemy units"
+                // 0.0.248: "Rangda 1: Mazio, all friendly units". Enemies only since 0.0.249: the party hears it at the pick (GroupTarget).
+                if (_pendingScope.Length > 0 && _pendingActor >= FirstEnemy)
+                    text = $"{text}, {_pendingScope}";
                 SpeechManager.Say(_pendingActor >= FirstEnemy && actor.Length > 0 ? $"{actor}: {text}" : text, interrupt: false, force: true);
                 BattleLog.Add(actor.Length > 0 ? $"{actor}: {text}" : text);
             }
@@ -211,6 +212,36 @@ namespace NocturneAccess.Systems.Battle
         private static long _actionAt = long.MinValue / 2;   // the last action banner (0.0.133)
         private const long ActionTailMs = 500;              // help drawn this soon after an action belongs to the pick just made
 
+        // 0.0.249 (Francesco, 7 Dec 2026, 18:27 session): a skill on a whole side has a confirm step in the game, every unit of the
+        // side lit with no help banner (18:33:59 to 18:34:10: Javelin Rain picked, 11 s with nothing said); 0.0.248 added the words
+        // only to the action line, after the cast. Now said while that pick is up, from the pick's own data (ctype 1 a whole area, 2
+        // both sides; carea bit 0x1 the party's forms, 0x2 the enemies', nbTarSelProcess.CheckFormCursor). Held GroupHoldMs first:
+        // Attack All and similar flash the same data for about 100 ms with nothing on screen (0.0.149 log). Said once per pick.
+        private const long GroupHoldMs = 200;
+        private static int _groupKey = -1;
+        private static long _groupSince;
+        private static bool _groupSaid;
+
+        private static void GroupTarget(int ctype, int carea, int stat, long now)
+        {
+            int key = ctype * 256 + carea;
+            if (key != _groupKey)
+            {
+                _groupKey = key;
+                _groupSince = now;
+                _groupSaid = false;
+            }
+            if (_groupSaid || now - _groupSince < GroupHoldMs)
+                return;
+            _groupSaid = true;
+            string words = ctype == 2 || (carea & 3) == 3 ? "all units"
+                : (carea & 1) != 0 ? "all friendly units"
+                : (carea & 2) != 0 ? "all enemy units" : "";
+            Log.Info($"{Tag} Group target: ctype {ctype}, carea {carea}, stat {stat}" + (words.Length > 0 ? $": \"{words}\"." : ": no side."));
+            if (words.Length > 0)
+                SpeechManager.Say(words, interrupt: true, force: true);
+        }
+
         private static void PollTarget(long now)
         {
             // The help banner, or the cursor's process on the party's turn when the game draws no banner (0.0.119: a dead ally).
@@ -230,6 +261,7 @@ namespace NocturneAccess.Systems.Battle
             {
                 _lastTargetForm = int.MinValue;
                 _targetFromData = false;
+                _groupKey = -1;
                 return;
             }
 
@@ -245,8 +277,11 @@ namespace NocturneAccess.Systems.Battle
                 if (t == null || t.ctype != 0)
                 {
                     _targetFromData = false;
+                    if (t != null && pick)
+                        GroupTarget(t.ctype, t.carea, t.stat, now);   // 0.0.249: the whole-side confirm
                     return;
                 }
+                _groupKey = -1;
                 form = t.nowform;
             }
             catch (Exception)

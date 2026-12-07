@@ -612,6 +612,7 @@ Sources: session log 15 Oct 2026 15:18; Windows API; the mod's own names below.
 | `nbCommSelProcess.GetCommSelProcessData()` | decompile `Il2Cpp/nbCommSelProcess.cs` | the battle command selection's data (`nbCommSelProcessData_t`, `Il2Cppnewbattle_H`) |
 | `nbCommSelProcessData_t.drawtype` (0x2C), `drawcursor` (0x30), `drawlisty` (0x34), `commlist` (0x58), `commdisable` (0x68) | `tools/native/fields.pl`; `nbCommSelProcess.DispCommandList2` | `DispCommandList2` draws rows `drawlisty` .. of `commlist[drawtype]`; the row at `drawcursor` gets material 1 (TMC01) unless `commdisable[drawtype][row]` is non-zero, then 2 (TMC02), like any unusable row; other rows 0 (TMC00). Slot on screen `bmenu_command{drawcursor - drawlisty + 1:D2}` (to verify in game: `[Menu] Battle menu game cursor` log lines). `BattleCursor` |
 | `nbTarSelProcessData_t.stat` (0x20) | `tools/native/fields.pl` | meaning unknown (not used) |
+| `nbTarSelProcessData_t.ctype` (0x21), `carea` (0x23) | `tools/native/fields.pl`; disassembly of `nbTarSelProcess.CheckFormCursor` | 0.0.249 `BattleReader.GroupTarget`: while a whole-side pick is up (ctype 1 an area, 2 both sides) the side from carea (bit 0x1 the party, 0x2 the enemies); logged as `Group target` |
 | `MISCACTION_EN` `MISCACTION_L0000`..`L0005` | `research/gamedata/common` | the game's battle words "Attack", "Retreat", "Pass", "Summon", "Dismiss", "Talk"; `L0008` "New enemy appeared!" (not used yet) |
 
 ## Door warp table file (0.0.127, 28 Oct 2026; game data read offline)
