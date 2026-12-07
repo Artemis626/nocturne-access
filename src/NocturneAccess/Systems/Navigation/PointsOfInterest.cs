@@ -153,6 +153,14 @@ namespace NocturneAccess.Systems.Navigation
         /// <summary>In the list: reachable, or a landmark listed beyond doors.</summary>
         public bool Listed => Reachable || Beyond || BehindBlocks;
 
+        /// <summary>
+        /// In the Pages list (0.0.251): reachable, behind switching blocks, or the way on Shift+End chose. A landmark with no known
+        /// way there is no longer listed (Francesco, 7 Dec 2026: Shinjuku Medical Center, field 15 area 4, listed the S-Terminal
+        /// and Healing Room doors a floor below, "no known way there yet", crowding the filters). Listed (above) still serves the
+        /// way on's own fall-back to a landmark beyond doors.
+        /// </summary>
+        public bool InPages => Reachable || BehindBlocks || Beyond && Guide;
+
         /// <summary>The names of other volumes merged into this one (a door listed twice at one spot), for AreaRoutes.</summary>
         public List<string> Aliases = new List<string>();
 
@@ -1072,12 +1080,10 @@ namespace NocturneAccess.Systems.Navigation
         }
 
         /// <summary>
-        /// Whether a point shows under a filter. A door to a named room (Rooms: Terminal, S-Terminal, Junk Shop door) is a door too,
-        /// so the Doors filter lists it as well (0.0.218; Francesco, 1 Dec 2026: Asakusa's S-Terminal door seemed reachable only from
-        /// the Junk Shop corridor, because he browsed Doors near it and Rooms only there).
+        /// Whether a point shows under a filter: its own category only, every point under All. 0.0.218 also listed named-room doors
+        /// under Doors; Francesco, 7 Dec 2026 (0.0.251): Doors and Rooms stay apart, only All holds both.
         /// </summary>
-        internal static bool InFilter(Poi q, PoiCategory f) =>
-            f == PoiCategory.All || q.Category == f || (f == PoiCategory.Doors && q.Category == PoiCategory.Rooms && q.Kind == PoiKind.Door);
+        internal static bool InFilter(Poi q, PoiCategory f) => f == PoiCategory.All || q.Category == f;
 
         private static readonly string[] CategoryNames = { "All", "Doors", "Rooms", "Exits", "Warps", "Ladders", "Souls", "Demons", "Item boxes", "Actions", "Events" };
 
@@ -1451,7 +1457,7 @@ namespace NocturneAccess.Systems.Navigation
             if (log && Log.Detailed)   // 0.0.250: the whole list is built only at LogDetail = Detailed
                 Log.Detail($"[Nav:Poi] {all.Count} in field {gb.fieldID} area {gb.areaID}: " +
                          string.Join("; ", all.Select(q => $"{q.Index} {q.Spoken} [{q.Category}] {q.ResName} at {FieldData.F(q.X)} {FieldData.F(q.Z)} d {FieldData.F(q.Distance)}" +
-                                                            $"{(q.ScriptNote.Length > 0 ? ", script " + q.ScriptNote : "")}{(q.Listed ? q.Via : " (not reachable, left out)")}")) +
+                                                            $"{(q.ScriptNote.Length > 0 ? ", script " + q.ScriptNote : "")}{(q.InPages ? q.Via : q.Beyond ? " (no known way, left out)" : " (not reachable, left out)")}")) +
                          (Skipped.Count > 0 ? "; left out by their scripts: " + string.Join("; ", Skipped) : ""));
             // The Obelisk's time puzzle (0.0.98, Francesco): while a sphere's effect is on, only the next tile, whatever the filter.
             TimePuzzle.Step? step = TimePuzzle.Next(gb);
@@ -1467,7 +1473,7 @@ namespace NocturneAccess.Systems.Navigation
             }
             if (step.HasValue && log)
                 Log.Detail($"[Nav:Puzzle] The next step, {step.Value.Volume}, is not among this area's points: the full list stays.");
-            IEnumerable<Poi> list = all.Where(q => q.Listed && InFilter(q, _filter));
+            IEnumerable<Poi> list = all.Where(q => q.InPages && InFilter(q, _filter));
             if (Config.PoiMapOrder?.Value ?? true)
                 list = list.OrderByDescending(q => (int)Math.Floor(q.Z / MapBand)).ThenBy(q => q.X).ThenBy(q => q.Index);
             return list.ToList();
@@ -1535,7 +1541,7 @@ namespace NocturneAccess.Systems.Navigation
                 return;
             }
             NewArea(gb);
-            List<Poi> reachable = Build(gb).Where(q => q.Listed).ToList();
+            List<Poi> reachable = Build(gb).Where(q => q.InPages).ToList();
             int count = CategoryNames.Length;
             PoiCategory next = _filter;
             for (int k = 1; k <= count; k++)
