@@ -80,6 +80,33 @@ says so. The study further down (format, packaging, checks) is the background fo
   bug reports: Francesco chooses. Probes already switched off in code (`FadeWatch`, `ChaseProbe`, `PipeProbe`,
   `MagatamaProbe`) removed or left dormant. The log archive keeps 20 sessions (`LogArchive.Keep`): fine for players.
 - A fresh-config check: every default as a new player should have it.
+- **Study (7 Dec 2026, evening; no code changed). Francesco: testers try the mod in the coming days, so the tools stay
+  available; the more advanced logging goes off.** What exists today:
+  - Volume: about 1 MB of log an hour (21:39 session: 976 KB in 54 minutes, 5383 lines; 17:26 session: 572 KB in 16
+    minutes, nav dumps included). The archive keeps 20 sessions (`LogArchive.Keep`, about 11 MB now). Not a disk problem;
+    the aim is readable tester logs and less work per frame.
+  - Lines by tag (21:39 session): `[SPEECH]` 1074, `[Perf:Total]` 819 and `[Perf]` 326 (the probe, already off since
+    0.0.248), `[Text]` 577 (TmpRouter's first classification of each text component), `[Nav:Walk]` 491, `[Nav:Trace]` 478 and
+    `[Nav:Change]` 373 (`NavProbe`, config `Diagnostics`, on by default), `[Dialogue]` 330, `[Nav:Poi]` 179 (the whole
+    Pages list on every rebuild), `[Nav:Blob]` 149; in battle `[Battle:Data]` (153 in 16 minutes, every value on change).
+  - Switches: `[NocturneAccess_Navigation] Diagnostics` (true; gates only `NavProbe`, restart needed),
+    `[NocturneAccess_Debug] VerboseLogging` (false; only 5 `Log.Debug` call sites), `TextProbe` (false; research probe).
+    Nothing gates `[Battle:Data]`, `[Text]`, `[Nav:Walk]`, `[Nav:Poi]`, `[Nav:Blob]`, `GameFlagWatch` (`[Nav] The game sets
+    the ... flag`) or the per-system detail lines: 353 `Log.Info` call sites in all.
+  - Debug keys, all on Ctrl: Ctrl+F3 battle dump, Ctrl+F6 UI dump, Ctrl+Shift+F6 navigation dump, Ctrl+F7 text probe
+    toggle. Dumps go to `UserData/NocturneAccess/BattleDumps`, `NavDumps` and the log.
+  - Dormant code: `Capture/FadeWatch.cs`, `ChaseProbe.cs`, `PipeProbe.cs`, `MagatamaProbe.cs` (commented out in `ModMain`),
+    `PerfProbe.cs` (`On = false`).
+  - Saved configs: an existing `NocturneAccess.cfg` keeps `Diagnostics = true`; only a new entry name (as `TraceIntervalMsV2`
+    and `TextProbe` did) gives existing players a new default.
+- **Proposed design (for the next chat, choices marked for Francesco):** one setting, `[NocturneAccess_Debug] LogDetail`,
+  three levels: **Normal** (default for players and testers: start, patches, errors and warnings, `[SPEECH]`, settings
+  changes, explored-door facts, battle start and end, area changes, one line per dump), **Detailed** (Francesco's own cfg:
+  everything logged today except the probes: `NavProbe`, `[Battle:Data]`, `[Nav:Poi]` lists, `[Nav:Walk]` grids, `[Text]`,
+  `[Nav:Blob]`, `GameFlagWatch`, per-system details), **Off** (errors only, no `[SPEECH]`). A `Log.Detail(...)` call
+  replaces `Log.Info` at the noisy sites, so the check costs nothing at Normal (and the string is not built). The debug keys
+  stay on at every level, so a tester can send a dump on request (Francesco's call). The dormant probes stay as files (or
+  are removed: his call). A fresh-config start checks every default.
 
 ### Step 5: Francesco's rundown of future work
 
