@@ -1495,3 +1495,11 @@ Read afterwards: `[Tutorial]` (cut, resumed), `[Name] Button cursor`, `[Difficul
     7. Expected: everything sounds as before. The log has the start line with "Log detail: Normal", `[SPEECH]` lines, `[Nav:Change] fieldID` / `areaID`, the battle lines, `[Settings]`, the three dumps, and no `[Nav:Trace]`, `[Battle:Data]`, `[Nav:Poi]` or `[Text]`. A new `NocturneAccess.cfg` holds the defaults above.
   - **B, Off (the fresh cfg set to Off):** the same steps. The log has only the start line, the three dumps, MelonLoader's own lines and any error. The dumps still say "data saved", and the nav and battle files are still written.
   - **C, Detailed (his own cfg restored):** the same steps. The log is as with 0.0.249.
+
+**7 Dec 2026, 20:54 session (`session_2026-12-07_20-54-58.log`, 0.0.250, run A: Normal on a fresh cfg).** Francesco played an ordinary 34-minute New Game+ session (Shinjuku Medical Center, field 15; five battles; a Labyrinth stretch, field 45; the tutorial summary from the settings; End Game). No mod error, no warning. **VERIFIED:**
+- The start line says "Log detail: Normal". The fresh `NocturneAccess.cfg` holds every default listed in the entry above (`LogDetail = "Normal"`, KeyLayout 3, the 0.0.204 keys).
+- Tags at Normal: `[SPEECH]` 991, `[Nav:Dump]` 338 (two Ctrl+Shift+F6 dumps), `[Nav:Explored]` 85, `[Nav:Change]` 74 (`fieldID` / `areaID` only), `[UiDump]` 55 (one Ctrl+F6), `[Battle]` 28 (UI up/gone/back, Start, Results), `[Settings]` 5, `[Tutorial]` 3, one each of `[Config]`, `[Chase]`, `[Probe]`, `[Patch]` (summary), `[Nav:WayOn]` ("No way on"), `[LogArchive]`, plus the speech backend and key binding lines. No `[Nav:Trace]`, `[Battle:Data]`, `[Nav:Poi]`, `[Text]`, `[Menu]`, `[Nav:Walk]` or per-hook `[Patch]` line.
+- Size: 168 KB for 34 minutes, of which the dumps 68 KB; without them about 176 KB an hour (the estimate was 160), against 1071 KB an hour at Detailed.
+- Both dump keys wrote their content at Normal ("Navigation data saved." twice, "UI dumped, 53 texts."; `navdump_2026-12-07_21-20-04.txt`).
+- Not exercised: Ctrl+F3 (no battle dump, no "Not in battle."): try it in run B.
+- **Next: run B, Off** (Claude set the fresh cfg to `LogDetail = "Off"`), then run C with his cfg restored from `NocturneAccess.cfg.francesco`.
