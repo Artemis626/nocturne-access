@@ -184,8 +184,8 @@ namespace NocturneAccess.Core
                 "Page Up / Page Down, Home and End say whether a plain door leads to a room, a passage or an exit (from the game's door table). Turn off to go back to plain \"Door\".");
             PoiMapOrder = navigation.CreateEntry("PoiMapOrder", true, "Points of interest in map order",
                 "Page Up / Page Down go through an area's points in a fixed order, north to south and west to east, so each keeps its number while you walk. Turn off for the old order, nearest first (it changes as you move).");
-            AreaRoutes = navigation.CreateEntry("AreaRoutes", false, "Routes through other areas",
-                "Page Up / Page Down also list points of the area reached only by going through other areas, by doors you have gone through (\"via 1 other area\"); Home walks there door by door, End gives the way to the first door. Switched in the mod settings window (Shift+F, Navigation).");
+            AreaRoutes = navigation.CreateEntry("AreaRoutes", false, "Auto-find routes for landmarks (experimental)",
+                "Page Up / Page Down also list landmarks (named doors and rooms, exits) of the area reached only by going through other areas, by doors you have gone through (\"via 1 other area\"); Home walks there door by door, End gives the way to the first door. Other points are never listed this way. Experimental, off by default. Switched in the mod settings window (Shift+F, Navigation).");
             WallBumpSound = navigation.CreateEntry("WallBumpSound", true, "Wall bump sound",
                 "A short thud when you walk into a wall and stop (the game has no sound of its own for it).");
             WayOnEnabled = navigation.CreateEntry("WayOnEnabled", true, "Way on",
@@ -256,8 +256,8 @@ namespace NocturneAccess.Core
                 "Says \"Way on.\", selects the area's way onward (from walkthroughs, where the mod has one) and speaks its directions as End does; Home then walks there.");
             // 0.0.172: F7 is the key help (Francesco, 17 Nov 2026); the routes switch has no key by default (a new entry, so a saved
             // "AreaRoutes = F7" no longer binds it); AreaRoutes in the Navigation section still turns the routes on.
-            KeyAreaRoutes = keys.CreateEntry("AreaRoutesToggle", "None", "Routes through other areas key",
-                "Turns on or off the routes through other areas in the Page Up list, Home and End (no key by default since 0.0.172).");
+            KeyAreaRoutes = keys.CreateEntry("AreaRoutesToggle", "None", "Auto-find routes for landmarks (experimental) key",
+                "Turns on or off auto-found routes for landmarks in the Page Up list, Home and End (no key by default since 0.0.172).");
             KeyHelp = keys.CreateEntry("KeyHelp", "F1", "Key help",
                 "Says the keys of the current screen: the game's own button guide (\"Q, E: Toggle Sort.\"), then the mod's keys for a menu, the field or a battle.");
             // 0.0.194: the mod settings window (Francesco, 25 Nov 2026: Shift+F, F being the game's own menu key; field, overworld and battle only).

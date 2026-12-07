@@ -1515,3 +1515,10 @@ Read afterwards: `[Tutorial]` (cut, resumed), `[Name] Button cursor`, `[Difficul
   2. Shift+Page Up to Doors: only plain doors, no "Room B20N door".
   3. All: both kinds together.
   4. Somewhere with way-on data (a Kalpa, the Kagutsuchi Tower), Shift+End still names its point.
+
+**7 Dec 2026: 0.0.252 (built, not yet tested): routes through other areas limited to landmarks, setting renamed (Francesco).** After 0.0.251 the hospital's lower-floor landmarks need a known way to be listed; Francesco asked how the old routes setting worked (0.0.56, history: 0.0.58 "missed the point", 0.0.109/0.0.111 Labyrinth pollution, key lost in 0.0.172) and chose to try it again, limited. **Built:** `AreaRoutes.Mark` routes only `Poi.Landmark` points (plain doors, item boxes, people stay listed only where walkable, the 17 Oct rule); the setting is now "Auto-find routes for landmarks (experimental)", off by default (config entry `AreaRoutes` unchanged; key row, key help name and the toggle line renamed); README and `docs/USER-GUIDE.md` updated.
+- **To test (0.0.252):**
+  1. Shift+F, Navigation: the row says "Auto-find routes for landmarks (experimental)". Turn it on.
+  2. In Shinjuku Medical Center, walk through the doors between Annex 2F (area 4) and the floor below, so the mod learns them.
+  3. Back in Annex 2F, Rooms filter: the S-Terminal and Healing Room doors should come up "via N other areas". No plain door, box or soul should ever say "via ... other area".
+  4. Select one, press Home: "Arrived. Go through; the route goes on in the next area.", then the walk goes on by itself after the area change. End says "Via N other areas. First ...".

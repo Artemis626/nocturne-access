@@ -93,7 +93,7 @@ Every change is saved at once and takes effect straight away. Blobber mode is al
   - Falling minigame autopilot: the mod steers the Labyrinth's falling minigame; a direction key still takes over at once.
   - Door kinds: whether a door leads to a room, a passage or an exit.
   - Points of interest in map order: off, nearest first (the order then changes as you move).
-  - Routes through other areas: the Pages list also lists points reached only through doors you have been through.
+  - Auto-find routes for landmarks (experimental, off by default): the Pages list also lists landmarks (named doors and rooms, exits) reached only through other areas, by doors you have been through ("via 1 other area"); Home walks there door by door. Other points are never listed this way.
   - Way on: off, Shift+End only says "Way on is off", and the way-on tone is not played. For players who prefer to find their own way.
 - **Sounds:**
   - Wall bump sound, door tone, way-on tone, alarm tones (the Amala Temple), camera change tones (a soft swish and a low note when the game switches to a fixed camera, with its own controls; a higher note when the free camera returns), secret area and section exit tones (the Labyrinth), chase pulse (the Labyrinth's chase, when it is on).
