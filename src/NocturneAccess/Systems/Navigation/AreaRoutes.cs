@@ -269,7 +269,7 @@ namespace NocturneAccess.Systems.Navigation
                 if (starts.Count == 0)
                     return;
                 // Landmarks only (0.0.252, Francesco, 7 Dec 2026): plain doors, boxes and people stay listed only where walkable,
-                // as the 17 Oct landmark rule says; the setting became "Auto-find routes for landmarks (experimental)".
+                // as the 17 Oct landmark rule says; the setting became "Landmarks reached by leaving the area (experimental)" (0.0.253).
                 foreach (Poi q in pois.Where(q => !q.Reachable && q.Landmark))
                 {
                     HashSet<int> regions = WarpMap.TargetRegions(gb, q);
@@ -413,7 +413,7 @@ namespace NocturneAccess.Systems.Navigation
             if (!on)
                 AutoWalk.CancelJourney("routes through other areas turned off");
             Log.Detail($"{Tag} Routes through other areas {(on ? "on" : "off")}; {Summary}.");
-            SpeechManager.Say($"Auto-find routes for landmarks {(on ? "on" : "off")}.", interrupt: true, force: true);
+            SpeechManager.Say($"Landmarks reached by leaving the area {(on ? "on" : "off")}.", interrupt: true, force: true);
         }
     }
 }

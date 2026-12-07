@@ -55,7 +55,7 @@ namespace NocturneAccess.Input
             // Unbound by default since 0.0.204; while falling, the Blobber key (if bound) still switches the autopilot.
             Add("blobber mode", Config.KeyBlobber, KeyCode.None, () => { if (PipePilot.Active) PipePilot.Toggle(); else BlobberMode.Toggle(); });
             Add("battle verbosity", Config.KeyBattleVerbosity, KeyCode.None, BattleReader.ToggleHpLeft);
-            Add("auto-find routes for landmarks", Config.KeyAreaRoutes, KeyCode.None, AreaRoutes.Toggle);
+            Add("landmarks reached by leaving the area", Config.KeyAreaRoutes, KeyCode.None, AreaRoutes.Toggle);
             Add("battle dump", Config.KeyBattleDump, KeyCode.F3, BattleDump.Dump, ctrl: true);
             Add("dump UI", Config.KeyDumpUi, KeyCode.F6, UiTreeDumper.Dump, ctrl: true);
             Add("navigation dump", Config.KeyNavDump, KeyCode.F6, NavDump.Dump, shift: true, ctrl: true);

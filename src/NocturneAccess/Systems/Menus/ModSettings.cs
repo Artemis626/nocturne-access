@@ -183,7 +183,7 @@ namespace NocturneAccess.Systems.Menus
                 KeyRow(Config.KeyWhereAmI, "Where am I"),
                 KeyRow(Config.KeyBlobber, "Blobber mode"),
                 KeyRow(Config.KeyBattleVerbosity, "HP after actions"),
-                KeyRow(Config.KeyAreaRoutes, "Auto-find routes for landmarks (experimental)"),
+                KeyRow(Config.KeyAreaRoutes, "Landmarks reached by leaving the area (experimental)"),
                 KeyRow(Config.KeyModSettings, "Mod settings"),
                 KeyRow(Config.KeyTutorial, "Tutorial"),
                 new Item { ResetKeys = true });
