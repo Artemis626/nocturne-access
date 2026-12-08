@@ -941,6 +941,12 @@ namespace NocturneAccess.Systems.Navigation
             // at once, "Examine" came at 5 when Francesco pressed W). Walking past it turns the bearing round: then it stops.
             if (close && InReach(_target, flat) && FacingSquare(gb, Square(toTarget)))
                 close = false;
+            // An event volume fires only when the player stands in its box: walk on until inside it (0.0.254; Francesco, 8 Dec 2026,
+            // 20:15:48: Shinjuku Medical Center area 4's Talk 01eve_11, a box 300 by 100 against the corridor's south wall, ended
+            // 79 from its centre and 29 short of the box, "Near the Talk.", so the spot seemed empty).
+            if (close && _target.Kind == PoiKind.Event && _target.HasBox
+                && !(x >= _target.BoxX0 && x <= _target.BoxX1 && z >= _target.BoxZ0 && z <= _target.BoxZ1))
+                close = false;
             if (++_approach > ApproachTicks || (_approach > 5 && _still >= 5 && !Turning(gb)) || close)
             {
                 Stop($"approach ended at {FieldData.F(x)} {FieldData.F(z)} without the game's hit (gFldEveRngIdx {fldEveHit.gFldEveRngIdx})",

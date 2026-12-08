@@ -72,6 +72,11 @@ namespace NocturneAccess.Systems.Navigation
         /// </summary>
         public bool DoorEvent;
         internal const string DoorEventWords = "Door, includes an event";
+        internal const int ExaminePrompt = 9;    // "Examine" (the same table)
+
+        /// <summary>A named spot whose script only asks to examine it (Vending Machine): Actions, not Rooms, no landmark (0.0.254).</summary>
+        public bool PlaceExamine;
+
         internal const int OpenDoorPrompt = 2;   // fldPanel.inputpanel_mes0[2], "Open Door" (the script prompt table in every dump)
         public bool Slide;               // a silent story volume that only moves the player to another area (FieldScript.IsSlide, 0.0.184): "Slide"
         public string Prompt = "", Detail = "";
@@ -144,7 +149,7 @@ namespace NocturneAccess.Systems.Navigation
         /// <summary>The way on Shift+End chose here (WayOn, 0.0.118): listed across rooms like a landmark until the player leaves the area.</summary>
         public bool Guide;
 
-        public bool Landmark => Guide || !Warp && !AwayWarp && !Ladder && !Jump && (Kind == PoiKind.Door && (Name.Length > 0 || ToWorld || DoorKind == "exit" || DoorKind == "to exit") || Kind == PoiKind.Place && Name.Length > 0);
+        public bool Landmark => Guide || !Warp && !AwayWarp && !Ladder && !Jump && (Kind == PoiKind.Door && (Name.Length > 0 || ToWorld || DoorKind == "exit" || DoorKind == "to exit") || Kind == PoiKind.Place && Name.Length > 0 && !PlaceExamine);
 
         /// <summary>The way through door pairs or warps to a point not yet known as a landmark (decided after "to exit", 0.0.91).</summary>
         internal List<Warp> HeldLegs;
@@ -526,6 +531,15 @@ namespace NocturneAccess.Systems.Navigation
                             placeDetail += (placeDetail.Length > 0 ? ", " : "") + "to " + to;
                     }
                 }
+                // A named spot whose script only asks to examine it (0.0.254; Francesco, 8 Dec 2026: Shinjuku Medical Center's Vending
+                // Machine, place pad BASYO15_L0017 on event volume 02eve_08, "Examine: The vending machine isn't working", was listed
+                // under Rooms): an action, not a room, and no landmark.
+                bool placeExamine = false;
+                if (kind == PoiKind.Place && !world && !Labyrinth(gb.fieldID) && EventName.IsMatch(name))
+                {
+                    ScriptVerdict v = FieldScript.Classify(gb.areaID, name);
+                    placeExamine = v.Outcome == ScriptOutcome.Action && v.Prompt == Poi.ExaminePrompt;
+                }
                 if (kind == PoiKind.Event && !world)
                 {
                     if (!FieldScript.VolumeOn(gb.fieldID, gb.areaID, name))
@@ -647,6 +661,7 @@ namespace NocturneAccess.Systems.Navigation
                     Name = kind == PoiKind.Door || kind == PoiKind.Place ? placeName : kind == PoiKind.Event ? ExploredDoors.PromptOf(gb.fieldID, gb.areaID, name) : "",
                     Soul = soul,
                     Demon = demon,
+                    PlaceExamine = placeExamine,
                     X = p.x,
                     Y = p.y,
                     Z = p.z,
@@ -1057,7 +1072,7 @@ namespace NocturneAccess.Systems.Navigation
                 case PoiKind.Person:
                     return q.Demon ? PoiCategory.Demons : PoiCategory.Souls;
                 case PoiKind.Place:
-                    return PoiCategory.Rooms;
+                    return q.PlaceExamine ? PoiCategory.Actions : GameExitName(q.Name) ? PoiCategory.Exits : PoiCategory.Rooms;
                 case PoiKind.Event:
                     return q.DoorEvent ? PoiCategory.Doors : q.Action ? PoiCategory.Actions : PoiCategory.Events;
             }
@@ -1072,12 +1087,20 @@ namespace NocturneAccess.Systems.Navigation
             if (q.World)
                 return PoiCategory.Doors;
             string kind = q.Name.Length == 0 ? q.DoorKind : DoorTable.KindOf(gb.fieldID, gb.areaID, q.ResName);
-            if (kind == "exit")
+            if (kind == "exit" || GameExitName(q.Name))
                 return PoiCategory.Exits;
             if (kind == "room" || (q.Name.Length > 0 && kind != "passage"))
                 return PoiCategory.Rooms;
             return PoiCategory.Doors;
         }
+
+        /// <summary>
+        /// The game names this spot an exit on its place pad: "Exit" (BASYO11_L0009 and in most fields), "Ginza Exit", "Underpass:
+        /// Waseda Exit" (0.0.254; Francesco, 8 Dec 2026: Shinjuku Medical Center area 1's "Exit door" 01d_04, the way out after
+        /// Forneus, leads to the lobby, area 19, so the door table calls it a passage, and it was listed under Rooms).
+        /// </summary>
+        private static bool GameExitName(string name) =>
+            name.Length > 0 && (name.Equals("Exit", StringComparison.OrdinalIgnoreCase) || name.EndsWith(" Exit", StringComparison.OrdinalIgnoreCase));
 
         /// <summary>
         /// Whether a point shows under a filter: its own category only, every point under All. 0.0.218 also listed named-room doors
