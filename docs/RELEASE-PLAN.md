@@ -287,3 +287,7 @@ To test in a short session before release, or to list as "not yet tested" in the
 - Bundle the NVDA controller client, or keep it a separate download.
 - Version number of the first release (1.0.0 proposed).
 - Which guide chapters must be written before the release.
+
+## 7. Release 1.0.0: packaged (8 Dec 2026, night)
+
+Francesco's choices: option B (full zip, NVDA client and Prism bundled) plus option A (mod-only zip), version 1.0.0. Built locally with `tools/package-release.sh`, not published; details in `docs/HANDOFF.md` (8 Dec, night). Next: his clean-install test on another PC (9 Dec), fixes if any, then publishing on his word: GitHub release `v1.0.0` with both zips and the `.sha256`, the README status line, website pages 19 and 13.
