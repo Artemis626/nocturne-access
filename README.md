@@ -48,18 +48,47 @@ A few short parts of the game depend on reacting to what is on screen faster tha
 
 Keys: `docs/KEYS.md`. Project state and roadmap: `docs/HANDOFF.md`.
 
+## Installing
+
+Each release has two zips:
+
+- **`NocturneAccess-<version>-full.zip`:** everything in one download. It holds MelonLoader 0.6.1, the mod, NVDA's controller client and Prism (for other screen readers), all unmodified, and their licences. Use this one the first time.
+- **`NocturneAccess-<version>-mod-only.zip`:** only the mod, for updates or if you already have MelonLoader 0.6.1 and the speech files.
+
+### With the full zip
+
+1. **Before you start:**
+   - Install the game from Steam. The free Chronicle Pack DLC is recommended (see "Game modes").
+   - Install the **.NET 6 Desktop Runtime, x64**, from Microsoft: https://dotnet.microsoft.com/download/dotnet/6.0 (under ".NET Desktop Runtime", the Windows x64 installer). MelonLoader needs it.
+2. **Unblock the zip.** Windows marks downloaded files, and this can stop MelonLoader loading them. Right-click the zip, choose Properties, tick "Unblock" if it is there, then OK.
+3. **Open the game folder:** in Steam, right-click the game in your library, then Manage, then Browse local files. It is usually `steamapps\common\smt3hd`.
+4. **Extract the zip into that folder**, so that `version.dll` sits beside `smt3hd.exe`. Answer yes if Windows asks to replace files.
+5. **Hide the MelonLoader console:** in Steam, open the game's Properties, and under Launch Options type `--melonloader.hideconsole`. Otherwise NVDA can read the console's text.
+6. **Start the game.** The first start is much slower than usual and silent: MelonLoader prepares the game's files, and it needs an internet connection to download its tools. Then you hear "Nocturne Access loaded". Later starts are quick.
+7. **Start a new game:** the tutorial is offered in the opening.
+
+The mod writes its settings to `UserData\NocturneAccess.cfg` and its own files to `UserData\NocturneAccess` in the game folder.
+
+### With the mod-only zip
+
+You need the game, the .NET 6 Desktop Runtime (x64), MelonLoader 0.6.1 from its official releases only (https://github.com/LavaGang/MelonLoader/releases/tag/v0.6.1; the mod is built and tested against this version), and the speech file below. Extract the zip into the game folder: it puts `NocturneAccess.dll` in `Mods`, and the documents in a `Nocturne Access` folder. To update, extract the new mod-only zip over the old one; your settings and explored doors are kept.
+
+### Removing the mod
+
+Delete `version.dll` from the game folder: the game then starts without MelonLoader and without the mod. To remove everything, also delete the `MelonLoader`, `Mods`, `Plugins`, `UserLibs`, `UserData` and `Nocturne Access` folders, `dobby.dll`, `nvdaControllerClient.dll` and `prism.dll` (only if no other mod uses them).
+
 ## Requirements
 
 - Shin Megami Tensei III Nocturne HD Remaster, Steam version.
-- MelonLoader 0.6.1, from the official releases only: https://github.com/LavaGang/MelonLoader/releases
 - .NET 6 Desktop Runtime (x64).
-- NVDA, with the 64-bit NVDA controller client DLL (see below).
+- MelonLoader 0.6.1 (in the full zip).
+- NVDA with its 64-bit controller client (in the full zip), or another screen reader through Prism (in the full zip, untested).
 
 ### Screen reader support
 
-The mod is aimed primarily at **NVDA**, and it has been fully tested with NVDA only. It speaks by calling NV Access's 64-bit controller client, `nvdaControllerClient.dll`, directly, which is lean, fast and reliable. NVDA users need only the steps below.
+The mod is aimed primarily at **NVDA**, and it has been fully tested with NVDA only. It speaks by calling NV Access's 64-bit controller client, `nvdaControllerClient.dll`, directly, which is lean, fast and reliable.
 
-The controller client is not included with this mod. It is a small file from NV Access, and many players of accessibility mods already have a copy from another mod: if you do, copy that one (the 64-bit copy). Otherwise download it once from NV Access's own website, which works well with a screen reader:
+The full zip includes the controller client. With the mod-only zip, get it yourself: many players of accessibility mods already have a copy from another mod (use the 64-bit copy). Otherwise download it once from NV Access's own website, which works well with a screen reader:
 
 1. Open NV Access's official release page: https://download.nvaccess.org/releases/stable/
 2. Download the file whose name ends in `_controllerClient.zip`, for example `nvda_2025.3_controllerClient.zip`.
@@ -69,6 +98,8 @@ The controller client is not included with this mod. It is a small file from NV 
 #### Other screen readers and Windows voices (optional, untested)
 
 Other screen readers (JAWS, Narrator, ZDSR and others) can work through **Prism**, a free speech library by Ethin Probst (MPL-2.0 licence). This support is new and **has not been tested** with any reader other than NVDA: reports are welcome as GitHub issues. When no screen reader is running, Prism speaks with a Windows voice instead.
+
+The full zip includes `prism.dll`. With the mod-only zip, get it yourself:
 
 1. Open Prism's release page: https://github.com/ethindp/prism/releases
 2. Download `prism-windows-x64.zip` from the latest release.

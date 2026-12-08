@@ -2,7 +2,7 @@
 
 **Spoiler warning:** this document names places, bosses and events of the game that some players may consider spoilers.
 
-Draft, started 26 Nov 2026. Written with AI help, to be reviewed by Francesco before the public release. Only the settings chapter is written so far; the other chapters list what they will cover.
+Draft, started 26 Nov 2026. Written with AI help, to be reviewed by Francesco. Chapters 1 (installing), 9 (settings) and 11 (logs) are written; the others list what they will cover.
 
 ## About this guide
 
@@ -12,7 +12,30 @@ Draft, started 26 Nov 2026. Written with AI help, to be reviewed by Francesco be
 
 ## 1. Installing
 
-To write: what to download (the game, MelonLoader 0.6.1, the .NET 6 Desktop Runtime, the NVDA controller client), where each file goes, the launch option that hides the MelonLoader console, and how to check it works: "Nocturne Access loaded" at start. Recommended mode: Chronicle. Taken from the README's Requirements, written as steps.
+### What you need
+
+- The game, Steam version. The free Chronicle Pack DLC is recommended: the mod was played through in Chronicle mode.
+- The .NET 6 Desktop Runtime, x64, from Microsoft: https://dotnet.microsoft.com/download/dotnet/6.0
+- The release's full zip, `NocturneAccess-<version>-full.zip`. It holds MelonLoader 0.6.1, the mod and the speech files.
+
+### Steps
+
+1. Install the .NET 6 Desktop Runtime if you have not already.
+2. Right-click the zip, choose Properties, tick "Unblock" if it is there, then OK.
+3. In Steam, right-click the game, then Manage, then Browse local files. This opens the game folder, usually `steamapps\common\smt3hd`.
+4. Extract the zip into that folder. `version.dll` must end up beside `smt3hd.exe`. Answer yes if Windows asks to replace files.
+5. In Steam, open the game's Properties and type `--melonloader.hideconsole` under Launch Options.
+6. Start the game and wait. The first start is slow and silent while MelonLoader prepares the game's files, and it needs the internet. Then you hear "Nocturne Access loaded".
+
+### If you hear nothing
+
+- Wait a few minutes more on the first start.
+- Check that NVDA is running.
+- Check the log, `MelonLoader\Latest.log` in the game folder (chapter 11).
+
+### Updating
+
+Extract the new mod-only zip, `NocturneAccess-<version>-mod-only.zip`, into the game folder. Your settings and explored doors are kept.
 
 ## 2. First steps
 
