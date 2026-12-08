@@ -155,6 +155,22 @@ A player's guide is being written: `docs/USER-GUIDE.md`.
 
 The dump keys work at every level.
 
+## Planned
+
+What the project owner plans for after the first release (8 Dec 2026). None of it has a date.
+
+1. **Cutscene descriptions.** A written description of each cutscene, spoken while it plays.
+2. **Navigation by audio beacons.** 3D spatial sound that leads you to a point, as an alternative to auto-walk.
+3. **Controller support.** Not yet known whether this is feasible.
+4. **Help beyond blind accessibility.** Support for players with other needs, such as players with no sight issues but with limited movement or missing limbs. Partly done already: the "Speak only mod keys" setting (Speech).
+
+### Not planned
+
+These will not be done, now or later. Each would take a great deal of work for a small part of the game, and the mod already deals with both (see "Content changed or skipped for accessibility"):
+
+- an accessible version of the Puzzle Boy minigame in Asakusa;
+- an accessible version of the Third Kalpa chase (Raidou's, or Dante's in Maniax mode).
+
 ## Building
 
 1. Install the .NET 6 SDK or later.

@@ -133,6 +133,10 @@ says so. The study further down (format, packaging, checks) is the background fo
 
 ### Step 5: Francesco's rundown of future work
 
+**Done (8 Dec 2026): README section "Planned"**, his list in his order: (1) cutscene descriptions, (2) audio beacon navigation with 3D spatial sound, (3) controller support, feasibility unclear, (4) help beyond blind accessibility (motor impairments, missing limbs; partly done by "Speak only mod keys"). "Not planned", now or ever: the Puzzle Boy minigame and the Third Kalpa chase (much work for a small part of the game; both already handled: the Geis gift, `ChaseOff`). Other screen readers: Prism already chosen and built as the secondary backend (0.0.224, `Backend` in the cfg), not on the list. Left off his list (still recorded in the plans): the self-installing batch file and self-updating, custom waypoints, key help pages for the remaining screens.
+
+Study notes (4 Dec):
+
 - His own list of what must be implemented after the release, so it is public and on record. Items he named: **cutscene
   descriptions** (his own text per cutscene, the mod gives the event ids), **controller support** (mod actions on a held
   button), **audio beacons** as an alternative to auto-walking.
