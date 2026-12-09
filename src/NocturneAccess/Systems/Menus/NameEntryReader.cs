@@ -102,7 +102,9 @@ namespace NocturneAccess.Systems.Menus
             + "Q and E switch between letters, accented letters and symbols. "
             + "Right of the grid are four buttons: cursor forward, cursor back, delete and done. "
             + "Type the family name first, then use cursor forward to move on to the first name. "
-            + "Once both are filled in, a third row opens for the nickname, and H finishes. F1 says this again.";
+            + "H finishes; for the main character, a third row then opens for a nickname. "
+            + "Other characters come with names already filled in: accept them as they are or change them the same way; they have no nickname. "
+            + "F1 says this again.";
 
         private static bool _helpSaid;
 
