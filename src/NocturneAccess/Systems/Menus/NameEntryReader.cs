@@ -194,6 +194,8 @@ namespace NocturneAccess.Systems.Menus
             _cursorAnnounced = false;
             _button = -1;
             _mode = -1;
+            _inputPos = int.MinValue;
+            _inputField = "";
             _confirmPending = false;
             _confirmSpoken = false;
             Log.Detail($"{Tag} Opened.");
@@ -233,6 +235,7 @@ namespace NocturneAccess.Systems.Menus
                 {
                     _lastLetterPoll = now;
                     PollLetters(now);
+                    PollInputCursor(now);
                     PollMode(now);
                     bool confirmVisible = UiUtil.IsVisible(_confirmTitle);
                     if (confirmVisible && !_confirmWasVisible && !_confirmPending && !_confirmSpoken)
@@ -317,6 +320,73 @@ namespace NocturneAccess.Systems.Menus
         /// </summary>
         private static readonly string[] ButtonWords = { "Cursor forward button", "Cursor back button", "Delete button", "Done button" };
 
+        // The name's own cursor (1.0.2; a tester could type the family name but not find the given name).
+        // Nme_Draw_EFGIS.GBWK.InputPos (sbyte, +0x60) is incremented and decremented by Nme_Update.nmeMoveInputCursor and
+        // offset by a field length in nmeGetInputCharPos: read here as a letter position across the whole name, family
+        // 0 to 9, given 10 to 19 (the typed-letter components nameinput_letter01..10 and 11..20), so far a reading to check
+        // in game ([Name] Input cursor lines log the raw values with EntryType and InputNums).
+        private const int FieldLength = 10;
+        private static int _inputPos = int.MinValue;
+        private static string _inputField = "";
+        private static long _lastLetterChangeMs = -10000;
+
+        private static void PollInputCursor(long now)
+        {
+            Il2Cppname_H.nmeData_t gb = Nme_Draw_EFGIS.GBWK;
+            if (gb == null || gb.CfmFlag != 0)
+                return;
+            int pos = gb.InputPos;
+            if (pos == _inputPos)
+                return;
+            bool first = _inputPos == int.MinValue;
+            _inputPos = pos;
+            string field;
+            int n;
+            if (gb.EntryType != 1)
+            {
+                field = "nick"; n = pos + 1;   // a nickname-only entry (to check)
+            }
+            else if (pos < FieldLength)
+            {
+                field = "family"; n = pos + 1;
+            }
+            else if (pos < 2 * FieldLength)
+            {
+                field = "given"; n = pos - FieldLength + 1;
+            }
+            else
+            {
+                field = "nick"; n = pos - 2 * FieldLength + 1;
+            }
+            if (Log.Detailed)
+            {
+                var nums = gb.InputNums;
+                string numText = nums == null ? "-" : string.Join(",", Enumerable.Range(0, nums.Length).Select(i => nums[i].ToString()));
+                Log.Detail($"{Tag} Input cursor {pos}: EntryType {gb.EntryType}, EntryMode {gb.EntryMode}, InputNums {numText} -> {field} {n}.");
+            }
+            bool fieldChanged = field != _inputField;
+            _inputField = field;
+            if (first || now - _openedAt < OpeningQuietMs)
+                return;
+            bool justTyped = now - _lastLetterChangeMs < 400;
+            if (justTyped && !fieldChanged)
+                return;   // the letter echo already said it; the cursor simply moved on
+            string label = field == "family" ? LabelText("nameinput/namefull/stretch/stretch_sur/TextTM").TrimEnd(':')
+                         : field == "given" ? LabelText("nameinput/namefull/stretch/stretch_name/TextTM").TrimEnd(':')
+                         : "";
+            if (label.Length == 0)
+                label = field == "family" ? "Family" : field == "given" ? "Given" : "Nickname";
+            string at = LetterAt(field, n);
+            string where = $"letter {n}, {(at.Length > 0 ? TextUtil.SpeakableCharacter(at) : "empty")}";
+            Say(fieldChanged ? $"{label} name, {where}" : where, interrupt: !justTyped);
+        }
+
+        private static string LetterAt(string field, int index)
+        {
+            Letter l = Inputs.Values.FirstOrDefault(x => x.Field == field && x.Index == index && UiUtil.IsVisible(x.Component));
+            return l == null ? "" : TextUtil.Clean(l.Component.text);
+        }
+
         private static void PollButtons()
         {
             int button = -1;
@@ -356,6 +426,7 @@ namespace NocturneAccess.Systems.Menus
                     continue;
                 string old = l.Last;
                 l.Last = text;
+                _lastLetterChangeMs = now;
                 if (quiet)
                     continue;
                 if (text.Length > 0)
