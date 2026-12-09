@@ -8,7 +8,7 @@ Playable from start to finish. It speaks the game's own text through NVDA: nothi
 
 **The whole game has been completed with the mod.** On 4 December 2026 the full playthrough, in Chronicle mode and in long sessions with eyes completely closed, ended with the final bosses beaten and the game's New Cycle save for New Game+. It covered the main story from the opening to the ending, the optional Labyrinth of Amala in full, and side content along the way. Every new area brought something the mod had not met before, and each was fixed as it came up.
 
-The source code is public. A packaged, easy-to-download release is being prepared and is not out yet.
+**Version 1.0.0 is out (9 December 2026):** download it from the releases page, https://github.com/Artemis626/nocturne-access/releases/latest , and follow "Installing" below. It was tested on a clean install on a second, low-performance computer before release. The source code is public.
 
 Bugs, questions and suggestions are welcome as GitHub issues: https://github.com/Artemis626/nocturne-access/issues
 
