@@ -21,6 +21,15 @@ Bugs, questions and suggestions are welcome as GitHub issues: https://github.com
 - **Magatama:** every Magatama can be collected with the mod; one of them is given by the mod in place of an inaccessible minigame (see "Content changed or skipped for accessibility" below).
 - **Tutorial:** an optional, interactive tutorial in the opening of a new game teaches the mod's keys; elsewhere a spoken summary of it can be played from the settings (see "Tutorial" below).
 
+### Voice acting
+
+The mod speaks every line of dialogue, voiced or not. It does not stop speaking when a line is voiced, and as far as we can tell it can't be made to. The game fully voices only some scenes and characters, voices other lines only in part (a few words, a greeting), and leaves the rest silent. Even when a voice clip is playing, nothing in the game tells a fully voiced line from a partly voiced one. Automatic muting would therefore cut text the voice never says.
+
+Two ways to handle it:
+
+- **Interrupt your screen reader** when a line is voiced: a quick key press stops the speech (with NVDA, for example, Caps Lock or Control). The developer played the whole game this way.
+- **Turn the voices off:** Config, AUDIO tab, VOICE VOLUME at its lowest. The original PlayStation 2 release had no voice acting at all, so this is still the game as it was first designed.
+
 ### Design principles
 
 - **The game stays as vanilla as possible.** The mod makes up for what a blind player cannot see. It does not make up for what every player finds hard: an obscure quest or an unintuitive chain of events is the same puzzle with or without the mod, so the mod leaves it to the player. Example: the Labyrinth's Star Key, found only through a chain of conversations across several places.
