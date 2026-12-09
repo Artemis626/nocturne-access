@@ -86,6 +86,25 @@ namespace NocturneAccess.Systems.Menus
         /// <summary>The confirmation summary is written but not spoken yet: its Yes/No waits behind it.</summary>
         internal static bool ConfirmDue => _confirmPending && Clock.ElapsedMilliseconds - _confirmAt < SpeechOrder.MaxHoldMs;
 
+        /// <summary>The name entry screen is open (F1 says <see cref="Help"/> first).</summary>
+        internal static bool IsOpen => _open;
+
+        /// <summary>
+        /// How the screen works (1.0.1; a tester found it very hard to use; Francesco asked for a short spoken help, 9 Dec 2026).
+        /// Mod words, drafts for Francesco. The keys, read offline in Nme_Update: nmeUpdateInputCursor reads
+        /// cmpChkCommonInput(0xF3): bit 0x1 (confirm) calls nmeGetInputChar, bit 0x2 (cancel, C) nmeBackSpace, the directions
+        /// move the grid cursor or, at its edge, onto the buttons (nmeUpdateMoveEtcMode); nmeUpdate1st and nmeUpdateInputMode
+        /// switch the character set on cmpChkPadPressL1R1 (Q and E on the keyboard, as the side steps); H is the button guide's
+        /// "Done". Said once per run on the first name screen, after its first letter, and by F1.
+        /// </summary>
+        internal const string Help =
+            "Name entry help. W, A, S, D move over a grid of letters. Enter types the letter under the cursor, C deletes the last letter. "
+            + "Q and E switch between letters, accented letters and symbols. "
+            + "Right of the grid are four buttons: cursor forward and cursor back move along the name, then delete and done. "
+            + "H finishes the name. F1 says this again.";
+
+        private static bool _helpSaid;
+
         internal static void Install()
         {
             if (!Config.MenusEnabled.Value)
@@ -266,6 +285,12 @@ namespace NocturneAccess.Systems.Menus
             string letter = TextUtil.SpeakableCharacter(_cursorText);
             string prefilled = first ? PrefilledName() : "";
             Say(prefilled.Length > 0 ? $"{prefilled}. {letter}" : letter, interrupt: !first);
+            if (first && !_helpSaid)
+            {
+                _helpSaid = true;   // once per run; any key cuts it, F1 says it again
+                Log.Detail($"{Tag} Help said.");
+                SpeechManager.Say(Help, interrupt: false, force: true);
+            }
         }
 
         /// <summary>

@@ -33,6 +33,8 @@ namespace NocturneAccess.Systems.Menus
                 string game = GameKeys();
                 string mod = ModKeys();
                 string text = game.Length > 0 ? $"Game keys: {game} Mod keys: {mod}" : $"Mod keys: {mod}";
+                if (NameEntryReader.IsOpen)
+                    text = NameEntryReader.Help + " " + text;   // the name screen's own help first (1.0.1)
                 Log.Detail($"{Tag} {text}");
                 SpeechManager.Say(text, interrupt: true, force: true);
             }
@@ -47,11 +49,24 @@ namespace NocturneAccess.Systems.Menus
         {
             // set path -> (keys, action)
             var sets = new SortedDictionary<string, (List<string> Keys, string Action)>(StringComparer.Ordinal);
+            string tabLeft = "", tabRight = "";
             foreach (TMP_Text t in Resources.FindObjectsOfTypeAll<TMP_Text>())
             {
                 if (t == null || !UiUtil.IsVisible(t))
                     continue;
                 string path = UiUtil.PathOf(t.transform);
+                // The Config screen draws its tab keys beside the tabs, not in the button guide (1.0.1, a tester's report):
+                // configUI_steam(Clone)/tab/L_button/Image_L/Text1TM "Q" and R_button/Image_R/Text1TM "E".
+                if (path.EndsWith("/tab/L_button/Image_L/Text1TM", StringComparison.Ordinal))
+                {
+                    tabLeft = TextUtil.Clean(t.text).Trim();
+                    continue;
+                }
+                if (path.EndsWith("/tab/R_button/Image_R/Text1TM", StringComparison.Ordinal))
+                {
+                    tabRight = TextUtil.Clean(t.text).Trim();
+                    continue;
+                }
                 int at = path.IndexOf(GuideMark, StringComparison.Ordinal);
                 if (at < 0)
                     continue;
@@ -70,6 +85,8 @@ namespace NocturneAccess.Systems.Menus
                 sets[set] = entry;
             }
             var parts = new List<string>();
+            if (tabLeft.Length > 0 && tabRight.Length > 0)
+                parts.Add($"{tabLeft}, {tabRight}: previous or next tab.");   // mod words: the game draws only the keys
             foreach (var s in sets.Values)
             {
                 if (s.Action.Length == 0)
