@@ -323,8 +323,8 @@ namespace NocturneAccess.Systems.Menus
         // The name's own cursor (1.0.2; a tester could type the family name but not find the given name).
         // Nme_Draw_EFGIS.GBWK.InputPos (sbyte, +0x60) is incremented and decremented by Nme_Update.nmeMoveInputCursor and
         // offset by a field length in nmeGetInputCharPos: read here as a letter position across the whole name, family
-        // 0 to 9, given 10 to 19 (the typed-letter components nameinput_letter01..10 and 11..20), so far a reading to check
-        // in game ([Name] Input cursor lines log the raw values with EntryType and InputNums).
+        // 0 to 9, given 10 to 19 (the typed-letter components nameinput_letter01..10 and 11..20), confirmed in game 9 Dec 2026 (EntryType 0 for the names pass, 2 for the nickname row;
+        // InputNums holds the letter count of each field; [Name] Input cursor lines log the raw values).
         private const int FieldLength = 10;
         private static int _inputPos = int.MinValue;
         private static string _inputField = "";
@@ -342,9 +342,9 @@ namespace NocturneAccess.Systems.Menus
             _inputPos = pos;
             string field;
             int n;
-            if (gb.EntryType != 1)
+            if (gb.EntryType == 2)
             {
-                field = "nick"; n = pos + 1;   // a nickname-only entry (to check)
+                field = "nick"; n = pos + 1;   // the nickname pass (log 9 Dec 21:05: EntryType 2; the names pass is 0)
             }
             else if (pos < FieldLength)
             {
@@ -364,8 +364,11 @@ namespace NocturneAccess.Systems.Menus
                 string numText = nums == null ? "-" : string.Join(",", Enumerable.Range(0, nums.Length).Select(i => nums[i].ToString()));
                 Log.Detail($"{Tag} Input cursor {pos}: EntryType {gb.EntryType}, EntryMode {gb.EntryMode}, InputNums {numText} -> {field} {n}.");
             }
+            bool newPass = field == "nick" && _inputField != "nick" && _inputField.Length > 0;
             bool fieldChanged = field != _inputField;
             _inputField = field;
+            if (newPass)
+                return;   // the nickname row opens with the game's own "Enter a nickname."
             if (first || now - _openedAt < OpeningQuietMs)
                 return;
             bool justTyped = now - _lastLetterChangeMs < 400;
@@ -378,7 +381,7 @@ namespace NocturneAccess.Systems.Menus
                 label = field == "family" ? "Family" : field == "given" ? "Given" : "Nickname";
             string at = LetterAt(field, n);
             string where = $"letter {n}, {(at.Length > 0 ? TextUtil.SpeakableCharacter(at) : "empty")}";
-            Say(fieldChanged ? $"{label} name, {where}" : where, interrupt: !justTyped);
+            Say(fieldChanged ? (field == "nick" ? $"{label}, {where}" : $"{label} name, {where}") : where, interrupt: !justTyped);
         }
 
         private static string LetterAt(string field, int index)
