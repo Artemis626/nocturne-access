@@ -100,8 +100,9 @@ namespace NocturneAccess.Systems.Menus
         internal const string Help =
             "Name entry help. W, A, S, D move over a grid of letters. Enter types the letter under the cursor, C deletes the last letter. "
             + "Q and E switch between letters, accented letters and symbols. "
-            + "Right of the grid are four buttons: cursor forward and cursor back move along the name, then delete and done. "
-            + "H finishes the name. F1 says this again.";
+            + "Right of the grid are four buttons: cursor forward, cursor back, delete and done. "
+            + "Type the family name first, then use cursor forward to move on to the first name. "
+            + "Once both are filled in, a third row opens for the nickname, and H finishes. F1 says this again.";
 
         private static bool _helpSaid;
 
