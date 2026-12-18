@@ -251,7 +251,7 @@ namespace NocturneAccess.Systems.Menus
                 Highlight = "<material=\"TMC19\">",
                 TitlePath = "Canvas_UI/magUI(Clone)/magtitle_window/TextTM",
                 Description = new Regex(@"^Canvas_UI/magUI\(Clone\)/magnote/Text(?<line>\d\d)TM$", RegexOptions.Compiled),
-                NoPosition = true,
+                GamePosition = _ => MagatamaReader.Position(),   // 1.0.3 (Francesco, 18 Dec 2026): "Marogareh, 1 of 25", from the game's cursor
                 LinesAreSentences = true,
             },
             // Yes/No prompts outside dialogue (16:49 session): highlighted option TMC08, other TMC22.

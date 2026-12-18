@@ -22,6 +22,7 @@ namespace NocturneAccess.Systems.Menus
         private const string Tag = "[Magatama]";
         internal const string Line = "Not collected yet.";
         private const long OpenMs = 300;   // the name is drawn every frame while the screen is up
+        private const int Count = 25;     // the game's Magatama, one per place on the screen
 
         private static readonly Stopwatch Clock = Stopwatch.StartNew();
         private static long _drawMs = long.MinValue / 2;
@@ -55,6 +56,27 @@ namespace NocturneAccess.Systems.Menus
             _drawMs = Clock.ElapsedMilliseconds;
         }
 
+        /// <summary>
+        /// The cursor's place on the screen, "7 of 25" (1.0.3, Francesco 18 Dec 2026: collected or not, it helps to move through the
+        /// list). `cmpDrawDH.GBWK.SelectPos` (0-based), which `cmpDrawDH.cmpDrawHeartsRoot` passes to
+        /// `cmpInitDH.cmpGetHeartsFromPos` to get the Magatama it names (read offline, 18 Dec 2026). Null when unknown.
+        /// </summary>
+        internal static (int, int)? Position()
+        {
+            try
+            {
+                var w = cmpDrawDH.GBWK;
+                if (w == null)
+                    return null;
+                int pos = w.SelectPos;
+                return pos >= 0 && pos < Count ? (pos + 1, Count) : ((int, int)?)null;
+            }
+            catch
+            {
+                return null;
+            }
+        }
+
         internal static void Tick()
         {
             try
@@ -69,12 +91,14 @@ namespace NocturneAccess.Systems.Menus
                     return;
                 _id = id;
                 bool owned = cmpInitDH.cmpChkHaveHearts((sbyte)id) != 0;
-                Log.Detail($"{Tag} Cursor on Magatama {id}, {(owned ? "owned" : "not collected")}.");
+                Log.Detail($"{Tag} Cursor on Magatama {id} (place {Position()?.Item1.ToString() ?? "?"}), {(owned ? "owned" : "not collected")}.");
                 if (owned)
                     return;
                 MenuReader.ForgetCurrent("Magatama");   // the Magatama said before this row is said again when the cursor returns
-                SpeechManager.Say(Line, interrupt: true);
-                RepeatBuffer.Record(Line);
+                var place = Position();
+                string text = place.HasValue ? $"Not collected yet, {place.Value.Item1} of {place.Value.Item2}." : Line;
+                SpeechManager.Say(text, interrupt: true);
+                RepeatBuffer.Record(text);
             }
             catch (Exception ex)
             {
