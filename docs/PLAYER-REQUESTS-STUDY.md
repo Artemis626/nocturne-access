@@ -21,6 +21,17 @@ All findings come from read-only, offline reading of the game's data bundles (`t
 
 ## 1. Cutscene narration
 
+### Francesco's decision (18 Dec 2026)
+
+- **Pre-rendered videos only, for now: machine descriptions.** Describing every in-engine scene is unrealistic without sighted
+  help. In-engine scenes would need collective help and a careful build: a description could easily cut a line of dialogue
+  off, or come at the wrong moment. Most games with accessibility features describe only non-interactive cutscenes.
+- **In-engine scenes: not planned for now.** Options B and C below stay on record for a later time with sighted help.
+- **How the videos can be done offline:** each `mNNN` bundle keeps its video in a `.resource` node (`m617`: 9.9 MB) that the
+  bundle reader can copy out unchanged; `TITLE1.mp4` is a plain file; `ffmpeg` is on this PC. Frames sampled from each
+  video, described by Claude, checked by Francesco, then spoken in game by `mviManager.PlayingNo` and `video.time`, in gaps
+  of the video's own voices. The frames stay on this PC; only the words are published.
+
 ### What the scenes are
 
 Two kinds, both in the ordinary data bundles of `smt3hd_Data/StreamingAssets/PC` (data files, not code):
@@ -151,6 +162,10 @@ everything. That output is also what the audio beacon needs (stereo and 3D panni
 A log-only probe: counter, maximum and level as you walk, the battle start, and the reset. One dungeon walk confirms the
 reading before any sound is built.
 
+**Built 18 Dec 2026 (1.0.3 work, untested):** `Capture/EncounterProbe.cs`, lines tagged `[Encounter]` at the Detailed log
+level. Francesco chose to build the probe first, so the heartbeat, the Magatama line and the navigation items can go out in
+one release.
+
 ## 4. Dungeon navigation
 
 You are right that Nocturne's dungeons are confusing by design, and the way on already covers the worst ones. What is left:
@@ -175,7 +190,9 @@ heartbeat's audio output exists.
 
 ## Suggested order
 
-1. Small release: Magatama "Not collected yet", the Unexplored filter, the area summary.
-2. Panic meter: probe, then the heartbeat (with the Unity audio output).
-3. Cutscenes: probe, then the capture step, then descriptions in batches.
+Francesco, 18 Dec 2026: one unified release (1.0.3).
+
+1. Panic meter probe (built 18 Dec), then the heartbeat with the Unity audio output.
+2. In the same release: Magatama "Not collected yet", the Unexplored filter, the area summary.
+3. Cutscenes: machine descriptions of the pre-rendered videos only (decision in section 1).
 4. Audio beacon, on the same audio output.

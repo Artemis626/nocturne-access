@@ -20,7 +20,7 @@ namespace NocturneAccess.Core
     public sealed class ModMain : MelonMod
     {
         internal const string ModName = "Nocturne Access";
-        internal const string ModVersion = "1.0.2";
+        internal const string ModVersion = "1.0.3";
         internal const string ModAuthor = "Francesco";
 
         public override void OnInitializeMelon()
@@ -65,6 +65,7 @@ namespace NocturneAccess.Core
             // faster than the game's transition, with the way on and Home chaining doors; on 0.0.178 to 0.0.181; Capture/FadeWatch.cs kept).
             BlobberMode.Init();
             NavProbe.Install();
+            EncounterProbe.Install();   // 1.0.3 work: the panic meter probe, log only (docs/PLAYER-REQUESTS-STUDY.md)
             Probes.Install();
             Patcher.LogSummary();
 
@@ -107,6 +108,7 @@ namespace NocturneAccess.Core
             ("field state", FieldState.Tick),
             ("first person", FirstPersonView.Tick),
             ("navigation probe", NavProbe.Tick),
+            ("encounter probe", EncounterProbe.Tick),
             ("explored doors", ExploredDoors.Tick),
             ("plane shift", PlaneShift.Tick),
             ("fourth kalpa cues", FourthKalpaCues.Tick),
