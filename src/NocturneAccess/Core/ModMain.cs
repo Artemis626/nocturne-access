@@ -65,7 +65,8 @@ namespace NocturneAccess.Core
             // faster than the game's transition, with the way on and Home chaining doors; on 0.0.178 to 0.0.181; Capture/FadeWatch.cs kept).
             BlobberMode.Init();
             NavProbe.Install();
-            EncounterProbe.Install();   // 1.0.3 work: the panic meter probe, log only (docs/PLAYER-REQUESTS-STUDY.md)
+            EncounterMeter.Install();   // 1.0.3: the panic meter heartbeat (EncounterHeartbeat, off by default)
+            MagatamaReader.Install();   // 1.0.3: "Not collected yet." on Magatama rows not owned
             Probes.Install();
             Patcher.LogSummary();
 
@@ -91,6 +92,7 @@ namespace NocturneAccess.Core
             ("hotkeys", Hotkeys.Update),
             ("dialogue", DialogueReader.Tick),
             ("menus", MenuReader.Tick),
+            ("magatama", MagatamaReader.Tick),
             ("announcements", AnnouncementReader.Tick),
             ("save list", SaveListReader.Tick),
             ("save choice", SaveChoiceReader.Tick),
@@ -108,7 +110,7 @@ namespace NocturneAccess.Core
             ("field state", FieldState.Tick),
             ("first person", FirstPersonView.Tick),
             ("navigation probe", NavProbe.Tick),
-            ("encounter probe", EncounterProbe.Tick),
+            ("encounter meter", EncounterMeter.Tick),
             ("explored doors", ExploredDoors.Tick),
             ("plane shift", PlaneShift.Tick),
             ("fourth kalpa cues", FourthKalpaCues.Tick),

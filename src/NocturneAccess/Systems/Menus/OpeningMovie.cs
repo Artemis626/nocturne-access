@@ -49,6 +49,12 @@ namespace NocturneAccess.Systems.Menus
                 if (title && !_said)
                 {
                     _said = true;   // 0.0.241: once per run (Francesco: said four times; logo videos 23, 18 and movie 13 twice each count as a start)
+                    // 1.0.3 (Francesco, 18 Dec 2026): a setting silences it, off by default.
+                    if (Config.OpeningMovieLineOff.Value)
+                    {
+                        Log.Detail($"{Tag} Line not said (OpeningMovieLineOff).");
+                        return;
+                    }
                     SpeechManager.Say(Line, interrupt: true, force: true);
                     RepeatBuffer.Record(Line);
                 }

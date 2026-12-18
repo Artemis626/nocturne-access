@@ -703,5 +703,17 @@ namespace NocturneAccess.Systems.Menus
         /// list too, and the Summon page was left unsaid (Francesco, 27 Oct 2026, 16:09:54 and 16:09:56).
         /// </summary>
         internal static void PartyActed() => _summonClosed = true;
+
+        /// <summary>
+        /// Forgets the text last said for a menu's current item, so the game's next write of the same text is said again (1.0.3:
+        /// the Magatama screen draws no name on a row not collected, and blank writes never reach the readers, so going back to
+        /// the Magatama said before the empty row would have been taken for an identical rewrite).
+        /// </summary>
+        internal static void ForgetCurrent(string name)
+        {
+            foreach (MenuState state in States)
+                if (state.Spec.Name == name)
+                    state.CurrentText = "";
+        }
     }
 }

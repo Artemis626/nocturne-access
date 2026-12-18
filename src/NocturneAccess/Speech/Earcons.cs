@@ -37,6 +37,19 @@ namespace NocturneAccess.Speech
         /// </summary>
         internal static void ChasePulse() => Play(ref _pulse, MakePulse, "chase pulse");
 
+        private static GCHandle _heart;
+
+        /// <summary>The encounter heartbeat through the earcon queue: used only when Unity's audio is not usable (1.0.3).</summary>
+        internal static void Heartbeat() => Play(ref _heart, () =>
+        {
+            const int rate = 22050;
+            float[] f = Systems.Navigation.EncounterMeter.BeatSamples(rate);
+            var samples = new short[f.Length];
+            for (int i = 0; i < f.Length; i++)
+                samples[i] = (short)(Math.Max(-1f, Math.Min(1f, f[i])) * short.MaxValue);
+            return Wav(samples, rate);
+        }, "encounter heartbeat");
+
         private static GCHandle _pulse;
 
         /// <summary>

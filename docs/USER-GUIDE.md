@@ -104,6 +104,7 @@ Every change is saved at once and takes effect straight away. Blobber mode is al
   - Braille output: every spoken line also goes to your braille display.
   - Say totals with HP and MP: on (default), "HP 38 of 65"; off, only "HP 38". Everywhere the mod says HP or MP: battle lines, F2, F3, F5, party lists, the Fountain, the Stats screen.
   - Speak only mod keys (off by default): for players with limited hand or arm movement who read the screen themselves. On, the screen reader speaks only what answers the mod's keys (points of interest, filters, Home walks and how they end, End directions, the way on, Delete, F1 to F5, the settings window) and the tutorial. Dialogue, menus, battle lines, place banners and the wall and door cues are not spoken. The sounds keep their own settings under Sounds.
+  - Silence the opening movie line (off by default): on, the line said when the opening movie starts ("press Enter to skip the movie, then press Enter again") is not said.
 - **Battle:**
   - Speak HP changes: the damage or healing after each hit or heal ("27 damage").
   - Enemy HP (off by default): on, an enemy picked as a target, each enemy in the F4 list, the HP left after a hit (with "Speak HP left after actions" on) and the battle log (F5) give enemy HP. Off, none of them do, and the rows below apply to allies only. An assist: sighted players see no numbers for enemies, only their animations (the Analyze screen, which shows them, keeps them).
@@ -118,8 +119,10 @@ Every change is saved at once and takes effect straight away. Blobber mode is al
   - Points of interest in map order: off, nearest first (the order then changes as you move).
   - Landmarks reached by leaving the area (experimental, off by default): the Pages list also lists landmarks (named doors and rooms, exits) you can only reach by leaving the area and coming back through other areas, by doors you have walked through ("via 1 other area"); Home walks there door by door. Other points are never listed this way. Routes inside the area ("via 1 door", "via 1 ladder") always work, whatever this setting says.
   - Way on: off, Shift+End only says "Way on is off", and the way-on tone is not played. For players who prefer to find their own way.
+  - Unexplored filter (off by default): Shift+Page Up and Shift+Page Down also offer the filter Unexplored: the doors, rooms and ladders of this area you have not gone through yet in this save file. Not on the world map.
 - **Sounds:**
   - Wall bump sound, door tone, way-on tone, alarm tones (the Amala Temple), camera change tones (a soft swish and a low note when the game switches to a fixed camera, with its own controls; a higher note when the free camera returns), secret area and section exit tones (the Labyrinth), chase pulse (the Labyrinth's chase, when it is on).
+  - Encounter heartbeat (off by default): the panic meter as a sound. While you walk where random battles happen, a soft low heartbeat: slow when the next battle is about halfway, fast when it is near, silent when it is far and where there are no battles. It follows the game's own encounter counter, the one the compass alert shows.
 - **Sound library:** every sound the mod makes, named by what it means: "Wall bump: you walked into a wall", "Door: a door can be gone through from here", "Fixed camera room: entering", "Free camera: back from a fixed camera room", "Way on available in this area", and the rarer ones. Enter plays the sound, even when it is switched off under Sounds.
 - **Tutorial:**
   - Offer the tutorial: on, every new game offers the tutorial before the Conception until you finish it (F7 starts it); off, it is never offered.

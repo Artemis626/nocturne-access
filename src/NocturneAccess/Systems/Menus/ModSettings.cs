@@ -109,7 +109,9 @@ namespace NocturneAccess.Systems.Menus
                 Bool(Config.BrailleOutput),
                 Bool(Config.SpeakTotals),
                 // 0.0.248 (Francesco, 7 Dec 2026): last in Speech; off by default.
-                Bool(Config.SpeakModKeysOnly, "On: only the answers to the mod's keys are spoken, and the tutorial. Off: everything."));
+                Bool(Config.SpeakModKeysOnly, "On: only the answers to the mod's keys are spoken, and the tutorial. Off: everything."),
+                // 1.0.3 (Francesco, 18 Dec 2026): off by default.
+                Bool(Config.OpeningMovieLineOff));
             Cat("Battle",
                 Bool(Config.SpeakHpChanges),
                 // 0.0.243: Enemy HP first; while it is off, the settings below apply to allies only (Francesco, 5 Dec 2026).
@@ -123,7 +125,9 @@ namespace NocturneAccess.Systems.Menus
                 Bool(Config.DoorKinds),
                 Bool(Config.PoiMapOrder),
                 Bool(Config.AreaRoutes, changed: on => { if (!on) AutoWalk.CancelJourney("routes through other areas turned off"); }),
-                Bool(Config.WayOnEnabled, changed: on => { if (!on) WayOn.Forget(); }));
+                Bool(Config.WayOnEnabled, changed: on => { if (!on) WayOn.Forget(); }),
+                // 1.0.3 (Francesco, 18 Dec 2026): off by default.
+                Bool(Config.UnexploredFilter));
             Cat("Sounds",
                 Bool(Config.WallBumpSound),
                 Bool(Config.DoorSound),
@@ -131,7 +135,9 @@ namespace NocturneAccess.Systems.Menus
                 Bool(Config.AlarmSound),
                 Bool(Config.SecretSound),
                 Bool(Config.CameraSound),
-                Bool(Config.ChaseSound));
+                Bool(Config.ChaseSound),
+                // 1.0.3 (Francesco, 18 Dec 2026): off by default.
+                Bool(Config.EncounterHeartbeat));
             // 0.0.234 (Francesco, 4 Dec 2026): every sound the mod makes, by its meaning; Enter plays it, even when switched off above.
             Cat("Sound library",
                 Sound("Wall bump: you walked into a wall", Earcons.Thud),
@@ -143,7 +149,8 @@ namespace NocturneAccess.Systems.Menus
                 Sound("Challenge section left", Earcons.SectionExit),
                 Sound("Alarm on", Earcons.AlarmOn),
                 Sound("Alarm off", Earcons.AlarmOff),
-                Sound("Chase: the pursuer is near", Earcons.ChasePulse));
+                Sound("Chase: the pursuer is near", Earcons.ChasePulse),
+                Sound("Encounter heartbeat: a random battle is getting near", EncounterMeter.Beat));
             // 0.0.234: the tutorial before the Conception (docs/TUTORIAL-PLAN.md).
             Cat("Tutorial",
                 Bool(Config.TutorialOffer, changed: Tutorial.OfferChanged),

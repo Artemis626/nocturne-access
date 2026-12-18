@@ -14,7 +14,7 @@ namespace NocturneAccess.Systems.Navigation
     internal enum PoiKind { Door, Person, ItemBox, Place, Event }
 
     /// <summary>The Page Up list's filters (Shift+Page Up / Page Down, Francesco 4 Oct 2026), in their order; All first.</summary>
-    internal enum PoiCategory { All, Doors, Rooms, Exits, Warps, Ladders, Souls, Demons, ItemBoxes, Actions, Events }
+    internal enum PoiCategory { All, Doors, Rooms, Exits, Warps, Ladders, Souls, Demons, ItemBoxes, Actions, Events, Unexplored }
 
     internal sealed class Poi
     {
@@ -1106,9 +1106,25 @@ namespace NocturneAccess.Systems.Navigation
         /// Whether a point shows under a filter: its own category only, every point under All. 0.0.218 also listed named-room doors
         /// under Doors; Francesco, 7 Dec 2026 (0.0.251): Doors and Rooms stay apart, only All holds both.
         /// </summary>
-        internal static bool InFilter(Poi q, PoiCategory f) => f == PoiCategory.All || q.Category == f;
+        internal static bool InFilter(Poi q, PoiCategory f) => f == PoiCategory.All || (f == PoiCategory.Unexplored ? IsUnexplored(q) : q.Category == f);
 
-        private static readonly string[] CategoryNames = { "All", "Doors", "Rooms", "Exits", "Warps", "Ladders", "Souls", "Demons", "Item boxes", "Actions", "Events" };
+        /// <summary>
+        /// The Unexplored filter (1.0.3; players' request, Francesco 18 Dec 2026: a setting, off by default): the doors, rooms and
+        /// ladders of this area not yet gone through in this save file (ExploredDoors), so "where haven't I been?" is one filter
+        /// away. Not on the world map, whose entrances are used again and again. A point can be under its own filter and this one.
+        /// </summary>
+        private static bool IsUnexplored(Poi q)
+        {
+            if (q.World || (q.Category != PoiCategory.Doors && q.Category != PoiCategory.Rooms && q.Category != PoiCategory.Ladders))
+                return false;
+            fldGlobalWork_t gb = fldGlobal.fldGb;
+            return gb != null && !ExploredDoors.IsExplored(gb.fieldID, gb.areaID, q.ResName);
+        }
+
+        /// <summary>Whether Shift+Page Up / Down offers the Unexplored filter here: its setting is on, and not on the world map.</summary>
+        private static bool UnexploredOffered(fldGlobalWork_t gb) => (Config.UnexploredFilter?.Value ?? false) && !FieldState.WorldMap(gb);
+
+        private static readonly string[] CategoryNames = { "All", "Doors", "Rooms", "Exits", "Warps", "Ladders", "Souls", "Demons", "Item boxes", "Actions", "Events", "Unexplored" };
 
         /// <summary>The filter's name; on the world map the Doors filter is "Entrances" (Francesco, 23 Nov 2026, 0.0.187).</summary>
         private static string FilterName(fldGlobalWork_t gb, PoiCategory c) => c == PoiCategory.Doors && FieldState.WorldMap(gb) ? "Entrances" : CategoryNames[(int)c];
@@ -1496,6 +1512,8 @@ namespace NocturneAccess.Systems.Navigation
             }
             if (step.HasValue && log)
                 Log.Detail($"[Nav:Puzzle] The next step, {step.Value.Volume}, is not among this area's points: the full list stays.");
+            if (_filter == PoiCategory.Unexplored && !UnexploredOffered(gb))
+                _filter = PoiCategory.All;   // the setting was switched off meanwhile
             IEnumerable<Poi> list = all.Where(q => q.InPages && InFilter(q, _filter));
             if (Config.PoiMapOrder?.Value ?? true)
                 list = list.OrderByDescending(q => (int)Math.Floor(q.Z / MapBand)).ThenBy(q => q.X).ThenBy(q => q.Index);
@@ -1570,6 +1588,8 @@ namespace NocturneAccess.Systems.Navigation
             for (int k = 1; k <= count; k++)
             {
                 var c = (PoiCategory)((((int)_filter + step * k) % count + count) % count);
+                if (c == PoiCategory.Unexplored && !UnexploredOffered(gb))
+                    continue;
                 if (c == PoiCategory.All || reachable.Any(q => InFilter(q, c)))
                 {
                     next = c;

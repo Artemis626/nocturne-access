@@ -162,6 +162,8 @@ everything. That output is also what the audio beacon needs (stereo and 3D panni
 A log-only probe: counter, maximum and level as you walk, the battle start, and the reset. One dungeon walk confirms the
 reading before any sound is built.
 
+**Probe verified 18 Dec 2026** (three battles in Shibuya, NG+), then removed; **1.0.3 built** the same day: `EncounterMeter` (setting off by default), with the Magatama line (always on), the Unexplored filter (setting off) and a setting to silence the opening movie line. The area summary waits.
+
 **Built 18 Dec 2026 (1.0.3 work, untested):** `Capture/EncounterProbe.cs`, lines tagged `[Encounter]` at the Detailed log
 level. Francesco chose to build the probe first, so the heartbeat, the Magatama line and the navigation items can go out in
 one release.

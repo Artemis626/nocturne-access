@@ -21,6 +21,9 @@ namespace NocturneAccess.Core
         internal static MelonPreferences_Entry<bool> BrailleOutput { get; private set; }
         internal static MelonPreferences_Entry<bool> SpeakTotals { get; private set; }
         internal static MelonPreferences_Entry<bool> SpeakModKeysOnly { get; private set; }
+        internal static MelonPreferences_Entry<bool> OpeningMovieLineOff { get; private set; }
+        internal static MelonPreferences_Entry<bool> EncounterHeartbeat { get; private set; }
+        internal static MelonPreferences_Entry<bool> UnexploredFilter { get; private set; }
         internal static MelonPreferences_Entry<bool> SpeakEnemyHp { get; private set; }
         internal static MelonPreferences_Entry<bool> BattleLogFull { get; private set; }
         internal static MelonPreferences_Entry<int> DedupeWindowMs { get; private set; }
@@ -127,6 +130,9 @@ namespace NocturneAccess.Core
             // Francesco, 7 Dec 2026: for players with limited hand or arm movement who read the screen themselves (0.0.248).
             SpeakModKeysOnly = speech.CreateEntry("SpeakModKeysOnly", false, "Speak only mod keys",
                 "On: the screen reader speaks only the answers to the mod's keys (points of interest, walks, directions, the way on, status keys, the settings window) and the tutorial; no dialogue, menus, battle lines or wall cues. Sounds keep their own settings.");
+            // 1.0.3 (Francesco, 18 Dec 2026): off by default.
+            OpeningMovieLineOff = speech.CreateEntry("OpeningMovieLineOff", false, "Silence the opening movie line",
+                "On: the line said when the opening movie starts (\"Opening movie, followed by title screen: press Enter to skip the movie, then press Enter again to access the main menu.\") is not said. Off: it is said, once per run.");
 
             MelonPreferences_Category dialogue = MelonPreferences.CreateCategory("NocturneAccess_Dialogue", "Dialogue");
             dialogue.SetFilePath(FilePath, true, false);
@@ -204,6 +210,11 @@ namespace NocturneAccess.Core
                 "The Labyrinth of Amala falling minigame takes no HP from the party for the objects hit (the game takes it at the end, down to 1 HP each). Macca lost to hits is unchanged.");
             PipeAutopilot = navigation.CreateEntry("PipeAutopilot", true, "Falling minigame autopilot",
                 "The mod steers the Labyrinth of Amala's falling minigame (a direction key takes over at once). Read at the start of each fall (0.0.204; it was F4 during the fall).");
+            // 1.0.3 (players' request, Francesco 18 Dec 2026): off by default.
+            EncounterHeartbeat = navigation.CreateEntry("EncounterHeartbeat", false, "Encounter heartbeat",
+                "The panic meter as a sound: while you walk where random battles happen, a soft low heartbeat, slow when the next battle is about halfway, fast when it is near; silent when it is far, and where there are no battles. It follows the game's own encounter counter, the one the compass alert shows.");
+            UnexploredFilter = navigation.CreateEntry("UnexploredFilter", false, "Unexplored filter",
+                "Adds the filter Unexplored to Shift+Page Up and Shift+Page Down: only the doors, rooms and ladders of this area you have not gone through yet (in this save file). Not on the world map.");
             ChaseSound = navigation.CreateEntry("ChaseSound", true, "Chase pulse",
                 "In the Labyrinth's Third Kalpa chase: a soft low pulse while Raidou (or Dante) comes nearer within 30 metres, or is within 12 metres; faster as he closes in. He catches you within 2.5 metres.");
             ChaseOff = navigation.CreateEntry("ChaseOff", true, "Third Kalpa chase off",
