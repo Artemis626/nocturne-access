@@ -128,6 +128,7 @@ namespace NocturneAccess.Systems.Menus
                 if (WayOn.Enabled)
                     Add("way on", "the way on");
                 Add("where am I", "where you are");
+                Add("area summary", "area summary");
                 Add("centre on the square", "centre on the square");
                 Add("blobber mode", "blobber mode on or off");
                 Add("mod settings", "mod settings");

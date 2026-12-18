@@ -123,7 +123,7 @@ The mod works alongside other MelonLoader mods for this game, such as Nocturne G
 
 ## Keys
 
-Press **F1** on any screen to hear its keys: the game's own (from its button guide) and the mod's. The mod's keys are grouped: F1 key help and F2 repeat; F3 party status (in battle and outside), F4 enemies, F5 battle log; F6 centre on the square; Page Up, Page Down, Home, End, Shift+End and Delete for moving around; Shift+F the settings; F7 the tutorial (in the opening of a new game; elsewhere it pauses and resumes the tutorial summary). F8 is free. The full list is in `docs/KEYS.md`.
+Press **F1** on any screen to hear its keys: the game's own (from its button guide) and the mod's. The mod's keys are grouped: F1 key help and F2 repeat; F3 party status (in battle and outside), F4 enemies, F5 battle log; F6 centre on the square; Page Up, Page Down, Home, End, Shift+End and Delete for moving around; Shift+F the settings; F7 the tutorial (in the opening of a new game; elsewhere it pauses and resumes the tutorial summary). F8 sums up the area you are in (how many of its doors you have gone through, its exits, its item boxes and how many are opened, a Terminal). The full list is in `docs/KEYS.md`.
 
 ## Settings
 

@@ -193,6 +193,7 @@ namespace NocturneAccess.Systems.Menus
                 KeyRow(Config.KeyAreaRoutes, "Landmarks reached by leaving the area (experimental)"),
                 KeyRow(Config.KeyModSettings, "Mod settings"),
                 KeyRow(Config.KeyTutorial, "Tutorial"),
+                KeyRow(Config.KeyAreaSummary, "Area summary"),
                 new Item { ResetKeys = true });
 
             var action = AccessTools.Method(typeof(ModSettings), nameof(AfterAction));

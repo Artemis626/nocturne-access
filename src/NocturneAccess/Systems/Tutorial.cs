@@ -175,6 +175,10 @@ namespace NocturneAccess.Systems
 
         private static string K(string name) => Hotkeys.KeyText(name);
 
+        /// <summary>The closing advice of the tutorial and its summary (1.0.3, Francesco, 18 Dec 2026): not a lesson on any feature.</summary>
+        private static string Tour => $"Not every key and setting is in this tutorial: take a tour of the mod's keys with {K("key help")}, "
+            + $"and of its settings with {K("mod settings")}, to find the rest.";
+
         private static void BuildSteps()
         {
             if (Steps.Count > 0)
@@ -423,7 +427,8 @@ namespace NocturneAccess.Systems
                     _state = State.Done;
                     Save();
                     Log.Info($"{Tag} Every step done.");
-                    SpeechManager.Say("That's the end of the tutorial. Enjoy the game.");
+                    // 1.0.3 (Francesco, 18 Dec 2026): a tour of the keys and settings for what the tutorial does not cover.
+                    SpeechManager.Say("That's the end of the tutorial. " + Tour + " Enjoy the game.");
                 }
                 else
                 {
@@ -551,7 +556,7 @@ namespace NocturneAccess.Systems
             "A thud means you walked into a wall. A knock means a door can be gone through from where you stand. Doors you have "
                 + "been through are called explored in the Pages list.",
             $"{K("mod settings")} opens the mod's settings. Its Sound library plays every sound the mod makes, with its meaning. "
-                + $"{K("key help")} says the keys of the screen you are on, in menus and battles too. That's the end of the summary.",
+                + $"{K("key help")} says the keys of the screen you are on, in menus and battles too. " + Tour + " That's the end of the summary.",
         };
 
         // 0.0.240 (Francesco, 5 Dec 2026): F7 never starts the summary by accident; it is started from the settings row (which closes

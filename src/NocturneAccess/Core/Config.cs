@@ -76,6 +76,7 @@ namespace NocturneAccess.Core
         internal static MelonPreferences_Entry<bool> WayOnEnabled { get; private set; }
         internal static MelonPreferences_Entry<bool> TutorialOffer { get; private set; }
         internal static MelonPreferences_Entry<string> KeyTutorial { get; private set; }
+        internal static MelonPreferences_Entry<string> KeyAreaSummary { get; private set; }
         internal static MelonPreferences_Entry<bool> WayOnSound { get; private set; }
         internal static MelonPreferences_Entry<bool> AlarmSound { get; private set; }
         internal static MelonPreferences_Entry<bool> DoorSound { get; private set; }
@@ -287,6 +288,9 @@ namespace NocturneAccess.Core
                 "In a new game, before the Conception, the mod offers a short tutorial of its own keys (F7 starts it). Off: never offered.");
             KeyTutorial = keys.CreateEntry("Tutorial", "F7", "Tutorial key",
                 "While the tutorial runs: repeats the current step; pressed twice quickly, skips it. When the tutorial is offered: starts it.");
+            // 1.0.3 (Francesco, 18 Dec 2026): F8, the last free F key.
+            KeyAreaSummary = keys.CreateEntry("AreaSummary", "F8", "Area summary key",
+                "Sums up the area you are in: how many of its doors you have gone through, its exits, its item boxes and how many are opened, and whether a Terminal is here; on the world map, the entrances.");
 
             MelonPreferences_Category debug = MelonPreferences.CreateCategory("NocturneAccess_Debug", "Debug");
             debug.SetFilePath(FilePath, true, false);
@@ -328,7 +332,7 @@ namespace NocturneAccess.Core
         internal static MelonPreferences_Entry<string>[] KeyEntries() => new[] { KeyRepeat, KeyWhereAmI, KeyBattleVerbosity, KeyBattleStatus,
             KeyBattleEnemies, KeyBattleLog, KeyDumpUi, KeyToggleProbe, KeyNavDump, KeyBattleDump, KeyBlobber, KeyCentre,
             KeyPoiNext, KeyPoiPrevious, KeyPoiFilterNext, KeyPoiFilterPrevious, KeyPoiWalk, KeyPoiGuide, KeyWayOn,
-            KeyAreaRoutes, KeyHelp, KeyModSettings, KeyTutorial };
+            KeyAreaRoutes, KeyHelp, KeyModSettings, KeyTutorial, KeyAreaSummary };
 
         /// <summary>Writes a setting changed in game (F7, F8) to the file; a failure is logged, never thrown.</summary>
         internal static void Save<T>(MelonPreferences_Entry<T> entry)

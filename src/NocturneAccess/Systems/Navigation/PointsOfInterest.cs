@@ -1118,7 +1118,7 @@ namespace NocturneAccess.Systems.Navigation
             if (q.World || (q.Category != PoiCategory.Doors && q.Category != PoiCategory.Rooms && q.Category != PoiCategory.Ladders))
                 return false;
             fldGlobalWork_t gb = fldGlobal.fldGb;
-            return gb != null && !ExploredDoors.IsExplored(gb.fieldID, gb.areaID, q.ResName);
+            return gb != null && !q.Names.Any(n => ExploredDoors.IsExplored(gb.fieldID, gb.areaID, n));   // either volume of a door listed twice
         }
 
         /// <summary>Whether Shift+Page Up / Down offers the Unexplored filter here: its setting is on, and not on the world map.</summary>
@@ -1605,6 +1605,50 @@ namespace NocturneAccess.Systems.Navigation
             }
             Log.Detail($"[Nav:Poi] Filter {next}: {n} of {reachable.Count}.");
             SpeechManager.Say($"{FilterName(gb, next)}, {n}.", interrupt: true);
+        }
+
+        /// <summary>
+        /// F8, the area summary (1.0.3; players' report that dungeons are confusing, Francesco 18 Dec 2026: a key, no setting).
+        /// Counts what the Pages list holds here, whatever the filter: doors (with rooms and ladders) and how many of them you have
+        /// gone through in this save file (as the Unexplored filter counts them), exits, item boxes and how many are opened, and a
+        /// Terminal. On the world map, the entrances. "4 of 7 doors explored. 1 exit. 3 item boxes, 1 opened. Terminal here."
+        /// </summary>
+        internal static void SpeakAreaSummary()
+        {
+            fldGlobalWork_t gb = fldGlobal.fldGb;
+            if (gb == null || !FieldState.IsExploring)
+            {
+                SpeechManager.Say("No area summary here.", interrupt: true);
+                return;
+            }
+            List<Poi> listed = Build(gb).Where(q => q.InPages).ToList();
+            var parts = new List<string>();
+            if (FieldState.WorldMap(gb))
+            {
+                int entrances = listed.Count(q => q.Category == PoiCategory.Doors);
+                parts.Add(entrances == 1 ? "1 entrance" : $"{entrances} entrances");
+            }
+            else
+            {
+                List<Poi> doors = listed.Where(q => !q.World && (q.Category == PoiCategory.Doors || q.Category == PoiCategory.Rooms
+                                                                 || q.Category == PoiCategory.Ladders)).ToList();
+                if (doors.Count > 0)
+                {
+                    int explored = doors.Count(q => !IsUnexplored(q));
+                    parts.Add($"{explored} of {doors.Count} {(doors.Count == 1 ? "door" : "doors")} explored");
+                }
+                int exits = listed.Count(q => q.Category == PoiCategory.Exits);
+                if (exits > 0)
+                    parts.Add(exits == 1 ? "1 exit" : $"{exits} exits");
+                List<Poi> boxes = listed.Where(q => q.Category == PoiCategory.ItemBoxes).ToList();
+                if (boxes.Count > 0)
+                    parts.Add($"{boxes.Count} {(boxes.Count == 1 ? "item box" : "item boxes")}, {boxes.Count(q => q.Empty)} opened");
+                if (listed.Any(q => q.Name.IndexOf("Terminal", StringComparison.OrdinalIgnoreCase) >= 0))
+                    parts.Add("Terminal here");
+            }
+            string text = parts.Count == 0 ? "Nothing listed in this area." : string.Join(". ", parts) + ".";
+            Log.Detail($"[Nav:Poi] Area summary, field {gb.fieldID} area {gb.areaID}: {text}");
+            SpeechManager.Say(text, interrupt: true, force: true);
         }
 
         /// <summary>Selects a point (AutoWalk, the next door of a route through other areas), so End and Home use it.</summary>
