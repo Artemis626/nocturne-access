@@ -1117,6 +1117,10 @@ namespace NocturneAccess.Systems.Navigation
         {
             if (q.World || (q.Category != PoiCategory.Doors && q.Category != PoiCategory.Rooms && q.Category != PoiCategory.Ladders))
                 return false;
+            // Landmarks with a game name (Terminal, shops, the Cathedral, the Fountain, named rooms) are left out: Francesco,
+            // 18 Dec 2026, after the first test (Shibuya's Fountain and Cathedral were in it); doors to other areas stay.
+            if (q.Landmark && q.Name.Length > 0)
+                return false;
             fldGlobalWork_t gb = fldGlobal.fldGb;
             return gb != null && !q.Names.Any(n => ExploredDoors.IsExplored(gb.fieldID, gb.areaID, n));   // either volume of a door listed twice
         }
@@ -1643,13 +1647,20 @@ namespace NocturneAccess.Systems.Navigation
                 List<Poi> boxes = listed.Where(q => q.Category == PoiCategory.ItemBoxes).ToList();
                 if (boxes.Count > 0)
                     parts.Add($"{boxes.Count} {(boxes.Count == 1 ? "item box" : "item boxes")}, {boxes.Count(q => q.Empty)} opened");
-                if (listed.Any(q => q.Name.IndexOf("Terminal", StringComparison.OrdinalIgnoreCase) >= 0))
-                    parts.Add("Terminal here");
+                // The area's facilities by their game names (Francesco, 18 Dec 2026): Terminal, shops, the Cathedral, the Fountain.
+                List<string> here = listed.Where(q => q.Landmark && IsFacility(q.Name)).Select(q => q.Name).Distinct().ToList();
+                if (here.Count > 0)
+                    parts.Add("Here: " + string.Join(", ", here));
             }
             string text = parts.Count == 0 ? "Nothing listed in this area." : string.Join(". ", parts) + ".";
             Log.Detail($"[Nav:Poi] Area summary, field {gb.fieldID} area {gb.areaID}: {text}");
             SpeechManager.Say(text, interrupt: true, force: true);
         }
+
+        private static readonly string[] FacilityWords = { "Terminal", "Shop", "Jewelry", "Cathedral", "Fountain" };
+
+        /// <summary>A place name of a facility the area summary names: Terminal, shops (Junk Shop, Rag's Jewelry), Cathedral, Fountain.</summary>
+        private static bool IsFacility(string name) => name.Length > 0 && FacilityWords.Any(w => name.IndexOf(w, StringComparison.OrdinalIgnoreCase) >= 0);
 
         /// <summary>Selects a point (AutoWalk, the next door of a route through other areas), so End and Home use it.</summary>
         internal static void Select(fldGlobalWork_t gb, Poi poi)

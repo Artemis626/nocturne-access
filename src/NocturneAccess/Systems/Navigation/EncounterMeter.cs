@@ -21,16 +21,20 @@ namespace NocturneAccess.Systems.Navigation
     /// The maximum is taken from the game's own calls (postfix): the mod never calls nbGetEncountMax, which may draw a random
     /// number and change the game's random sequence. The heartbeat plays only while the compass alert is drawn (free movement on a
     /// field with encounters; it stops in battles, menus and scenes) and the player is walking (the count or the distance changed
-    /// lately): level 0 silent, level 1 slow, level 2 fast.
+    /// lately): silent below the alert's first level, then quickening with every step of the count, from one beat in
+    /// 1000 ms at a third of the maximum to one in 300 ms at the maximum, and a little louder (Francesco, 18 Dec 2026: two fixed
+    /// speeds, 1100 and 550 ms, were hard to tell apart; each level lasts only 4 to 7 seconds of walking). Fast beats use a
+    /// shorter lub-dub so they never overlap.
     /// </summary>
     internal static class EncounterMeter
     {
         private const string Tag = "[Encounter]";
         private const long DrawFreshMs = 500;      // the alert draw runs every frame while the compass shows
         private const long WalkingMs = 900;        // the count or the distance changed this recently: walking
-        private const long SlowBeatMs = 1100;      // level 1
-        private const long FastBeatMs = 550;       // level 2
-        private const float Volume = 0.55f;
+        private const double SlowBeatMs = 1000;        // at the alert's first level (a third of the maximum)
+        private const double FastBeatMs = 300;         // at the maximum
+        private const double ShortClipBelowMs = 480;   // faster than this: the short lub-dub
+        private const float QuietVolume = 0.5f, LoudVolume = 0.7f;
         private const int Rate = 22050;
 
         private static readonly Stopwatch Clock = Stopwatch.StartNew();
@@ -42,7 +46,7 @@ namespace NocturneAccess.Systems.Navigation
         private static long _beatMs = long.MinValue / 2;
         private static int _loggedLevel = -1;
         private static bool _failed;
-        private static AudioClip _clip;
+        private static AudioClip _clip, _shortClip;
         private static bool _clipTried;
 
         internal static void Install()
@@ -96,10 +100,12 @@ namespace NocturneAccess.Systems.Navigation
                 if (!Config.EncounterHeartbeat.Value || (level != 1 && level != 2) || now - _movedMs > WalkingMs
                     || !FieldState.IsExploring)
                     return;
-                if (now - _beatMs < (level == 2 ? FastBeatMs : SlowBeatMs))
+                double danger = Math.Clamp((Math.Min(count, _max) / (double)_max - 1.0 / 3) / (2.0 / 3), 0, 1);
+                double interval = SlowBeatMs - (SlowBeatMs - FastBeatMs) * danger;
+                if (now - _beatMs < interval)
                     return;
                 _beatMs = now;
-                Beat();
+                Beat(interval < ShortClipBelowMs, QuietVolume + (LoudVolume - QuietVolume) * (float)danger);
             }
             catch (Exception ex)
             {
@@ -109,14 +115,17 @@ namespace NocturneAccess.Systems.Navigation
         }
 
         /// <summary>One heartbeat: through Unity's audio when it works, else the earcon queue.</summary>
-        internal static void Beat()
+        internal static void Beat() => Beat(false, QuietVolume);
+
+        private static void Beat(bool fast, float volume)
         {
             if (!_clipTried)
             {
                 _clipTried = true;
                 _clip = UnityAudio.MakeClip("NocturneAccess heartbeat", BeatSamples(Rate), Rate);
+                _shortClip = UnityAudio.MakeClip("NocturneAccess heartbeat fast", BeatSamples(Rate, 250, 110), Rate);
             }
-            if (!UnityAudio.PlayOneShot(_clip, Volume))
+            if (!UnityAudio.PlayOneShot(fast && _shortClip != null ? _shortClip : _clip, volume))
                 Earcons.Heartbeat();
         }
 
@@ -124,12 +133,15 @@ namespace NocturneAccess.Systems.Navigation
         /// A soft, low double beat ("lub-dub"), 380 ms: two thumps, the second softer, each a falling low tone with a harmonic an
         /// octave up so small speakers carry it.
         /// </summary>
-        internal static float[] BeatSamples(int rate)
+        internal static float[] BeatSamples(int rate) => BeatSamples(rate, 380, 170);
+
+        /// <summary>The lub-dub in lengthMs, the second thump gapMs after the first (the fast one: 250 and 110).</summary>
+        internal static float[] BeatSamples(int rate, int lengthMs, int gapMs)
         {
-            int n = rate * 380 / 1000;
+            int n = rate * lengthMs / 1000;
             var s = new float[n];
             AddThump(s, rate, 0, 1.0);
-            AddThump(s, rate, rate * 170 / 1000, 0.7);
+            AddThump(s, rate, rate * gapMs / 1000, 0.7);
             return s;
         }
 

@@ -1584,3 +1584,14 @@ Website (9 Dec, night): pages 19 and 13 and post 3 updated for 1.0.2 on his go-a
   - **Tour line** (`Tutorial.Tour`): the tutorial's end ("That's the end of the tutorial. Not every key and setting is in this tutorial: take a tour of the mod's keys with F1, and of its settings with Shift+F, to find the rest. Enjoy the game.") and the summary's last section say it; no lesson on the new features.
   - **To test:** F8 in a dungeon area, after going through a door and back; in a room with item boxes; at a Terminal; on the world map.
 - **Magatama place (Francesco, before testing):** every row says "N of 25" (owned: "Marogareh, 1 of 25" through MenuReader's `GamePosition`; not owned: "Not collected yet, 7 of 25."), from `cmpDrawDH.GBWK.SelectPos` + 1 (0-based assumed; the `[Magatama]` log line gives id and place to check). **To test:** the first row says 1, moving one step changes it by one, the last row says 25.
+
+## 18 Dec 2026, evening: 1.0.3 test (14:48 session) and last changes; 1.0.3 RELEASED
+
+**Verified in the 14:48 session (Francesco, File 18, Shibuya):** no mod error. Heartbeat: Unity audio worked ("[Sound] Unity audio output ready", no fallback), levels matched the game (85 then 171 of 250, battle 7 s later; 46 then 88 of 131, battle 4 s later), blends with the other sounds. Magatama places: SelectPos is 0-based (Marogareh "1 of 25"; empty rows "Not collected yet, 3 of 25"; the cursor jumps 5, 13, 21 matched); an owned row after an empty one is said again. Unexplored filter: works (6 of 8 in Underground Mall B1; the Terminal was missing only because it was explored). F8: works, "very simple to use and direct". Opening movie setting: Francesco tests it after this.
+
+**Changed after the test (Francesco):**
+- **Heartbeat quickens step by step** (`EncounterMeter`): two fixed speeds (1100, 550 ms) were hard to tell apart, each level lasting only 4 to 7 s. Now silent below a third of the maximum, then one beat every 1000 ms falling linearly to 300 ms at the maximum, volume 0.5 to 0.7; below 480 ms a shorter lub-dub (250 ms, second thump at 110 ms) so beats never overlap.
+- **Unexplored filter leaves out named landmarks** (`IsUnexplored`: `q.Landmark && q.Name.Length > 0`): the Terminal, shops, the Cathedral, the Fountain, named rooms; doors to other areas stay (their "Door to X" comes from the destination, not `Name`).
+- **F8 names the area's facilities**: "Here: Terminal, Junk Shop, Cathedral of Shadows, Fountain of Life." (game place names of landmark doors containing Terminal, Shop, Jewelry, Cathedral or Fountain, `PointsOfInterest.IsFacility`), replacing "Terminal here".
+
+Released as 1.0.3 on Francesco's word, without a further test of these three changes.
