@@ -18,7 +18,7 @@ namespace NocturneAccess.Capture
     /// The goal is to learn which of them actually fire for dialogue, choices and menus, and with
     /// which arguments, before any real handler is written (Suikoden handoff §8, step 3).
     ///
-    /// Every name below comes from the proxy assembly or a reference repo; see docs/class-index.md.
+    /// Every name below comes from the proxy assembly or a reference repo.
     /// Methods taking a by-ref struct are deliberately left out (Suikoden handoff §2.6).
     ///
     /// Log line: [Probe:Mes] itfMesManager.SetMessage(GameObject:Canvas/.../x, 0, "text") -> "result"

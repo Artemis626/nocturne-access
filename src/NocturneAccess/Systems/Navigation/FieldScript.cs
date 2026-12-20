@@ -31,7 +31,7 @@ namespace NocturneAccess.Systems.Navigation
     }
 
     /// <summary>
-    /// The field's own event script, read as data (0.0.71, docs/EVENT-PROMPTS-PLAN.md; offline survey of all 35 dungeon
+    /// The field's own event script, read as data (0.0.71; offline survey of all 35 dungeon
     /// fields with tools/unity/simulate.pl: 539 actions, 514 story events, 134 idle with every flag off, none unknown).
     /// - The script: dds3WorldBasic.dds3GetActiveScene().workdata as dds3SceneBasic_t, its pScrFileData, the FlowScript file
     ///   the game starts procedures from (fldEveHit_ScriptStart, dds3SceneBasicStartScript). Layout of scr_H: scrHeader_t

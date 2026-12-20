@@ -20,7 +20,7 @@ namespace NocturneAccess.Systems.Menus
     /// was silent (21:03 session); now it reads like a load slot without the file number: "Art, Level 8, Yoyogi
     /// Park-West Plaza, NORMAL" (the level when the screen shows it).
     ///
-    /// Sources (docs/class-index.md, "Save and load" and the highlight list):
+    /// Sources:
     /// - Trigger: the highlighted slot's texts are rewritten with material TMC01 (16:18 session). Every
     ///   empty slot has the same path (savefile(Clone)/Text_newTM), so the path cannot tell slots apart.
     /// - Identity: the text's nearest parent that is one of slMain._saveUI._fileList (one saveFileUI per

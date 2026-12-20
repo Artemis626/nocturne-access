@@ -151,7 +151,7 @@ namespace NocturneAccess.Systems.Menus
                 Sound("Alarm off", Earcons.AlarmOff),
                 Sound("Chase: the pursuer is near", Earcons.ChasePulse),
                 Sound("Encounter heartbeat: a random battle is getting near", EncounterMeter.Beat));
-            // 0.0.234: the tutorial before the Conception (docs/TUTORIAL-PLAN.md).
+            // 0.0.234: the tutorial before the Conception.
             Cat("Tutorial",
                 Bool(Config.TutorialOffer, changed: Tutorial.OfferChanged),
                 // 0.0.239 (Artemis626, 5 Dec 2026): in the opening the row restarts the interactive tutorial; anywhere else it plays the
@@ -403,7 +403,7 @@ namespace NocturneAccess.Systems.Menus
             return $"{item.Line}, {cat.Row + 1} of {cat.Items.Count}.";
         }
 
-        // ---- Keys category (0.0.213, docs/KEYS-PLAN.md section 4): remapping the mod's keys in the window ----
+        // ---- Keys category (0.0.213): remapping the mod's keys in the window ----
 
         /// <summary>Letters and keys the game binds (docs/KEYS.md "Game keyboard bindings"): never a mod key, except Shift+F for this window.</summary>
         private static readonly HashSet<KeyCode> GameKeys = new HashSet<KeyCode>

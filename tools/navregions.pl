@@ -1,4 +1,4 @@
-# Offline copy of WalkGrid on every level (docs/PATHFINDING.md section 2.2), from a navigation dump: builds the grid with
+# Offline copy of WalkGrid on every level, from a navigation dump: builds the grid with
 # the same rules (Attr 0 and 0x80 floors, up to LAYERS heights per cell merged within 20, walls blocking within 65 of a vertical
 # polygon overlapping 55..180 above a floor, moves between heights within 55, 8 ways, no corner cutting), labels the
 # connected regions and prints them with their size and extent, the region of each point of interest and warp landing,

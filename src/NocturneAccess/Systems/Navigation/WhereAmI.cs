@@ -26,8 +26,8 @@ namespace NocturneAccess.Systems.Navigation
     internal static class WhereAmI
     {
         /// <summary>
-        /// The moon (Kagutsuchi) as the HUD shows it, from dds3GlobalWork.DDS3_GBWK.Moon.Age (0 to 15; read offline,
-        /// docs/class-index.md "Moon phase"): evtMoonProcess2 passes min(Age, 16 - Age) to the HUD, which shows it as "n/8",
+        /// The moon (Kagutsuchi) as the HUD shows it, from dds3GlobalWork.DDS3_GBWK.Moon.Age (0 to 15; read offline):
+        /// evtMoonProcess2 passes min(Age, 16 - Age) to the HUD, which shows it as "n/8",
         /// 4 "HALF", 8 "FULL"; Age 1 to 7 waxing, 9 to 15 waning. Only where the game draws it (fldMain.fldChkVortex, plain
         /// code): not before the Conception. "" otherwise.
         /// </summary>

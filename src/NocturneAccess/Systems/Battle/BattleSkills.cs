@@ -9,7 +9,7 @@ using NocturneAccess.Core;
 namespace NocturneAccess.Systems.Battle
 {
     /// <summary>
-    /// Skill data for the battle reader, from the game's tables (docs/class-index.md "Battle"):
+    /// Skill data for the battle reader, from the game's tables:
     /// - Cost, as the command menu draws it (cmpDrawSkill.cmpSkillNameCostDraw, read offline, 2 Oct 2026):
     ///   datNormalSkill.tbl[id].costtype 0 = no cost shown; 1 = HP: maxhp * cost / 100 + costbase (integer division);
     ///   otherwise MP: cost. Lunge showed "4 HP" for Art (48 max HP), Analyze "2 MP" (recording 09:22, 2 Oct 2026).

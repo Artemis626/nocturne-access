@@ -15,7 +15,7 @@ namespace NocturneAccess.Systems.Navigation
     /// <summary>
     /// First person (V, "Toggle POV") on a first playthrough, held in memory only.
     ///
-    /// What the game does (disassembly of GameAssembly.dll, docs/NAVIGATION-DESIGN.md section 8):
+    /// What the game does (disassembly of GameAssembly.dll):
     /// - fldPlayer.fldPlayerCalc runs fldPlayerCalc_Nml_syukan (first-person movement) instead of fldPlayerCalc_Nml
     ///   when EventBit.evtBitCheck(2800) is true; fldCamera.fldCamMain, calcCamMiwatasi, fldPlayerOn and
     ///   fldPlayerCalcForUnity read the same flag. Flag 2800 IS the first-person state.

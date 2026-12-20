@@ -18,7 +18,7 @@ namespace NocturneAccess.Systems.Navigation
     }
 
     /// <summary>
-    /// Walls and doors around the player, from the game's own data (docs/NAVIGATION-DESIGN.md sections 6 and 9):
+    /// Walls and doors around the player, from the game's own data:
     /// - Walls: vertical collision polygons (|normal.y| &lt; 0.2) whose height span covers the player's chest
     ///   (game Y points down; floors at 0, walls 0 to -400). Each is reduced to its segment in X and Z.
     ///   NPC and item-box boxes (Attr 0x80, 100 x 100 around people and boxes) are not walls: in 0.0.16 they made the

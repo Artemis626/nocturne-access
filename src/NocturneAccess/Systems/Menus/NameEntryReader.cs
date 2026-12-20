@@ -15,7 +15,7 @@ namespace NocturneAccess.Systems.Menus
     /// Speaks the name entry screen (player, Yuko, classmate): the letter under the cursor, each letter
     /// typed or deleted, the character set, and the confirmation with the whole name.
     ///
-    /// Sources (20:44 session, docs/class-index.md "Name entry"), all under Canvas_UI/nameUI_oubei(Clone)/:
+    /// Sources (20:44 session), all under Canvas_UI/nameUI_oubei(Clone)/:
     /// - Letter grid namelist/name_alpabet/name_alphabet_box/namelist_boxNN/Text_letterNNTM: the letter
     ///   under the cursor blinks, rewritten with material TMC12 about every other frame. A TMC12 write on a
     ///   different letter (or a new letter in the same place) is a cursor move.

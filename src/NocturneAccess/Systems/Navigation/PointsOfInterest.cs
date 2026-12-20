@@ -286,7 +286,7 @@ namespace NocturneAccess.Systems.Navigation
     }
 
     /// <summary>
-    /// Points of interest of the current area, from fldEveHit.gEvnRng and its gEvnRngBox (docs/PATHFINDING.md section 1):
+    /// Points of interest of the current area, from fldEveHit.gEvnRng and its gEvnRngBox:
     /// - doors: type 10 named "NNd_MM", and type-10 event volumes ("NNeve_MM", the elevator) that have a place pad;
     ///   a door is named with the game's own text, FldNameData.GetBasyoName(fieldID, basyo) of the place pad in front of it:
     ///   a small horizontal polygon with Attr 0x1000 and a Basyo number (area 5: Terminal, Healing Room, Elevator), the

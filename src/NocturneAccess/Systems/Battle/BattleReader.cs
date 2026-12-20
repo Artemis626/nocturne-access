@@ -16,7 +16,7 @@ namespace NocturneAccess.Systems.Battle
     /// Battle, version 1: start with the enemies, the banner (actions, targets, results), HP changes,
     /// and an on-demand status key. The command menu itself is a MenuReader spec ("Battle menu").
     ///
-    /// Text sources (20:07 session, docs/class-index.md "Battle"):
+    /// Text sources (20:07 session):
     /// - Banner: Canvas_UI/bannounce(Clone)/stretch/TextTM, filled by nbHelpProcess.nbDispText(text1, text2,
     ///   type, max, col, type_skill): "Attack", "Deathtouch" (actions), "Foul　Will o' Wisp" (the target
     ///   under the cursor: text1 race, text2 name), "Dodged the attack!" (results, text from the message

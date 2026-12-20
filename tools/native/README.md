@@ -1,6 +1,6 @@
 # Native code tools (read-only analysis of GameAssembly.dll)
 
-Used since 1 Oct 2026 (navigation, `docs/NAVIGATION-DESIGN.md` section 8). Read-only, offline. Never `smt3hd.exe`.
+Used since 1 Oct 2026 (navigation: first person). Read-only, offline. Never `smt3hd.exe`.
 
 Needs: `llvm-objdump` (WinLibs, on PATH), `ilspycmd`, perl. Outputs go to `research/native/` (git-ignored: derived from game files).
 

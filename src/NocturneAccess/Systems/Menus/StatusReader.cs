@@ -18,7 +18,7 @@ namespace NocturneAccess.Systems.Menus
     ///
     /// Text (20:07 and 20:44 sessions): name, race and the stat labels "Str".."Luc" are text; every number is
     /// a sprite display (CounterCtr) and the allocation cursor is an object: nothing is written while the
-    /// player allocates points. So (docs/class-index.md "Battle", statusUI):
+    /// player allocates points. So (statusUI):
     /// - numbers: CounterCtr.value of the counter under statusUI.ObjLV, ObjNowHp, ObjMaxHp, ObjNowMp, ObjMaxMp,
     ///   ObjStatus[i] (one per stat) and ObjPoint (points left), the same source as the save list's numbers;
     /// - level-up mode: statusUI.lvUpBase is shown; the stat under the cursor is the label TextStatus[i] whose

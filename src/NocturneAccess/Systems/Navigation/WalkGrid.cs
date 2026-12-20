@@ -22,7 +22,7 @@ namespace NocturneAccess.Systems.Navigation
     }
 
     /// <summary>
-    /// Walkability grid of the current area, on several levels, and a search over it (docs/PATHFINDING.md sections 2.2, 6).
+    /// Walkability grid of the current area, on several levels, and a search over it.
     /// - Cells of CellSize units in X and Z. Each cell has up to Layers floor heights: the floor polygons (horizontal,
     ///   |normal.y| 0.5 or more, Attr 0 or 0x80 (CollisionPoly.IsGroundAttr, 0.0.63); overlays with Attr 0x800 / 0x1000 / 0x8000 reach past walls and are not floors)
     ///   whose outline contains the cell centre, at their plane height there. One cell can hold a ground floor and a
@@ -809,7 +809,7 @@ namespace NocturneAccess.Systems.Navigation
             _allow = saved;
         }
 
-        // The world map's walls (docs/HANDOFF-OVERWORLD.md step 3). The game's collision (fldHit.fldHitChkUnitVWM, radius 30
+        // The world map's walls. The game's collision (fldHit.fldHitChkUnitVWM, radius 30
         // there) pushes the marker out of a wall when it is closer than the radius to the wall's plane and lies inside its
         // outline; 13 of the 18 traced positions near walls sat at 29 to 30 (20:26 and 21:11 walks, 2 Oct 2026). The lanes
         // are narrow: the one west of the Medical Center leaves a free band a few units wide, which no cell centre hits, and

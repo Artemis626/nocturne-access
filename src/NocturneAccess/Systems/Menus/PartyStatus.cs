@@ -15,7 +15,7 @@ namespace NocturneAccess.Systems.Menus
     /// "Dís, Mute, 3 of 11" (0.0.73).
     ///
     /// The game draws the status only as an icon (cmpPanel.cmpDrawDevilInfo → cmpDrawBadStatus), so there is no text on
-    /// screen. Read from game data (docs/class-index.md, "Party panel status"):
+    /// screen. Read from game data:
     /// - the row's unit: dds3GlobalWork.DDS3_GBWK.unitwork[cmpInit.CMP_GBWK.DrawList.StockIdx[row]], party rows first, then
     ///   the stock rows (cmpDrawPartyPanel / cmpDrawStockPanel walk the same list); its datUnitWork_s.badstatus.
     /// - the bit order: nbDebugProcess.GetBadString takes the lowest of 12 bits; the game's status icon objects are listed

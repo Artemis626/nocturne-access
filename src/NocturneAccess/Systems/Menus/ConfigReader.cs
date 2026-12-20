@@ -17,7 +17,7 @@ namespace NocturneAccess.Systems.Menus
     /// <summary>
     /// Speaks the config screen (title CONFIG and System > Config): tab, row, value, position, description.
     ///
-    /// Sources (16:49 session, docs/class-index.md "Title screen and config"):
+    /// Sources (16:49 session):
     /// - Rows: configUI_steam(Clone)/cfgmenu/scrollveiw_TAB/content/cfgmenuset_ROW/..., one scroll view per
     ///   tab; only the selected tab's rows are visible. The highlighted row's name (cgfmenu_tilte/TextTM)
     ///   is written with material TMC01.

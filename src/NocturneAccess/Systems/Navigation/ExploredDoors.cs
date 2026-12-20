@@ -16,7 +16,7 @@ using NocturneAccess.Speech;
 namespace NocturneAccess.Systems.Navigation
 {
     /// <summary>
-    /// Doors the player has gone through, kept per save file (docs/EXPLORED-DOORS-PLAN.md; Artemis626, 2 Oct 2026: pathfinding
+    /// Doors the player has gone through, kept per save file (Artemis626, 2 Oct 2026: pathfinding
     /// alone does not give a mental map of identical doors and corridors). PointsOfInterest speaks "explored" for generic doors
     /// only (no place name); every door gone through is recorded, so later steps (destination names, waypoints) can reuse it.
     ///
@@ -36,7 +36,7 @@ namespace NocturneAccess.Systems.Navigation
     ///   has been there); in a new game not yet saved it is held until the first save.
     /// - Saving to a file (slSaveProc_closeFile, slSaveWriteEnd_saveData) writes the whole list there: that file now holds this
     ///   game.
-    /// Never blocks or changes input (CLAUDE.md).
+    /// Never blocks or changes input.
     /// </summary>
     internal static class ExploredDoors
     {

@@ -1,5 +1,5 @@
 #!/usr/bin/perl
-# Copyright check (26 Nov 2026, docs/PUBLIC-RELEASE-PLAN.md): finds game text quoted in the repository.
+# Copyright check (26 Nov 2026, before the public release): finds game text quoted in the repository.
 # Example: perl tools/copyright-check.pl 6 $(find research/gamedata -name "*_en.txt") research/gamedata/common/all_*.txt -- $(git ls-files)
 # History: git log --all -p --format= | grep "^+" > added.txt, then pass added.txt as the target.
 # Usage: match.pl N corpusfiles... -- targetfiles...

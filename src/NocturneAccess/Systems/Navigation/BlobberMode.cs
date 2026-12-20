@@ -11,7 +11,7 @@ using NocturneAccess.Systems.Menus;
 namespace NocturneAccess.Systems.Navigation
 {
     /// <summary>
-    /// Blobber mode, version 2 (docs/NAVIGATION-DESIGN.md sections 11 and 12; Artemis626 1 Oct 2026: toggle, on by
+    /// Blobber mode, version 2 (Artemis626, 1 Oct 2026: toggle, on by
     /// default; it never changes the game's input, only movement is snapped to the grid; cues never block; fixed-camera
     /// rooms keep the game's own controls; speak only changes).
     ///

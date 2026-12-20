@@ -17,8 +17,7 @@ namespace NocturneAccess.Systems.Menus
     /// Speaks the save/load Yes/No ("Load File 1?", "Will you overwrite the file?").
     ///
     /// The options carry no highlight material: two F6 dumps with the cursor on different options are
-    /// identical (16:18 session, 30 Sep 2026). The cursor comes from the save/load engine instead
-    /// (docs/class-index.md, "Save and load"):
+    /// identical (16:18 session, 30 Sep 2026). The cursor comes from the save/load engine instead:
     /// - slMain.slQueryYesNo(yesFunc, noFunc, yesNoDefault) starts a query. Writes to the option texts
     ///   (saveannounce_choice/answer0NTM) also arm the reader, in case another path opens the query.
     /// - slMain.slQueryYesNoCursor is read every frame while the options are visible.

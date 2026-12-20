@@ -1,4 +1,4 @@
-# Offline check of the world map's walking map (WalkGrid world-map walls, 0.0.41; docs/HANDOFF-OVERWORLD.md step 3).
+# Offline check of the world map's walking map (WalkGrid world-map walls, 0.0.41).
 # Usage: perl tools/worldgrid.pl <navdump> <field> <clearance> <lift> <maxstep> <trace file>
 #   e.g. perl tools/worldgrid.pl navdump_2026-10-02_20-26-27.txt 2 22 15 45 trace.txt
 # The trace file has lines "field x y z": positions the marker really stood on (from [Nav:Trace] log lines, e.g.

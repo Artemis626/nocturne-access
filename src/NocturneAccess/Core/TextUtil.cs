@@ -6,7 +6,7 @@ namespace NocturneAccess.Core
     /// Cleans the game's own TextMeshPro strings for speech. Nothing is reconstructed:
     /// the text is the exact string the game wrote, minus formatting tags.
     ///
-    /// Formats seen in probe session 1 (docs/class-index.md, UI object paths):
+    /// Formats seen in probe session 1 (UI object paths):
     /// - Font tags such as &lt;material="MsgFont0"&gt; and &lt;material="TMC09"&gt;.
     /// - The typewriter hides characters not yet shown with &lt;alpha=#00&gt; before each one;
     ///   the full line is present from the first write.

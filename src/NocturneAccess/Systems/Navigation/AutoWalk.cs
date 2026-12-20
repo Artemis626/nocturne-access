@@ -13,7 +13,7 @@ using static NocturneAccess.Systems.Navigation.Angles;
 namespace NocturneAccess.Systems.Navigation
 {
     /// <summary>
-    /// Walks the player to the selected point of interest (docs/PATHFINDING.md sections 2.3 and 5). Home asks; the walk
+    /// Walks the player to the selected point of interest. Home asks; the walk
     /// starts at the next field update. Every field update, before the game reads the pads (FieldState prefix), it holds
     /// the game's own pad buttons, as keys would be pressed:
     /// - Third person (fixed-camera rooms): fldPlayerCalc_Nml reads DDS3_ORGMAP_PRESS U, D, L, R relative to the camera

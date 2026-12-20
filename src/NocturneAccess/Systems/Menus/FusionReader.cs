@@ -19,7 +19,7 @@ namespace NocturneAccess.Systems.Menus
     /// The Cathedral of Shadows' demon tables (0.0.50): "Select the 1st demon" and "Select the 2nd demon".
     /// "Select the 2nd demon. Jack Frost, Fairy, level 7, 2 of 3. Result: Aeros, Element, level 9."
     ///
-    /// Sources (docs/class-index.md "Cathedral of Shadows"):
+    /// Sources:
     /// - fclCombineDraw.cmbDrawStockDevilInfo(SelPos, SelCol, pCursorInfo, Type) draws the whole table every frame with
     ///   its cursor (read offline: it calls cmbDrawDevilInfo for each row and, in the second table, the result's
     ///   cmbDrawDevilInfo and cmbDrawCombineResultIcon). The entry under the cursor is CursorPos.Index + Shift and the row

@@ -18,7 +18,7 @@ namespace NocturneAccess.Systems.Menus
     /// <summary>
     /// Numbers the Junk Shop and the Fountain of Life draw as sprites, from what the game draws (0.0.50).
     ///
-    /// Junk Shop (docs/class-index.md "Junk Shop"; read offline):
+    /// Junk Shop (read offline):
     /// - fclShopDraw.shpDrawItem(path, col, item, price) draws each row of the BUY and SELL lists (shpDrawBuyItem and
     ///   shpDrawSellItem call it with the price from fclShopCalc.shpCalcItemPrice): the row key, item id and price are
     ///   kept, and the highlighted row says "50 Macca, have 3" (owned count dds3GlobalWork.DDS3_GBWK.item[id], as the

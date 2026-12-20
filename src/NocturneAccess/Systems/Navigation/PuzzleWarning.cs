@@ -16,7 +16,7 @@ namespace NocturneAccess.Systems.Navigation
     /// </summary>
     internal static class PuzzleWarning
     {
-        // Field 36 areas 12 to 14: the magic blocks south of the second Terminal (switching walls, docs/class-index.md)
+        // Field 36 areas 12 to 14: the magic blocks south of the second Terminal (switching walls)
         private static readonly HashSet<(int field, int area)> Areas = new HashSet<(int, int)> { (36, 12), (36, 13), (36, 14), (37, 6), (37, 7), (37, 8), (37, 20), (37, 22) };
         // Field 37 areas 6 to 8: the warp maze after Thor (walk-in warp pads, 0.0.217; Artemis626 asked for the same line, 30 Nov 2026).
         // Told once per load per field, so the maze still warns after the magic blocks in the same session.

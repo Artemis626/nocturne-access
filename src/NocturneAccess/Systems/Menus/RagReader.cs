@@ -18,7 +18,7 @@ namespace NocturneAccess.Systems.Menus
     /// Rag's Jewelry, Ginza (0.0.53): the trade lists "ITEM TRADE", "ELEMENT TRADE", "MITAMA TRADE".
     /// "ITEM TRADE. Bead Chain, Pearl 1, have 3, 1 of 14. Revives one ally to full HP."
     ///
-    /// Sources (docs/class-index.md "Rag's Jewelry"):
+    /// Sources:
     /// - F6 dumps of 4 Oct 2026, 21:52 and 21:53: ragUI/ragtitle/Text_ragtitleTM (the title), ragUI/ragitemlist/ragitem_row/
     ///   ragitem_rowNN/Text_nameTM (the entries, TMC01 under the cursor, TMC02 when the jewels are not enough, and then TMC02
     ///   under the cursor too, so the highlight cannot follow the cursor), ragUI/ragjewel/ragjewel_rowNN/Text_nameTM (the

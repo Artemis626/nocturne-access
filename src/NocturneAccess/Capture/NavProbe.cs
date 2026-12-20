@@ -18,8 +18,8 @@ namespace NocturneAccess.Capture
     ///   facing, the player and camera objects, cammode, the floor polygon under the player, the movement routines that ran
     ///   (fldPlayerCalc_Nml / _syukan) and the pad buttons the player really pressed (PadInput).
     /// 0.0.67: the V story-flag capture (every evtBitCheck and cfgGetBit call, the padcheck tallies, the New Game+ statics) is
-    /// gone; it served the first-person research of 0.0.12 to 0.0.18, whose results are in docs/NAVIGATION-DESIGN.md
-    /// section 8. Its three hooks ran on some of the game's most frequent calls.
+    /// gone; it served the first-person research of 0.0.12 to 0.0.18, whose results FirstPersonView applies.
+    /// Its three hooks ran on some of the game's most frequent calls.
     /// </summary>
     internal static class NavProbe
     {

@@ -10,8 +10,8 @@ namespace NocturneAccess.Systems.Navigation
 {
     /// <summary>
     /// What a plain door leads to, from the field's door warp table (fldWap.gFldWarpBuff.door_buff, doormovetbl_s; decoded
-    /// offline and verified against every door gone through, 17:11 session, 2 Oct 2026; docs/EXPLORED-DOORS-PLAN.md, "Door warp
-    /// table: verified and analysed"). Read as data only: the table's loader runs in protected code and is never called.
+    /// offline and verified against every door gone through, 17:11 session, 2 Oct 2026).
+    /// Read as data only: the table's loader runs in protected code and is never called.
     /// - "exit": the door leads to another field (union08 not 0 and not this field);
     /// - "room": every door of the area it leads to leads back to this area (a side room: Room B202, the Healing Room);
     /// - "passage": that area leads on to another area or field.

@@ -6,7 +6,7 @@ using UnityEngine;
 
 namespace NocturneAccess.Systems.Navigation
 {
-    /// <summary>One read of the player's field state (docs/class-index.md "Field navigation").</summary>
+    /// <summary>One read of the player's field state.</summary>
     internal struct PlayerSnapshot
     {
         public bool Valid;

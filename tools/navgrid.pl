@@ -1,4 +1,4 @@
-# Offline check of the walkability grid (docs/PATHFINDING.md section 2.2): rebuilds WalkGrid from a navigation dump
+# Offline check of the walkability grid: rebuilds WalkGrid from a navigation dump
 # (UserData/NocturneAccess/NavDumps/navdump_*.txt, polygon lines "#N mode2D ... | pts ...") and prints the map, north at the top.
 # Usage: perl tools/navgrid.pl <dump> <playerX> <playerY> <playerZ> ["x,z,char" ...]   e.g. "-5400,-6360,P"
 # Same rules as WalkGrid: real floors (Attr 0) within 60 of the player Y, cells of 30, blocked within 65 of vertical

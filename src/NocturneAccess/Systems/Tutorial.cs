@@ -18,7 +18,7 @@ using UnityInput = UnityEngine.Input;
 namespace NocturneAccess.Systems
 {
     /// <summary>
-    /// The tutorial before the Conception (0.0.234; Artemis626, 4 and 5 Dec 2026; docs/TUTORIAL-PLAN.md sections 8 and 9): optional,
+    /// The tutorial before the Conception (0.0.234; Artemis626, 4 and 5 Dec 2026): optional,
     /// brief and interactive. It teaches the mod's keys and how the game works where that matters to a blind player (fixed-camera
     /// rooms, the overhead map), never how Nocturne is played: no place, person or goal is ever named.
     ///

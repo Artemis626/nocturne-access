@@ -12,7 +12,7 @@ namespace NocturneAccess.Systems.Dialogue
     /// <summary>
     /// Speaks dialogue pages as they appear, from the game's own strings.
     ///
-    /// Sources (probe session 1, docs/class-index.md):
+    /// Sources (probe session 1):
     /// - Lines: Canvas_UI/talkUI/talk01/talk_window/Text01TM..Text03TM. All lines of a page are
     ///   written at once with their full text; the typewriter only moves &lt;alpha=#00&gt; tags, so
     ///   the cleaned text is complete from the first write. Empty lines hold a hidden placeholder.

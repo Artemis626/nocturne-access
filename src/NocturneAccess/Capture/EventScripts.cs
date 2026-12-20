@@ -10,7 +10,7 @@ using static NocturneAccess.Systems.Navigation.FieldData;
 namespace NocturneAccess.Capture
 {
     /// <summary>
-    /// Shift+F6 section "Event scripts" (0.0.70; on FieldScript from 0.0.71, docs/EVENT-PROMPTS-PLAN.md): the script machine's
+    /// Shift+F6 section "Event scripts" (0.0.70; on FieldScript from 0.0.71): the script machine's
     /// named commands, the prompt texts, the scene's script, the verdict of every event volume's dry run (what Page Up says)
     /// and, in the file, the instructions of each volume's procedure and the whole command table.
     /// </summary>

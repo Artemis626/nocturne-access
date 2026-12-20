@@ -19,7 +19,7 @@ namespace NocturneAccess.Capture
     /// UserData/NocturneAccess/NavDumps/navdump_[time].txt, and a summary to Latest.log as [Nav:Dump] lines.
     /// Sections: player and camera, place names, collision polygons with their face flags and the game's switches, auto-map
     /// areas, sub-blocks and icons, NPCs, item boxes, event volumes, the door warp table, warps, points of interest and the
-    /// walk grid. Every name read here is in docs/class-index.md "Field navigation".
+    /// walk grid.
     /// Each section is guarded on its own, so one failing read does not lose the rest.
     /// </summary>
     internal static class NavDump
@@ -335,7 +335,7 @@ namespace NocturneAccess.Capture
 
         // ---- NPCs and item boxes ----
 
-        /// <summary>The points of interest and the walkability grid as a map (docs/PATHFINDING.md section 2.4).</summary>
+        /// <summary>The points of interest and the walkability grid as a map.</summary>
         private static void DumpWalkGrid(PlayerSnapshot s)
         {
             List<Poi> pois = fldGlobal.fldGb == null ? new List<Poi>() : PointsOfInterest.Build(fldGlobal.fldGb);
@@ -384,8 +384,8 @@ namespace NocturneAccess.Capture
         }
 
         /// <summary>
-        /// The field's door warp table, fldWap.gFldWarpBuff.door_buff (doormovetbl_s), read as data (docs/class-index.md, "Door
-        /// warp table"): per entry the source area (union01 = area + 1) and door volume name (union02), the warp kind (warptype; 0
+        /// The field's door warp table, fldWap.gFldWarpBuff.door_buff (doormovetbl_s), read as data:
+        /// per entry the source area (union01 = area + 1) and door volume name (union02), the warp kind (warptype; 0
         /// a plain warp), the destination field (union08, 0 = this field), area (union09 = area + 1, 0 = this area) and arrival
         /// point (warp_pos). The story flag (flag) is printed, not checked. Entries of the current area go to the log too.
         /// </summary>

@@ -12,7 +12,7 @@ namespace NocturneAccess.Systems.Navigation
     /// buttons, so walking goes through the game's movement code, collision, doors and events exactly as with a real key.
     /// It never hides a real press (Artemis626, 1 Oct 2026: blobber mode must not change the game's input).
     ///
-    /// Disassembly of GameAssembly.dll (docs/NAVIGATION-DESIGN.md sections 8 and 12): fldPlayerCalc_Nml (third person)
+    /// Disassembly of GameAssembly.dll: fldPlayerCalc_Nml (third person)
     /// reads walking from dds3PadManager.DDS3_ORGMAP_PRESS(L 4, R 5, U 6, D 7, cip 0); fldPlayerCalc_Nml_syukan (first
     /// person) from DDS3_PADCHECK_PRESS(L, R, U, D, cip 0) and (RD, L1, R1, cip 1). Both read the raw pad buffer
     /// dds3PadManager.dds3PadMap[1][0] through the game's button mapping, which is where the keyboard arrives.

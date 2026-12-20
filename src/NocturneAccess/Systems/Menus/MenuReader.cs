@@ -13,7 +13,7 @@ namespace NocturneAccess.Systems.Menus
     /// <summary>
     /// Speaks the highlighted item of menus that mark their cursor with a font material.
     ///
-    /// Source (docs/class-index.md, "Menu highlight is a font material"): when the cursor moves,
+    /// The highlight is a font material: when the cursor moves,
     /// the game rewrites the old item with its normal material and the new item with the highlight
     /// material. So a write that carries the highlight material means "this item now has the cursor".
     ///
@@ -96,7 +96,7 @@ namespace NocturneAccess.Systems.Menus
             public int Errors;          // failures logged for this menu (the first five)
         }
 
-        // Paths and materials: probe logs of 30 Sep 2026, see docs/class-index.md.
+        // Paths and materials: probe logs of 30 Sep 2026.
         private static readonly MenuSpec[] Specs =
         {
             new MenuSpec

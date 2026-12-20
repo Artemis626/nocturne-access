@@ -20,7 +20,7 @@ namespace NocturneAccess.Systems.Menus
     ///
     /// The highlight material cannot be used here: an entry that cannot be used now is drawn TMC02 and keeps that
     /// material under the cursor, so with the cursor on it no row is highlighted (12:03 session, 2 Oct: Art's Lunge and
-    /// Analyze, Pixie's Zio). The cursor comes from the game instead (docs/class-index.md "Camp menu"):
+    /// Analyze, Pixie's Zio). The cursor comes from the game instead:
     /// - cmpDrawItem.cmpDrawItemList and cmpDrawSkill.cmpDrawSkillList are called every frame while their list is shown,
     ///   with the list's cursor (cmpCursorInfo_t) and, for skills, the unit (pData, a datUnitWork_t);
     /// - the entry under the cursor is CursorPos.Index + Shift (cmpMisc.cmpGetCursorIndex, read offline): Shift is the

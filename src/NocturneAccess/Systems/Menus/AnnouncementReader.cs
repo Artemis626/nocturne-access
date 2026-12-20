@@ -27,7 +27,7 @@ namespace NocturneAccess.Systems.Menus
     ///   interaction prompt ("Talk", "Open Door") is hidden when nothing is in reach and its text is only
     ///   written when the wording changes (20:44 session), so visibility is watched every 100 ms.
     ///
-    /// Paths: probe logs of 30 Sep 2026, docs/class-index.md.
+    /// Paths: probe logs of 30 Sep 2026.
     /// </summary>
     internal static class AnnouncementReader
     {

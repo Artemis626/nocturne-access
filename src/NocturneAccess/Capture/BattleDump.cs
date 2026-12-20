@@ -14,7 +14,7 @@ namespace NocturneAccess.Capture
     /// <summary>
     /// Shift+F2: everything the battle data offers at this moment, to scope what the battle reader still misses
     /// (Artemis626, 22:14 session: turns, press turns, HP). Written to UserData/NocturneAccess/BattleDumps, with a
-    /// summary in the log as [Battle:Dump]. Fields from the proxy decompile (docs/class-index.md "Battle"); meanings
+    /// summary in the log as [Battle:Dump]. Fields from the proxy decompile; meanings
     /// beyond those recorded there are to be read off the dumps.
     /// </summary>
     internal static class BattleDump

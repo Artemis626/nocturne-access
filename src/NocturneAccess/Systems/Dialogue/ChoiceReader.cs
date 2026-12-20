@@ -11,7 +11,7 @@ namespace NocturneAccess.Systems.Dialogue
     /// <summary>
     /// Speaks dialogue choices (answers to questions in conversations).
     ///
-    /// Sources (probe session 1, docs/class-index.md):
+    /// Sources (probe session 1):
     /// - Option texts: Canvas_UI/talkUI/talk01_choice/choice_answer_oubei0N/answer01TM, N = 1, 2, ...
     ///   written before the choice opens.
     /// - itfMesManager.SelectWindowDispOn(instanceMes_tag): a choice opens.
