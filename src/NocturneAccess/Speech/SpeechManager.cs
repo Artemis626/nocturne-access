@@ -67,7 +67,7 @@ namespace NocturneAccess.Speech
             _worker.Start();
         }
 
-        // ---- Speak only mod keys (0.0.248, Francesco, 7 Dec 2026) ----
+        // ---- Speak only mod keys (0.0.248, Artemis626, 7 Dec 2026) ----
         // For players with limited hand or arm movement who see the screen: with Config.SpeakModKeysOnly on, the mod speaks only
         // while it handles one of its own keys (Hotkeys.Update, the settings window), the walk such a key started (AutoWalk), the
         // tutorial and the start line. Every other line (dialogue, menus, battles, banners, wall and door cues) is logged as

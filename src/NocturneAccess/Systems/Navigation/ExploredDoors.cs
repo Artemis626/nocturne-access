@@ -16,7 +16,7 @@ using NocturneAccess.Speech;
 namespace NocturneAccess.Systems.Navigation
 {
     /// <summary>
-    /// Doors the player has gone through, kept per save file (docs/EXPLORED-DOORS-PLAN.md; Francesco, 2 Oct 2026: pathfinding
+    /// Doors the player has gone through, kept per save file (docs/EXPLORED-DOORS-PLAN.md; Artemis626, 2 Oct 2026: pathfinding
     /// alone does not give a mental map of identical doors and corridors). PointsOfInterest speaks "explored" for generic doors
     /// only (no place name); every door gone through is recorded, so later steps (destination names, waypoints) can reuse it.
     ///
@@ -29,7 +29,7 @@ namespace NocturneAccess.Systems.Navigation
     ///   within ArriveReach is.
     /// Identity: "field/area/resourceName" (the volume name, "01d_15"), stable across visits of an area.
     ///
-    /// Per save file (Francesco): UserData/NocturneAccess/Explored/file01.txt for the game's File 1 (slMain.gslSelect + 1).
+    /// Per save file (Artemis626): UserData/NocturneAccess/Explored/file01.txt for the game's File 1 (slMain.gslSelect + 1).
     /// - Loading a file (slMain.slLoadProc_closeFile) reads its list; the title screen (dds3TitleMain.dds3TitleInit) empties the
     ///   list, so a new game starts with none.
     /// - A door gone through is written at once to the file in play, so a crash or a quit without saving keeps it (the player
@@ -138,7 +138,7 @@ namespace NocturneAccess.Systems.Navigation
                 Arrivals[parts[1]] = new UnityEngine.Vector4(x, y, z, 1f);
         }
 
-        // Where each door led (0.0.78; Francesco, 14 Oct 2026: doors should say where they go, as landmarks do): the location
+        // Where each door led (0.0.78; Artemis626, 14 Oct 2026: doors should say where they go, as landmarks do): the location
         // banner the game showed first after going through it, "field/area/01d_09" -> "East Hall 1F". Kept with the doors.
         private static readonly Dictionary<string, string> Destinations = new Dictionary<string, string>();
         private static string _destKey;           // the door just gone through, until the banner shows in the new area
@@ -180,7 +180,7 @@ namespace NocturneAccess.Systems.Navigation
             }
             if (now - _destMs > ArriveWindowMs)
             {
-                // 0.0.164 (Francesco's A1): in the Labyrinth a door with no banner after it takes the name of the area left, the
+                // 0.0.164 (Artemis626's A1): in the Labyrinth a door with no banner after it takes the name of the area left, the
                 // last banner shown (a fallback: in the 11 Nov 2026 session the game showed its banner on every arrival, the mod only
                 // leaves a repeated one unsaid, which is why "Hell's Maze" was heard once; "area 22" came from areas not yet entered).
                 string same = PointsOfInterest.Labyrinth(_destField) ? Menus.AnnouncementReader.LocationShownText.Trim() : "";
@@ -206,7 +206,7 @@ namespace NocturneAccess.Systems.Navigation
             string text = Menus.AnnouncementReader.LocationShownText.Trim();
             if (text.Length == 0)
                 return;
-            // 0.0.172 (Francesco, 17 Nov 2026): the Great Underpass of Ginza shows the floor's banner, then the place's ("B2" at
+            // 0.0.172 (Artemis626, 17 Nov 2026): the Great Underpass of Ginza shows the floor's banner, then the place's ("B2" at
             // 16:09:57, "Terminal" 1.6 s later, entering the Terminal room 22/9 from 22/8): the door learned "B2", the same as the
             // floor left, which the Pages list leaves unsaid. A first banner equal to the one of the area left waits FollowMs for
             // a place banner, which wins.
@@ -276,7 +276,7 @@ namespace NocturneAccess.Systems.Navigation
         }
 
         // ---- What waits behind a door (0.0.84) ----
-        // Francesco, 15 Oct 2026, Kabukicho Prison: once the Digging Manikin has the spoon, a door on the real plane shows a hole;
+        // Artemis626, 15 Oct 2026, Kabukicho Prison: once the Digging Manikin has the spoon, a door on the real plane shows a hole;
         // a sighted player sees it, a blind one hears the same door as before. The door is area 3's 01d_08 into the cell area 12,
         // whose arrival event 01eve_01 fires as the player lands (21:39:28: 238 ms after the change, before any key) and says
         // "No one is here." (sending the player back) until flag 1430 is set, then "This is the hole that the Manikin jumped
@@ -357,7 +357,7 @@ namespace NocturneAccess.Systems.Navigation
 
         // ---- Jump Off ----
         // Kabukicho Prison's "Jump Off" volumes drop the player to the floor below, another area. 0.0.82 learned where each led;
-        // removed in 0.0.83 (Francesco, 15 Oct 2026: the Umugi Stone's mirage changes which floor lies below, so a learned
+        // removed in 0.0.83 (Artemis626, 15 Oct 2026: the Umugi Stone's mirage changes which floor lies below, so a learned
         // destination can be wrong). Only the test stays, for PlaneShift.
         private const int JumpOffPrompt = 3;      // fldPanel.inputpanel_mes0[3], "Jump Off" (PANELMES_L0003)
 
@@ -712,7 +712,7 @@ namespace NocturneAccess.Systems.Navigation
             if (jumpedNow)
             {
                 _jumpMs = now;
-                // Said for every move by the game inside the area (Francesco, 4 Oct 2026: the Amala Network's warps are not
+                // Said for every move by the game inside the area (Artemis626, 4 Oct 2026: the Amala Network's warps are not
                 // shown, and the player must know the place changed). The floor banner the game shows again follows it.
                 // 0.0.55: only after leaving a door volume (a story event moved the player beside Loki for its scene, 20:42:45:
                 // "Warped."), and not after a ladder or door the player took with confirm, whose prompt already said it.
@@ -759,7 +759,7 @@ namespace NocturneAccess.Systems.Navigation
             if (jumped)
             {
                 // A warp's arrival point lies beside its way back (area 3: 01d_03 leads to 01pos_02, beside 01d_02, which leads
-                // back): that door counts as come in through, as after an area change (0.0.52; Francesco: standard areas mark
+                // back): that door counts as come in through, as after an area change (0.0.52; Artemis626: standard areas mark
                 // both sides at once, the Amala Network only the side walked into).
                 LearnArrival(gb, key);
                 string near = NearestDoor(gb, gb.playerX, gb.playerY, gb.playerZ, out float d);
@@ -849,8 +849,8 @@ namespace NocturneAccess.Systems.Navigation
             }
             Log.Info($"{Tag} {key} marked ({how}).");
             // 0.0.162: written only when the game saves (WriteAll), never at once: an explored door is progress of this save, and a
-            // run lost to a game over or a quit without saving must not keep it. Francesco, 8 Nov 2026: after the Archangels' game
-            // over (7 Nov 22:29) he reloaded File 2, saved at 22:12 with 1248 doors, and it loaded 1256: the eight doors of
+            // run lost to a game over or a quit without saving must not keep it. Artemis626, 8 Nov 2026: after the Archangels' game
+            // over (7 Nov 22:29) the player reloaded File 2, saved at 22:12 with 1248 doors, and it loaded 1256: the eight doors of
             // Mifunashiro's lower strata walked after that save said "Explored". Map facts (prompts, arrivals, destinations,
             // rooms behind doors, routes) are still appended at once: they hold for every save.
         }

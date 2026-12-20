@@ -152,7 +152,7 @@ namespace NocturneAccess.Systems.Menus
             return slot;
         }
 
-        /// <summary>"Insufficient macca" (Francesco's words, 18 Nov 2026) before a BUY row priced above the party's macca, else "".</summary>
+        /// <summary>"Insufficient macca" (Artemis626's words, 18 Nov 2026) before a BUY row priced above the party's macca, else "".</summary>
         internal static string ShopPrefix(bool opening)
         {
             try

@@ -74,8 +74,8 @@ namespace NocturneAccess.Systems.Battle
 
         // ---- Status key ----
 
-        // Short sentences, each ending in a full stop, so the screen reader pauses between them (Francesco, 22:14 session:
-        // "Press turns: 1 full, 1 blinking" ran together). Split in two keys (Francesco, 2 Oct 2026: one key gave too much
+        // Short sentences, each ending in a full stop, so the screen reader pauses between them (Artemis626, 22:14 session:
+        // "Press turns: 1 full, 1 blinking" ran together). Split in two keys (Artemis626, 2 Oct 2026: one key gave too much
         // at once): F2 our side, F3 the enemies.
 
         /// <summary>
@@ -96,7 +96,7 @@ namespace NocturneAccess.Systems.Battle
         {
             if (!_active)
             {
-                Menus.PartyStatus.SpeakField();   // 0.0.204: the party outside battle (Francesco, option C)
+                Menus.PartyStatus.SpeakField();   // 0.0.204: the party outside battle (Artemis626, option C)
                 return;
             }
             ReadUnits(speakChanges: false);

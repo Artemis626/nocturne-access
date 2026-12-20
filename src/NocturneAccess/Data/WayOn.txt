@@ -1,4 +1,4 @@
-# The way on, per area: Shift+End (Francesco, 26 Oct 2026). Read by Systems/Navigation/WayOn.cs.
+# The way on, per area: Shift+End (Artemis626, 26 Oct 2026). Read by Systems/Navigation/WayOn.cs.
 #
 # Each line: field area volume volume ...  The volumes are the game's own names (door, Jump Off, ladder, event volume) in
 # order of preference: Shift+End takes the first one the player can walk to, else the first reached through doors of the
@@ -12,7 +12,7 @@
 # 01d_03 / 01d_04 reset the room to the start. Checked offline (dump 27 Oct 13:39:44, tools/navregions.pl NAVBLOCK with the
 # barriers switched on): soul 05 by the start is unavoidable and harmless (its barrier closes behind); then the east soul 03 (or
 # the west 02) keeps the north door 01d_02 reachable; the centre soul 01 seals it. Routes alone tie the centre with the sides
-# (2 souls each) and took the centre (Francesco, 27 Oct 2026, 15:02): the way on names the east soul first, then the door.
+# (2 souls each) and took the centre (Artemis626, 27 Oct 2026, 15:02): the way on names the east soul first, then the door.
 # Played souls leave the list, so after soul 03 the first candidate found is the door.
 28 5  01eve_03 01d_02 01d_04 01d_03            # B1: the east soul (Home crosses the start soul on the way), then the north door; sealed: a reset warp
 28 8  01d_02 01d_04 01d_03                     # 1F: every soul seals the room; the north door is reached touching none (east column to the middle crossing, west column north); sealed: a reset warp
@@ -110,7 +110,7 @@
 29 7  01eve_02                                 # Gaienmae Station: the exit to the overworld, by Yoyogi Park
 
 # ---- Yoyogi Park (field 16): from the East Plaza through the construction site to the communication tower ----
-# Only until story flag 74: set when Sakahagi is beaten; every pixie volume tests it first and stands down (Francesco, 29 Oct 2026:
+# Only until story flag 74: set when Sakahagi is beaten; every pixie volume tests it first and stands down (Artemis626, 29 Oct 2026:
 # no way on in the park after the boss; flag seen set in dump 21:30:03, the waking pixies' events of area 14 run on it).
 16 until 74
 # Route: Samurai Gamers' "Yoyogi Park Revisited" walkthrough (construction site steps 1 to 36), with the LP archive (FrankZP
@@ -209,7 +209,7 @@
 34 17 01eve_01 01eve_03                        # Skadi's room: the boss; after it, the beam out
 
 # ---- Third Kalpa (field 43): from the entrance to the ladder down to the chase (B1F, area 27) ----
-# 2 Nov 2026 (0.0.141, Francesco's design): the way on goes by the player's highest stat among Strength, Magic and Luck, through
+# 2 Nov 2026 (0.0.141, Artemis626's design): the way on goes by the player's highest stat among Strength, Magic and Luck, through
 # that stat's wing; equal highest stats: the nearer stat door. Read from the game's data offline (tools/unity/waybfs.pl floods
 # every area file from its arrival points and follows the door table; the stat doors from the field script f043.bf, their
 # "Voice of the Door" procedures: prm_PLAYER_GET_PARAM, passed at or above the number). The hub (area 15) and its ring (area 14)
@@ -280,7 +280,7 @@
 # area 14) joining the parts, each part's exits nearest to the goal first (area 6's 01eve_02, to field 8). Every part's own exit is
 # listed, so a sealed pocket (area 13's west part, where area 3's ladder 01eve_04 lands) names its way back. The live map takes the
 # first one the player can reach, walking or through same-area doors (landings from Data/AreaPoints.txt). 0.0.181's area-only graph
-# sent Francesco from that pocket to a ladder in another part ("beyond doors", 21 Nov 22:13).
+# sent the player from that pocket to a ladder in another part ("beyond doors", 21 Nov 22:13).
 21 0 01eve_01
 21 1 01eve_02
 21 2 01eve_01
@@ -330,7 +330,7 @@
 # up at z 750, 01eve_09 down), block 2 (01eve_06 up at z 1755 from 188F, 01eve_08 down); each rises 500. The guide's order:
 # block 7 up from 187F; the east stairs down and back up to 187F, block 1 up; along the row of block tops at 188F, block 2 up
 # to 189F; the west stairs down, up again to the row, block 7 down; north under block 2 and its stairs to the ride 01eve_02
-# (y -500) to area 17. Francesco's 25 Nov 22:16 to 22:22 rides showed block 2 and block 1 reachable from the start too, and
+# (y -500) to area 17. The player's 25 Nov 22:16 to 22:22 rides showed block 2 and block 1 reachable from the start too, and
 # block 1's top cut off (only its ride down), so each ride is gated on the blocks' places ('>' at the path end, up; '<' not):
 # without the gates the first reachable ride is block 2 or block 1. Block 7's gimmick id is its path's, 5 (path_hoji_05; 0.0.197
 # used 7, its object atari_hoji_07, and the gates never held: 26 Nov 13:52:44 "gimmick flag ... id 5, value 1", dump 13:55:53). Last: block 1 down when it was raised
@@ -354,20 +354,20 @@
 # interpreter, walls from the area files): area 12's tiles 01 to 05 and the alcove tile 14 to its door 01d_07 (the guide's
 # "opens east a second time"), then area 14 from 01pos_02: 7 tiles to 01d_05, which lands by area 12's raised exit (01pos_09):
 # the ride down (01eve_09) and the lift up to area 16 (01eve_15).
-# 0.0.208 (Francesco, 27 Nov 2026 18:31: Home stopped 60 short of 01eve_21 and the game never fired it; dump 18:31:21): a tile
+# 0.0.208 (Artemis626, 27 Nov 2026 18:31: Home stopped 60 short of 01eve_21 and the game never fired it; dump 18:31:21): a tile
 # fires only when the player walks through its plane, not near it, and 01eve_21 stands on hoji 13's closed wall. With that rule
 # (hojisim ZONE=20) area 14 has no way through from 01pos_06 (area 11's far east door, 0.0.206's choice), 01pos_01 or 01pos_04:
 # those entries are dead ends, back out. The mod's own walk test still calls a tile on a closed wall walkable from within about
 # 90; no listed tile is so near on either route (hojisim's WARNING check).
 36 11 01d_07                                                       # the Terminal floor: the south door into area 12's blocks
-# 0.0.210 (Francesco, 27 Nov 2026, third failed attempt: the way on named a tile already walked through, again and again): the
+# 0.0.210 (Artemis626, 27 Nov 2026, third failed attempt: the way on named a tile already walked through, again and again): the
 # tiles are no longer listed and chosen by walk tests. "@tiles" is the next tile from the game's own wall state (the hit flags
 # the tiles set), looked up in Data/TilePuzzles.txt (hojisim TABLE=1); the points after it are used only when the state has
 # no row (solved, or a dead end).
 36 12 01eve_15 01eve_09 01d_07 @tiles                              # from area 14's 01d_05: ride down, the lift up; from area 11: the blocks to the second east alcove
 36 14 01d_05 @tiles 01d_06 01d_04 01d_02                           # the magic blocks to 01d_05; with no row (the dead entries), back out
 36 13 01d_04 01d_02 01d_03 01d_05 01d_01                           # the first pass's maze ends in a fall: back to area 11 or 12
-# After the lift (0.0.207, 27 Nov 2026; Francesco: "do it now, they can be fixed later"): the guide's steps 12 to 14 and, after
+# After the lift (0.0.207, 27 Nov 2026; Artemis626: "do it now, they can be fixed later"): the guide's steps 12 to 14 and, after
 # Noah, steps 1 to 4, matched to the door table and the script. Areas 16 to 20 keep most of their collision out of the area
 # files (f036_017: 31 polygons), so nothing here was flooded offline: the live map decides what is walkable.
 # Area 16: the slopes from the lift up to the door into area 17 (01d_01); its three riding blocks (01eve_03 to 08) lead to a
@@ -382,7 +382,7 @@
 36 18 01d_01                                                      # after Noah: back into area 17
 36 19 01d_02 01eve_02                                             # the door to the lift; while the barrier stands, the demon first
 36 20 01eve_01                                                    # the lift up to field 37
-# Field 37, Tower of Kagutsuchi after Thor: the warp maze (0.0.215; Francesco, 30 Nov 2026: four warps and an Oni, dump
+# Field 37, Tower of Kagutsuchi after Thor: the warp maze (0.0.215; Artemis626, 30 Nov 2026: four warps and an Oni, dump
 # 18:51:04 in area 7). Areas 6 to 8 are joined only by walk-in warp pads (door table movetype 10); in area 7 each pad fills its
 # corridor, so the parts are the floor with the pads as walls (tools/navregions.pl NAVBLOCK on the dump, pad boxes widened 20).
 # The way out is area 6's lift 01eve_02 (007_01eve_02: CALL_FIELD2 to area 13, the guide's "large elevator down"), reached from
@@ -394,7 +394,7 @@
 37 6 01eve_02 01d_01                                               # the lift down to area 13 from the south part; from the start, the second east path's warp
 37 7 01d_12 01d_02 01d_10 01d_13 01d_07 01d_04                     # warp maze: see above
 37 8 01d_08 01d_04 01d_06 01d_02                                  # landing part (from area 7): 01d_04 lands at 01pos_06 by 01d_08 (dumps 30 Nov 21:23, 21:25, NAVBLOCK pads)
-# Field 37 main route from the S-Terminal (0.0.228; Francesco, 3 Dec 2026: the way on for the path onward only, side rooms stay
+# Field 37 main route from the S-Terminal (0.0.228; Artemis626, 3 Dec 2026: the way on for the path onward only, side rooms stay
 # exploration). Read offline (door table, area files, hojisim, dump 18:05:00 of area 13 flooded with its pads as walls): area 13's
 # main part (the S-Terminal, 01pos_16) takes 01d_09 to area 15 01pos_07, whose part holds the east lift 01eve_01 (id 18) to area
 # 20; area 20's one switching wall (hoji 6) opens by tile 01eve_09 crossed westward (TilePuzzles.txt), then the fall 01d_01

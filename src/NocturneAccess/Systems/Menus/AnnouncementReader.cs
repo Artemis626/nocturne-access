@@ -21,7 +21,7 @@ namespace NocturneAccess.Systems.Menus
     ///   question's lines (20:44 session), and was spoken first.
     /// - DropAfterQuestion: a short text (3 characters or fewer) that had to wait for a dialogue page is not spoken: the
     ///   elevator writes the current floor ("Ｂ1", "2Ｆ") as the location banner with "> Select a floor.", and spoken after the
-    ///   question it sounded like a selectable option 6 s before the options open (Francesco, 21:31 session). The banner on
+    ///   question it sounded like a selectable option 6 s before the options open (Artemis626, 21:31 session). The banner on
     ///   arriving at the new floor comes without a dialogue page and is spoken. Area names are longer and are spoken.
     /// - Reshow: spoken again every time the component reappears, even without a new write. The
     ///   interaction prompt ("Talk", "Open Door") is hidden when nothing is in reach and its text is only

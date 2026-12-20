@@ -41,7 +41,7 @@ namespace NocturneAccess.Input
         internal static void Init()
         {
             Bindings.Clear();
-            // 0.0.204, the layout by blocks (Francesco's option C, docs/KEYS-PLAN.md): F1 key help, F2 repeat; F3 party status (in
+            // 0.0.204, the layout by blocks (Artemis626's option C, docs/KEYS-PLAN.md): F1 key help, F2 repeat; F3 party status (in
             // battle and in the field), F4 enemies, F5 battle log; F6 centre on the square; F7 the tutorial (0.0.234), F8 the area summary (1.0.3). Blobber mode, the falling
             // minigame's autopilot and HP after actions are rows of the settings window; their keys stay, unbound by default. Debug
             // keys on Ctrl. The fallbacks below are used only when a saved key cannot be read.
@@ -70,7 +70,7 @@ namespace NocturneAccess.Input
             Add("where am I", Config.KeyWhereAmI, KeyCode.Delete, WhereAmI.Speak);
             // 0.0.234: the tutorial before the Conception (F7: start, repeat a step, twice to skip; docs/TUTORIAL-PLAN.md).
             Add("tutorial", Config.KeyTutorial, KeyCode.F7, Tutorial.Key);
-            // 1.0.3 (Francesco, 18 Dec 2026): F8, the area summary.
+            // 1.0.3 (Artemis626, 18 Dec 2026): F8, the area summary.
             Add("area summary", Config.KeyAreaSummary, KeyCode.F8, PointsOfInterest.SpeakAreaSummary);
         }
 

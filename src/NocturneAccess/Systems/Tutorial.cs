@@ -18,7 +18,7 @@ using UnityInput = UnityEngine.Input;
 namespace NocturneAccess.Systems
 {
     /// <summary>
-    /// The tutorial before the Conception (0.0.234; Francesco, 4 and 5 Dec 2026; docs/TUTORIAL-PLAN.md sections 8 and 9): optional,
+    /// The tutorial before the Conception (0.0.234; Artemis626, 4 and 5 Dec 2026; docs/TUTORIAL-PLAN.md sections 8 and 9): optional,
     /// brief and interactive. It teaches the mod's keys and how the game works where that matters to a blind player (fixed-camera
     /// rooms, the overhead map), never how Nocturne is played: no place, person or goal is ever named.
     ///
@@ -30,7 +30,7 @@ namespace NocturneAccess.Systems
     /// done. Lessons that react to the game (a fixed-camera room, the map, the first wall thud, door tone, door gone through) are
     /// said once when they happen. Lines wait for the player's control and for the mod's own line about an action; the tutorial
     /// only listens and speaks, it never blocks a key. F7 repeats a step, F7 twice skips it. Progress per player, not per save:
-    /// UserData/NocturneAccess/Tutorial.txt. Every line is mod wording, drafts for Francesco's approval.
+    /// UserData/NocturneAccess/Tutorial.txt. Every line is mod wording, drafts for Artemis626's approval.
     /// </summary>
     internal static class Tutorial
     {
@@ -42,7 +42,7 @@ namespace NocturneAccess.Systems
         private const long DoublePressMs = 700;
         private const long TalkAfterWalkMs = 30000, TalkAfterEnterMs = 4000;
 
-        // 0.0.236 (Francesco's test of 5 Dec 2026, session 09:49): the offer came during the opening train's announcements, before the
+        // 0.0.236 (Artemis626's test of 5 Dec 2026, session 09:49): the offer came during the opening train's announcements, before the
         // player could move, and a step was said over the station staff's dialogue box. The game's movement routine is the sign of
         // control (FieldState.ControlMs): no line before the player has had it this long, the offer a little longer.
         private const long ControlSettleMs = 1500;
@@ -52,7 +52,7 @@ namespace NocturneAccess.Systems
         private const long KeyQuietMs = 1000;
         private const long EventQuietMs = 900;
 
-        // Cut lines (Francesco: "any interaction through NVDA cut it, even the Windows volume"). NVDA cancels all speech on a key
+        // Cut lines (Artemis626: "any interaction through NVDA cut it, even the Windows volume"). NVDA cancels all speech on a key
         // press, and its speech marks did not report back on this machine (NVDA 2026.3.2, tested 5 Dec 2026), so the cut is
         // inferred: a key going down (read from Windows, volume keys included) or a later interrupting line of the mod, while the
         // line is likely still being spoken (an estimate from its length). A cut line resumes from the sentence it was in, once the
@@ -171,11 +171,11 @@ namespace NocturneAccess.Systems
                 Events.Enqueue(e);
         }
 
-        // ---- Steps (drafts: every line needs Francesco's approval) ----
+        // ---- Steps (drafts: every line needs Artemis626's approval) ----
 
         private static string K(string name) => Hotkeys.KeyText(name);
 
-        /// <summary>The closing advice of the tutorial and its summary (1.0.3, Francesco, 18 Dec 2026): not a lesson on any feature.</summary>
+        /// <summary>The closing advice of the tutorial and its summary (1.0.3, Artemis626, 18 Dec 2026): not a lesson on any feature.</summary>
         private static string Tour => $"Not every key and setting is in this tutorial: take a tour of the mod's keys with {K("key help")}, "
             + $"and of its settings with {K("mod settings")}, to find the rest.";
 
@@ -193,7 +193,7 @@ namespace NocturneAccess.Systems
                 Counts = e => e == "turn",
                 Need = 2,
             });
-            // Francesco, 5 Dec 2026: a step for V (the mod starts the game in first person wherever the camera is free; V is the way
+            // Artemis626, 5 Dec 2026: a step for V (the mod starts the game in first person wherever the camera is free; V is the way
             // between the two views, and after V to third person the mod leaves the choice to the player).
             Steps.Add(new Step
             {
@@ -427,13 +427,13 @@ namespace NocturneAccess.Systems
                     _state = State.Done;
                     Save();
                     Log.Info($"{Tag} Every step done.");
-                    // 1.0.3 (Francesco, 18 Dec 2026): a tour of the keys and settings for what the tutorial does not cover.
+                    // 1.0.3 (Artemis626, 18 Dec 2026): a tour of the keys and settings for what the tutorial does not cover.
                     SpeechManager.Say("That's the end of the tutorial. " + Tour + " Enjoy the game.");
                 }
                 else
                 {
-                    // 0.0.238 (Francesco, 5 Dec 2026): after the filters the station's steps are over and the rest wait for a later
-                    // place; the tutorial fell silent and left him guessing what it wanted. Said once per run, naming no place or goal.
+                    // 0.0.238 (Artemis626, 5 Dec 2026): after the filters the station's steps are over and the rest wait for a later
+                    // place; the tutorial fell silent and left the player guessing what it wanted. Said once per run, naming no place or goal.
                     string pause = Once("pause", "That's all the tutorial has for this place. Play on: the next steps come by themselves "
                         + $"later in the opening. {K("tutorial")} tells you whether one is waiting.");
                     if (pause != null)
@@ -524,7 +524,7 @@ namespace NocturneAccess.Systems
             }
         }
 
-        // 0.0.239 (Francesco, 5 Dec 2026): outside the opening, restarting gave a tutorial that could never run (its places cannot be
+        // 0.0.239 (Artemis626, 5 Dec 2026): outside the opening, restarting gave a tutorial that could never run (its places cannot be
         // reached again but in a new game). There it is a non-interactive summary instead, the steps rewritten as explanations, said
         // section by section. Any key cuts a section (NVDA stops speech on a key): it pauses, and F7 continues from that section.
         private static List<string> SummarySections() => new List<string>
@@ -559,7 +559,7 @@ namespace NocturneAccess.Systems
                 + $"{K("key help")} says the keys of the screen you are on, in menus and battles too. " + Tour + " That's the end of the summary.",
         };
 
-        // 0.0.240 (Francesco, 5 Dec 2026): F7 never starts the summary by accident; it is started from the settings row (which closes
+        // 0.0.240 (Artemis626, 5 Dec 2026): F7 never starts the summary by accident; it is started from the settings row (which closes
         // the window first), and F7 then pauses and resumes it. Sections are said only in free exploration (the game's movement
         // routine running, no key held, the mod's last line said); a battle, dialogue box, event or scene that cuts a section only
         // holds it: the section is said again once free exploration is back. A key the player presses while exploring pauses it
@@ -884,7 +884,7 @@ namespace NocturneAccess.Systems
 
         /// <summary>
         /// The difficulty screen opened: a new game starts (0.0.237). A tutorial left unfinished or never started in an earlier game
-        /// starts over, so it is offered again (Francesco's 18:29 session: the file said "Running, 9 steps done" from the morning's
+        /// starts over, so it is offered again (Artemis626's 18:29 session: the file said "Running, 9 steps done" from the morning's
         /// run, the steps left were the hospital's, and the station never offered or said anything). A finished tutorial, or one
         /// switched off in the settings, stays so.
         /// </summary>

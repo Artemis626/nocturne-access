@@ -35,7 +35,7 @@ namespace NocturneAccess.Systems.Navigation
     }
 
     /// <summary>
-    /// The current area's warps (0.0.52; Francesco, 4 Oct 2026: the Amala Network's hidden warps made auto-walk loop and left
+    /// The current area's warps (0.0.52; Artemis626, 4 Oct 2026: the Amala Network's hidden warps made auto-walk loop and left
     /// whole parts of an area out of the Page Up list). Read as data only, offline first:
     /// - which door volumes warp, and where to: the door table (DoorTable.SameAreaWarp: warptype 0 to this field and area,
     ///   arriving at warp_pos); movetype 2 fires as soon as the player walks in (no door model);
@@ -233,9 +233,9 @@ namespace NocturneAccess.Systems.Navigation
         internal static List<WalkGrid.Zone> Zones(int field, int area)
             => All(field, area).Where(w => w.Touch).Select(w => w.Zone).Concat(AwayWarps(field, area).Values).ToList();
 
-        // Walk-on warps into another area (0.0.88; Francesco, 16 Oct 2026: the Ikebukuro Tunnel's marked warps; one kept him from the
+        // Walk-on warps into another area (0.0.88; Artemis626, 16 Oct 2026: the Ikebukuro Tunnel's marked warps; one kept the player from the
         // boss room, as the shortest route crossed it). Door table movetype 3 (WarpAwayMoveType): only in field 26, four of them
-        // (areas 3, 4, 5, 6 to 7, 6, 8, 8; area 5's 01eve_13 at -2700 -3600, 600 x 300, dropped him into area 8 at 21:21:50,
+        // (areas 3, 4, 5, 6 to 7, 6, 8, 8; area 5's 01eve_13 at -2700 -3600, 600 x 300, dropped the player into area 8 at 21:21:50,
         // 21:37:49 and 21:38:50 while walking to 01d_10). Event-named, no script procedure. Kept out of routes like a touch warp;
         // listed as "Warp".
         internal const int WarpAwayMoveType = 3;
@@ -381,7 +381,7 @@ namespace NocturneAccess.Systems.Navigation
         }
 
         /// <summary>
-        /// 1 when the warp lands inside a story volume other than the target's own, else 0 (0.0.159; Francesco, 6 Nov 2026, 14:36: the
+        /// 1 when the warp lands inside a story volume other than the target's own, else 0 (0.0.159; Artemis626, 6 Nov 2026, 14:36: the
         /// chain to area 16's door 01d_20 took 01d_16, whose landing 01pos_16 (4500 2700) lies inside the shadow box 01eve_05: the
         /// alarm on arrival. A walk that starts inside a volume was not counted as crossing it).
         /// </summary>
@@ -398,7 +398,7 @@ namespace NocturneAccess.Systems.Navigation
         /// <summary>
         /// The chain of warps to the target whose walks cross the fewest story events, then the fewest warps (0.0.157), when the
         /// fewest-warps chain crosses one: a cheapest-first search whose steps cost 1 per warp and 100 per story event crossed.
-        /// Francesco, 6 Nov 2026 (13:59 session): the Red Temple's area 16 (field 34) is a maze of rooms joined by same-area doors
+        /// Artemis626, 6 Nov 2026 (13:59 session): the Red Temple's area 16 (field 34) is a maze of rooms joined by same-area doors
         /// with six shadows (sight lines and boxes) between them; read offline (tools/unity/shadowroute.pl), only one chain from its
         /// middle reset tile to the door into area 15's device room crosses none: 01d_11, 01d_03, 01d_15, 01d_22, 01d_17, then 01d_20.
         /// </summary>
@@ -475,7 +475,7 @@ namespace NocturneAccess.Systems.Navigation
 
         /// <summary>
         /// Among the warps that each reach the target in one step, the one whose two walks (to it, then from its landing to the
-        /// target) cross the fewest story events; the first found when tied (0.0.155). Francesco, 5 Nov 2026 (20:59 and 21:11
+        /// target) cross the fewest story events; the first found when tied (0.0.155). Artemis626, 5 Nov 2026 (20:59 and 21:11
         /// sessions): the Red Temple hall's north strip (field 34 area 12) has five doors into the hall, and the first, 01d_06, was
         /// taken every time: its lane south is cut by a shadow's sight line (01eve_02, a flat plane 1800 long), which sets the
         /// alarm and kills the warp device. Only 01d_09's landing lies on the device's side of every line (dump 21:15:30, flooded
@@ -509,7 +509,7 @@ namespace NocturneAccess.Systems.Navigation
 
         /// <summary>
         /// The walk grid's regions joined by this area's warps: every warp with a known arrival (touch warps, and from 0.0.55 ladders
-        /// and doors the player confirms: the Ginza underpass joins its rooms by ladders inside one area, Francesco 5 Oct 2026),
+        /// and doors the player confirms: the Ginza underpass joins its rooms by ladders inside one area, Artemis626 5 Oct 2026),
         /// the regions each is entered from and the region it lands in. Built once per grid and warp list.
         /// </summary>
         private sealed class Graph
@@ -611,7 +611,7 @@ namespace NocturneAccess.Systems.Navigation
             zone.X = sx / corners;
             zone.Z = sz / corners;
             floorY = bottom;
-            // A box can reach below the floor it stands on (0.0.223; Francesco, 2 Dec 2026: the Kagutsuchi Tower warp maze, field 37
+            // A box can reach below the floor it stands on (0.0.223; Artemis626, 2 Dec 2026: the Kagutsuchi Tower warp maze, field 37
             // area 8: pads 01d_04 and 01d_05 span y -250 to 250 round a floor at 0, Y pointing down; their bottom, 250, sought the ring
             // 250 under the floor, found none, and the way on said "beyond doors" from the landing 01d_04 is walked to from). The
             // lowest floor inside the box's height span is the one it is entered on; none: the bottom as before.

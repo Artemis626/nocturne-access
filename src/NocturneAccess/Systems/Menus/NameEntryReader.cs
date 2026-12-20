@@ -90,8 +90,8 @@ namespace NocturneAccess.Systems.Menus
         internal static bool IsOpen => _open;
 
         /// <summary>
-        /// How the screen works (1.0.1; a tester found it very hard to use; Francesco asked for a short spoken help, 9 Dec 2026).
-        /// Mod words, drafts for Francesco. The keys, read offline in Nme_Update: nmeUpdateInputCursor reads
+        /// How the screen works (1.0.1; a tester found it very hard to use; Artemis626 asked for a short spoken help, 9 Dec 2026).
+        /// Mod words, drafts for Artemis626. The keys, read offline in Nme_Update: nmeUpdateInputCursor reads
         /// cmpChkCommonInput(0xF3): bit 0x1 (confirm) calls nmeGetInputChar, bit 0x2 (cancel, C) nmeBackSpace, the directions
         /// move the grid cursor or, at its edge, onto the buttons (nmeUpdateMoveEtcMode); nmeUpdate1st and nmeUpdateInputMode
         /// switch the character set on cmpChkPadPressL1R1 (Q and E on the keyboard, as the side steps); H is the button guide's
@@ -313,12 +313,12 @@ namespace NocturneAccess.Systems.Menus
         }
 
         /// <summary>
-        /// The four image buttons right of the letter grid (0.0.236; Francesco, 5 Dec 2026: silent, and the screen needs them).
+        /// The four image buttons right of the letter grid (0.0.236; Artemis626, 5 Dec 2026: silent, and the screen needs them).
         /// They write no text (22:05 session), so the cursor comes from the game's own data, read offline in
         /// Nme_Draw_EFGIS.nmeDrawFuncIcon (RVA 0x10D5C50): while GBWK.FuncFlag is set and GBWK.CfmFlag is not, it lights the button
         /// at cmpMisc.cmpGetCursorIndex(GBWK.FuncCursor) (CursorPos.Index + Shift): 0 namelist_buttonAnim_r (forward), 1 _l (back),
         /// 2 _del (delete), 3 _end (done). The game has no words for them but the button guide's "Done" (GUIDE_L0034): the rest are
-        /// the mod's words (drafts for Francesco).
+        /// the mod's words (drafts for Artemis626).
         /// </summary>
         private static readonly string[] ButtonWords = { "Cursor forward button", "Cursor back button", "Delete button", "Done button" };
 

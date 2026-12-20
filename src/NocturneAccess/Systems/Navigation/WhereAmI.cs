@@ -11,7 +11,7 @@ using static NocturneAccess.Systems.Navigation.Angles;
 namespace NocturneAccess.Systems.Navigation
 {
     /// <summary>
-    /// Where am I (Delete, 0.0.44; Francesco, 3 Oct 2026: the game has no way to check the current location, most needed on
+    /// Where am I (Delete, 0.0.44; Artemis626, 3 Oct 2026: the game has no way to check the current location, most needed on
     /// the world map). Spoken on demand, from the game's own data:
     /// - the location banner's last text (fieldUI/flocation): the area in dungeons ("Hachiko Intersection"), the district on
     ///   the world map ("Yoyogi Kamizonocho"), which the game rewrites as the marker crosses districts; on the world map
@@ -42,7 +42,7 @@ namespace NocturneAccess.Systems.Navigation
                     return "";
                 int age = ((moon.Age % 16) + 16) % 16;
                 int type = Math.Min(age, 16 - age);
-                string label = type == 0 ? "new" : type == 4 ? "half" : type == 8 ? "full" : type == 1 ? "1 eighth" : $"{type} eighths";   // Francesco: "3 eighths", not "3 slash 8"
+                string label = type == 0 ? "new" : type == 4 ? "half" : type == 8 ? "full" : type == 1 ? "1 eighth" : $"{type} eighths";   // Artemis626: "3 eighths", not "3 slash 8"
                 string trend = age == 0 || age == 8 ? "" : age < 8 ? ", waxing" : ", waning";
                 Log.Detail($"[Nav:Where] Moon age {moon.Age}, type {type}.");
                 return $"Moon {label}{trend}";
@@ -133,7 +133,7 @@ namespace NocturneAccess.Systems.Navigation
                 parts.Add(place.Length > 0 ? $"Overworld, {place}" : "Overworld");
             else
             {
-                // The place's own name before the banner, which is often only the floor ("B1"): Francesco, 5 Oct 2026.
+                // The place's own name before the banner, which is often only the floor ("B1"): Artemis626, 5 Oct 2026.
                 string title = exploring ? PlaceTitle(gb, place) : "";
                 if (title.Length > 0)
                     parts.Add(place.Length > 0 ? $"{title}, {place}" : title);
@@ -150,8 +150,8 @@ namespace NocturneAccess.Systems.Navigation
                     parts.Add($"Nearest: {nearest.Spoken}, {PointsOfInterest.Describe(gb.playerX, gb.playerY, gb.playerZ, nearest)}");
             }
 
-            // The party's macca (0.0.80, Francesco, 14 Oct 2026): first in menus, shops and institutions, where it is what Delete is
-            // pressed for; not while walking (Francesco, 15 Oct 2026, 0.0.82).
+            // The party's macca (0.0.80, Artemis626, 14 Oct 2026): first in menus, shops and institutions, where it is what Delete is
+            // pressed for; not while walking (Artemis626, 15 Oct 2026, 0.0.82).
             // No game loaded (title and load screens: field 0, which no bundle has): no macca, no moon (0.0.174; 18 Nov 2026 the
             // load screen said "0 macca. Moon new.").
             if (GameLoaded)
@@ -160,7 +160,7 @@ namespace NocturneAccess.Systems.Navigation
                 if (macca.Length > 0)
                     parts.Insert(0, macca);
 
-                string moon = MoonPhase();   // last, as Francesco asked (0.0.46)
+                string moon = MoonPhase();   // last, as Artemis626 asked (0.0.46)
                 if (moon.Length > 0)
                     parts.Add(moon);
             }

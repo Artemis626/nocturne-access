@@ -1,4 +1,4 @@
-# The mod's own words (for Francesco's review)
+# The mod's own words
 
 **Spoiler warning:** this document names places, bosses and events of the game that some players may consider spoilers.
 
@@ -6,15 +6,15 @@ Written 22 Nov 2026 for the sanity check. The mod speaks the game's own text whe
 game has it. These words are the mod's own, used where the game draws something only as an image or has no word at all. Each
 needs the developer's consent.
 
-## Chosen or approved by Francesco
+## Chosen or approved by Artemis626
 
-- "Way on." and the way-on lines (Shift+End, his design, 26 Oct 2026); "Way on, Strength." and the stat routes (2 Nov).
-- "Way on, Magic, best Beidou Xingjun, 24 of 25" (the numbers, his request, 20 Nov); ", Mitama bonuses not counted" (20 Nov).
+- "Way on." and the way-on lines (Shift+End, Artemis626's design, 26 Oct 2026); "Way on, Strength." and the stat routes (2 Nov).
+- "Way on, Magic, best Beidou Xingjun, 24 of 25" (the numbers, Artemis626's request, 20 Nov); ", Mitama bonuses not counted" (20 Nov).
 - "Slide" (22 Nov 2026, for the Yurakucho Tunnel's slides).
-- "Examine, true statue" (the Diet Building statue room; Francesco kept it, 23 Nov 2026).
-- "Door, includes an event" (an "Open Door" event with a door row, in the Doors filter; Francesco, 23 Nov 2026).
-- "Entrance to X" and the filter "Entrances" on the world map (was "X entrance", "Doors"; Francesco, 23 Nov 2026).
-- "leads to unexplored doors" / "no unexplored doors behind it" (an explored door, one room deep; Francesco chose the second wording, 23 Nov 2026).
+- "Examine, true statue" (the Diet Building statue room; Artemis626 kept it, 23 Nov 2026).
+- "Door, includes an event" (an "Open Door" event with a door row, in the Doors filter; Artemis626, 23 Nov 2026).
+- "Entrance to X" and the filter "Entrances" on the world map (was "X entrance", "Doors"; Artemis626, 23 Nov 2026).
+- "leads to unexplored doors" / "no unexplored doors behind it" (an explored door, one room deep; Artemis626 chose the second wording, 23 Nov 2026).
 - "You've been warped." (a script move from an event volume, the Diet Building's trick paintings, 22 Nov 2026).
 - "No effect on X." (failed ailment or instakill, 20 Nov).
 - "Block" (a null on a target, 16 Nov); "Insufficient macca" (shop rows, 18 Nov).
@@ -24,7 +24,7 @@ needs the developer's consent.
 - "Ride to elevator for next floor" (the Obelisk cube, 20 Oct).
 - "Walking plane shifted: floor and ceiling have swapped places." (Kabukicho Prison, 15 Oct).
 - "Autopilot off." / "Autopilot on." (the falling minigame, F4, 23 Oct).
-- The Asakusa entrance marks ("7 metres north-west of Mifunashiro", his option 1, 19 Oct).
+- The Asakusa entrance marks ("7 metres north-west of Mifunashiro", Artemis626's option 1, 19 Oct).
 
 ## Never recorded as confirmed (open)
 
@@ -38,7 +38,7 @@ needs the developer's consent.
 - "Secret area reached via warp." (the Fourth Kalpa, 0.0.167); "This area is free from the curse." (the Second Kalpa, 0.0.173).
 - "Door ahead" (first person, 0.0.167); "beyond doors", "via N doors", "No known way there yet", "No path from here.", "Route
   lost.", "Arrived.", "Blocked.", "Warped.", "Walk interrupted by an event." (navigation, 0.0.21 onwards; in use since October,
-  never put to him as wording).
+  never put to the developer as wording).
 - "Door, room" / "passage" / "exit" / "to exit" (door kinds, from the game's door table; the words are the mod's).
 - Battle: "Player turn.", "Enemy turn.", "X's turn", "N press turns left: 1 full and 1 half." (F2), "Critical hit", "Weakness".
 - Key help (F7): "Game keys: ..." and the mod's key list.

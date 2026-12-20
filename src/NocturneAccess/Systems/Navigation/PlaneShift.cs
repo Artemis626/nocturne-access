@@ -9,7 +9,7 @@ using NocturneAccess.Speech;
 namespace NocturneAccess.Systems.Navigation
 {
     /// <summary>
-    /// Kabukicho Prison's mirage (0.0.83; Francesco, 15 Oct 2026: the game is vague when the Umugi Stone shifts the walking
+    /// Kabukicho Prison's mirage (0.0.83; Artemis626, 15 Oct 2026: the game is vague when the Umugi Stone shifts the walking
     /// plane). Using the stone at a "Mysterious Wall" swaps the building for its mirage and back: the game changes the area
     /// (15:20:25 area 19 to 3, "The mirage is disappearing."; 15:24:01 area 1 to 17, "The building has been shrouded in a
     /// mirage."), and the player stays about where they stood.
@@ -20,7 +20,7 @@ namespace NocturneAccess.Systems.Navigation
     /// ones that call fldCommand_FLD_CALL_WAPEX (9 to 14) in those areas. 0.0.83 measured the distance from where the player
     /// stood instead (200 at most): the wall of area 1 puts the player 233 away, so entering the mirage there was never said
     /// (20:46, 20:55, 21:24, 21:45), while the Manikin's hole of area 12 drops 317 away and must not count.
-    /// Said once the game gives control back, after its own messages, in Francesco's words, held against interrupts for HoldMs
+    /// Said once the game gives control back, after its own messages, in Artemis626's words, held against interrupts for HoldMs
     /// (21:29:44: a filter key 0.7 s later cut it).
     /// </summary>
     internal static class PlaneShift

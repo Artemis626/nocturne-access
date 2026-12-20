@@ -9,7 +9,7 @@ using NocturneAccess.Speech;
 namespace NocturneAccess.Systems.Battle
 {
     /// <summary>
-    /// The battle's word popups on a target (0.0.170; Francesco, 16 Nov 2026: a blocked attack on an ally was not said). The HP
+    /// The battle's word popups on a target (0.0.170; Artemis626, 16 Nov 2026: a blocked attack on an ally was not said). The HP
     /// lines speak only HP changes, so a target that takes nothing stayed silent: Beelzebub's Mazandyne at 21:18:23 left Chimera
     /// untouched, Mazionga at 21:23:50 Decarabia, and only the game's miss counter (press4_miss 0 to 1) moved.
     ///
@@ -73,7 +73,7 @@ namespace NocturneAccess.Systems.Battle
                 string who = ActorName(w.Form);
                 if (who.Length == 0)
                     continue;
-                // "Block": the word the game's popup shows (Francesco, 16 Nov 2026).
+                // "Block": the word the game's popup shows (Artemis626, 16 Nov 2026).
                 string text = $"{who}: {(w.Type == MojiNull ? "Block" : "Missed")}.";
                 SpeechManager.Say(text, interrupt: false, force: true);
                 BattleLog.Add(text);

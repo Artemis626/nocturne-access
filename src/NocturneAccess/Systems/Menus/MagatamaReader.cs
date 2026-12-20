@@ -8,7 +8,7 @@ using NocturneAccess.Speech;
 namespace NocturneAccess.Systems.Menus
 {
     /// <summary>
-    /// "Not collected yet." on a Magatama row the player does not have (1.0.3; players' request, Francesco 18 Dec 2026: always
+    /// "Not collected yet." on a Magatama row the player does not have (1.0.3; players' request, Artemis626 18 Dec 2026: always
     /// on, no setting, and without the Magatama's name).
     ///
     /// Read offline (18 Dec 2026): the Magatama screen shows one name, the Magatama under the cursor, drawn by
@@ -57,7 +57,7 @@ namespace NocturneAccess.Systems.Menus
         }
 
         /// <summary>
-        /// The cursor's place on the screen, "7 of 25" (1.0.3, Francesco 18 Dec 2026: collected or not, it helps to move through the
+        /// The cursor's place on the screen, "7 of 25" (1.0.3, Artemis626 18 Dec 2026: collected or not, it helps to move through the
         /// list). `cmpDrawDH.GBWK.SelectPos` (0-based), which `cmpDrawDH.cmpDrawHeartsRoot` passes to
         /// `cmpInitDH.cmpGetHeartsFromPos` to get the Magatama it names (read offline, 18 Dec 2026). Null when unknown.
         /// </summary>

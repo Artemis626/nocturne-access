@@ -7,13 +7,13 @@ namespace NocturneAccess.Systems.Battle
 {
     /// <summary>
     /// What happened in battle, kept per side's turn ("Player turn", "Enemy turn"): actions, results, damage, weakness
-    /// and critical hits, as the battle reader speaks them (Francesco, 2 Oct 2026: "a lot can happen within even just one
+    /// and critical hits, as the battle reader speaks them (Artemis626, 2 Oct 2026: "a lot can happen within even just one
     /// turn"). F5 speaks the previous side's turn and the current one so far, so after the enemies act it says what they
     /// did. Kept until the next battle starts, so it can be heard after the results too.
     /// </summary>
     internal static class BattleLog
     {
-        private const int KeepRounds = 8;   // 0.0.245: the "Longer battle log" setting says these, the last 8 side turns (Francesco: no whole-battle log)
+        private const int KeepRounds = 8;   // 0.0.245: the "Longer battle log" setting says these, the last 8 side turns (Artemis626: no whole-battle log)
 
         private sealed class Round
         {
@@ -55,7 +55,7 @@ namespace NocturneAccess.Systems.Battle
                 SpeechManager.Say("No battle events yet.", interrupt: true, force: true);
                 return;
             }
-            // 0.0.244 (Francesco, 5 Dec 2026): by default the latest turn of each side (the player's and the enemies', in the order
+            // 0.0.244 (Artemis626, 5 Dec 2026): by default the latest turn of each side (the player's and the enemies', in the order
             // they came, with the battle's opening lines when no turn has any yet); "Longer battle log" on (0.0.245): the last 8 side turns kept.
             List<Round> said;
             if (Config.BattleLogFull?.Value ?? false)

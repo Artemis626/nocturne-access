@@ -9,7 +9,7 @@ namespace NocturneAccess.Systems.Battle
     {
         // ---- The stock pick: a dead demon to revive (0.0.149) ----
         //
-        // Francesco, 3 Nov 2026, 15:12:39 (F6 dump): a Balm of Rising on the party's turn lists the dead demons of the stock on the
+        // Artemis626, 3 Nov 2026, 15:12:39 (F6 dump): a Balm of Rising on the party's turn lists the dead demons of the stock on the
         // party panel itself (bparty_window01..04 rewritten: "Hell Biker", "Okuninushi", "Setanta", "Shadow"), with no highlight
         // material and no help banner, and the pick was silent. Read offline (nbPanelProcess.nbPanelStockSelect, RVA 0x23950F0):
         // each frame it draws the panel's rows with nbPanelDrawPP, lighting row r when r equals nbPanelProcess.StockIDListCursor,

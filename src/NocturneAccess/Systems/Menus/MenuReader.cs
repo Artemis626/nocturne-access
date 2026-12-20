@@ -200,7 +200,7 @@ namespace NocturneAccess.Systems.Menus
                 Description = new Regex(@"^Canvas_UI/bmenuset\(Clone\)/bhelp_window/text_mask/TextTM$", RegexOptions.Compiled),
                 ItemDetail = BattleSkills.CostOrCount,           // "Lunge, 4 HP": the cost is drawn as images (2 Oct 2026); items "have 2" (0.0.88)
                 OpeningPrefix = BattleReader.TurnAnnouncement,   // "Pixie's turn" (22:14 session: the acting unit was never said)
-                NoPosition = true,   // the rows are a four-row window: "3 of 4" was the row, not the place in the list (Francesco, 16 Oct 2026, 0.0.89)
+                NoPosition = true,   // the rows are a four-row window: "3 of 4" was the row, not the place in the list (Artemis626, 16 Oct 2026, 0.0.89)
                 // An unusable skill under the cursor is drawn TMC02, not TMC01: the game's cursor, "Unavailable" before it (0.0.125).
                 GameCursor = BattleCursor.MenuSlot,
                 Prefix = BattleCursor.UnusablePrefix,
@@ -251,7 +251,7 @@ namespace NocturneAccess.Systems.Menus
                 Highlight = "<material=\"TMC19\">",
                 TitlePath = "Canvas_UI/magUI(Clone)/magtitle_window/TextTM",
                 Description = new Regex(@"^Canvas_UI/magUI\(Clone\)/magnote/Text(?<line>\d\d)TM$", RegexOptions.Compiled),
-                GamePosition = _ => MagatamaReader.Position(),   // 1.0.3 (Francesco, 18 Dec 2026): "Marogareh, 1 of 25", from the game's cursor
+                GamePosition = _ => MagatamaReader.Position(),   // 1.0.3 (Artemis626, 18 Dec 2026): "Marogareh, 1 of 25", from the game's cursor
                 LinesAreSentences = true,
             },
             // Yes/No prompts outside dialogue (16:49 session): highlighted option TMC08, other TMC22.
@@ -612,7 +612,7 @@ namespace NocturneAccess.Systems.Menus
                 parts.Add(description);
 
             // After a summon the game redraws the Summon list's rows for an instant as the next unit's menu opens: "Mizuchi, level
-            // 34, ..." came 40 ms before "Valkyrie's turn", so the summoned demon sounded like the turn's owner (Francesco, 16 and 17
+            // 34, ..." came 40 ms before "Valkyrie's turn", so the summoned demon sounded like the turn's owner (Artemis626, 16 and 17
             // Oct 2026; every summon in three sessions). Once the list has closed, it opens again only after the battle menu has
             // spoken (backing out of the list goes through it), 0.0.92.
             if (state.Spec.Name == SummonList && opening && _summonClosed)
@@ -700,7 +700,7 @@ namespace NocturneAccess.Systems.Menus
         /// <summary>
         /// A party unit's action began (BattleReader): a Summon list drawn before the battle menu speaks again is the redraw after a
         /// summon (0.0.92). Armed here, not when the list closes (0.0.125): switching between the Item and Summon pages closes the
-        /// list too, and the Summon page was left unsaid (Francesco, 27 Oct 2026, 16:09:54 and 16:09:56).
+        /// list too, and the Summon page was left unsaid (Artemis626, 27 Oct 2026, 16:09:54 and 16:09:56).
         /// </summary>
         internal static void PartyActed() => _summonClosed = true;
 

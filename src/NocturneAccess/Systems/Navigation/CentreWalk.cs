@@ -8,8 +8,8 @@ using NocturneAccess.Core;
 namespace NocturneAccess.Systems.Navigation
 {
     /// <summary>
-    /// Walks the player to the centre of the current cell with the game's own first-person moves (Francesco, 1 Oct 2026:
-    /// a centring key, after collision with objects such as the corridor gurneys slid him sideways). Pads are held for
+    /// Walks the player to the centre of the current cell with the game's own first-person moves (Artemis626, 1 Oct 2026:
+    /// a centring key, after collision with objects such as the corridor gurneys slid the player sideways). Pads are held for
     /// the game exactly as keys would be (docs/NAVIGATION-DESIGN.md section 12):
     /// 1. sideways: pad L1 (Q, side step left) or R1 (E, right) until within half a tick of the centre line;
     /// 2. along the facing: pad U (W) if the centre is ahead; if it is behind, the game has no backward walk, so pad D

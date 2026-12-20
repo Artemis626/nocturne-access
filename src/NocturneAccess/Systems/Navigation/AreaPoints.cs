@@ -7,11 +7,11 @@ using UnityEngine;
 namespace NocturneAccess.Systems.Navigation
 {
     /// <summary>
-    /// Arrival points read offline from the game's area files (Data/AreaPoints.txt, embedded; 0.0.153). Francesco, 5 Nov 2026
+    /// Arrival points read offline from the game's area files (Data/AreaPoints.txt, embedded; 0.0.153). Artemis626, 5 Nov 2026
     /// (13:37 session): in the Amala Temple the game's objects hold no arrival points (WarpMap: "2 of the game's objects searched,
     /// 0 named"), so a same-area door's landing was known only once the player had gone through it. The Red Temple's entrance hall
     /// (field 34 area 11) is a row of cells joined by such doors (01d_06 lands on 01pos_06 at 1500 600, 01d_07 on 01pos_07): the way
-    /// on said "beyond doors, no known way yet" until Francesco took them by hand. The points are the area file's own records
+    /// on said "beyond doors, no known way yet" until the player took them by hand. The points are the area file's own records
     /// (tools/unity/f2pos.pl); the floor under each is found in game, as for a landing in front of a partner door.
     /// </summary>
     internal static class AreaPoints

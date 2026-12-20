@@ -77,7 +77,7 @@ namespace NocturneAccess.Systems.Battle
             _actionActor = ActiveForm(d);
             _actionHpCost = 0;
             // The pick is over. 0.0.128 forgot the target here, but the game draws the target's help a few frames past the confirm,
-            // so the target was said again over the action (Francesco, 29 Oct 2026: "Corpus Sakahagi, HP 1486 of 1600" at 21:26:30.722,
+            // so the target was said again over the action (Artemis626, 29 Oct 2026: "Corpus Sakahagi, HP 1486 of 1600" at 21:26:30.722,
             // again at .873 with "Attack", then the damage). Help drawn just after an action is now ignored (AfterDispText), so the
             // banner counts as gone and the next unit's pick of the same enemy is still said (0.0.133).
             _actionAt = Clock.ElapsedMilliseconds;
@@ -94,11 +94,11 @@ namespace NocturneAccess.Systems.Battle
         }
 
         /// <summary>
-        /// 0.0.248 (Francesco, 7 Dec 2026): a skill that reaches a whole side has no target pick in the game, so nothing said who it
+        /// 0.0.248 (Artemis626, 7 Dec 2026): a skill that reaches a whole side has no target pick in the game, so nothing said who it
         /// hits. The game's rule, read offline from nbMisc.nbGetTargetTypeRuleArea (called by nbActionProcess.SetTarget before
         /// nbTarSelProcess.nbSetTargetProcess): the skill's targettype gives the pick type (0 one unit, 1 every unit of the area,
         /// 2 both sides), its targetarea the side, bit 0x1 the actor's own side and bit 0x2 the other (nbTarSelProcess.CheckFormCursor).
-        /// Said from the player's side: "all friendly units" for the party, "all enemy units" for the enemies (Francesco's words).
+        /// Said from the player's side: "all friendly units" for the party, "all enemy units" for the enemies (Artemis626's words).
         /// Skills with random targets are left as they were (targetrandom set; logged to check).
         /// </summary>
         private static string ScopeWords(datUnitWork_t w, int actor)
@@ -188,7 +188,7 @@ namespace NocturneAccess.Systems.Battle
         }
 
         /// <summary>
-        /// A target's HP, and for an ally its MP too (0.0.233; Francesco, 4 Dec 2026: picking Raidou for a Chakra item said his HP
+        /// A target's HP, and for an ally its MP too (0.0.233; Artemis626, 4 Dec 2026: picking Raidou for a Chakra item said his HP
         /// but not his MP; MP-restoring skills alike). Always, no setting: "Raidou, HP 390 of 390, MP 131 of 171".
         /// </summary>
         private static string TargetPoints(Unit u)
@@ -213,7 +213,7 @@ namespace NocturneAccess.Systems.Battle
         private static long _actionAt = long.MinValue / 2;   // the last action banner (0.0.133)
         private const long ActionTailMs = 500;              // help drawn this soon after an action belongs to the pick just made
 
-        // 0.0.249 (Francesco, 7 Dec 2026, 18:27 session): a skill on a whole side has a confirm step in the game, every unit of the
+        // 0.0.249 (Artemis626, 7 Dec 2026, 18:27 session): a skill on a whole side has a confirm step in the game, every unit of the
         // side lit with no help banner (18:33:59 to 18:34:10: Javelin Rain picked, 11 s with nothing said); 0.0.248 added the words
         // only to the action line, after the cast. Now said while that pick is up, from the pick's own data (ctype 1 a whole area, 2
         // both sides; carea bit 0x1 the party's forms, 0x2 the enemies', nbTarSelProcess.CheckFormCursor). Held GroupHoldMs first:
@@ -251,7 +251,7 @@ namespace NocturneAccess.Systems.Battle
             long seen = Math.Max(_targetCallAt, pick ? _tarSelAt : long.MinValue / 2);
             // The cursor's process runs on through the party's side, so its window alone never closes between two units' picks: a
             // target said with its banner is forgotten once the banner goes, or the next unit's pick of the same enemy was silent,
-            // its banner held back as "already said" (Francesco, 28 Oct 2026, 21:04:49: Setanta after Okuninushi, both on Troll 1;
+            // its banner held back as "already said" (Artemis626, 28 Oct 2026, 21:04:49: Setanta after Okuninushi, both on Troll 1;
             // 0.0.128).
             if (_lastTargetByBanner && now - _targetCallAt > TargetWindowMs)
             {
@@ -307,7 +307,7 @@ namespace NocturneAccess.Systems.Battle
 
             // Without a help banner only a dead ally is a pick (the game draws no banner for it, 0.0.119). The cursor's process also
             // runs as each party turn opens and through auto battle, on living units: "Art, HP 435 of 435" and, after a summon,
-            // "Succubus, HP 306 of 306" cut the turn line and the enemy list (Francesco, 28 Oct 2026: 18 times in one session; 0.0.126).
+            // "Succubus, HP 306 of 306" cut the turn line and the enemy list (Artemis626, 28 Oct 2026: 18 times in one session; 0.0.126).
             // A dead enemy is no pick either: the process runs on it as the last enemy falls ("Naga 2, HP 0 of 264" before the
             // results, 28 Oct 2026, 16:28:45 and 16:00:43; 0.0.127).
             if (now - _targetCallAt > TargetWindowMs && (u.Hp > 0 || form >= FirstEnemy))

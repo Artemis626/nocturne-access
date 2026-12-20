@@ -6,7 +6,7 @@ using NocturneAccess.Speech;
 namespace NocturneAccess.Systems.Navigation
 {
     /// <summary>
-    /// The Red Temple's alarm told by sound (0.0.158; Francesco, 6 Nov 2026: "a simple audio cue with a protective delay should also
+    /// The Red Temple's alarm told by sound (0.0.158; Artemis626, 6 Nov 2026: "a simple audio cue with a protective delay should also
     /// announce the activation of the shadow zone, and vice versa"). In the Amala Temple's Red Temple (field 34, areas 11 to 17) a
     /// shadow sets story flag 1703 (013_01eve_02 and the rest: COMM 0x8), which stops the warp devices and puts the shadows to
     /// sleep; the entrance hall's tiles and area 16's tiles clear it (COMM 0x9). A change is played only once the flag has kept its

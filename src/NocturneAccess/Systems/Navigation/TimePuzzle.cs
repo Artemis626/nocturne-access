@@ -10,7 +10,7 @@ using UnityEngine;
 namespace NocturneAccess.Systems.Navigation
 {
     /// <summary>
-    /// The Obelisk's time puzzles (field 31; 0.0.98, Francesco's choice, 20 Oct 2026): while a glowing sphere's effect is on
+    /// The Obelisk's time puzzles (field 31; 0.0.98, Artemis626's choice, 20 Oct 2026): while a glowing sphere's effect is on
     /// (story flag 1614, set by the sphere's procedure and cleared by "Will you go back?" Yes or by an exit tile), the Pages
     /// list holds only the next tile of the floor's solution ("Next step: Time passed quickly"), so a stray press cannot pick
     /// a wrong tile while the floor's time runs.
@@ -40,8 +40,8 @@ namespace NocturneAccess.Systems.Navigation
         }
 
         // Script area 3 (32F; the sphere 01eve_01): blocks 01pos_03 (1) and 01pos_04 (3); start bridges 01eve_02 (to 03) and
-        // 01eve_03 (to 04); bridge 01eve_07 (03 and 04); exit 01eve_06. 4/8: 3 then 1. Francesco solved it so (20 Oct, 14:34;
-        // his "No" to 01eve_05 was a detour: that tile lies on the way back to the start).
+        // 01eve_03 (to 04); bridge 01eve_07 (03 and 04); exit 01eve_06. 4/8: 3 then 1. The player solved it so (20 Oct, 14:34;
+        // the player's "No" to 01eve_05 was a detour: that tile lies on the way back to the start).
         // Script area 5 (52F; sphere 01eve_05): blocks 08 (3), 09 (1), 10 (4), 11 (2); start bridges 06 (08), 07 (09); bridges
         // 10 (09-08), 11 (10-08), 12 (11-09), 13 (11-10); exits 14, 15. The path onward is 8/8 (Samurai Gamers: 3 steps; Ludo:
         // 1-3-4): 07, 10, 11, exit. (The chest is 4/8, 3-4-2-1-2: 06, 11, 13, 12, 12.)
@@ -103,7 +103,7 @@ namespace NocturneAccess.Systems.Navigation
             (3, "01eve_01"), (5, "01eve_05"), (7, "01eve_30"), (7, "01eve_50"), (11, "01eve_30"), (14, "01eve_30"),
         };
 
-        // Francesco's words (20 Oct 2026, after 52F), said once the last step has ended the puzzle and the player has control.
+        // Artemis626's words (20 Oct 2026, after 52F), said once the last step has ended the puzzle and the player has control.
         internal const string DoneWords = "Puzzle successfully completed, reached other side.";
         private const long DonePendingMs = 15000;
         private const int DoneHoldMs = 3000;
@@ -124,8 +124,8 @@ namespace NocturneAccess.Systems.Navigation
         private const float TileReach = 150f;     // a tile box is 200 wide: the player crosses it within 100 of its centre
 
         /// <summary>
-        /// Whether volume name is a step the game has just fired (0.0.101; Francesco, 20 Oct 2026: "Walk interrupted by an event"
-        /// after every tile distracted him): auto-walk then ends without its stop line, the tile's own scene follows.
+        /// Whether volume name is a step the game has just fired (0.0.101; Artemis626, 20 Oct 2026: "Walk interrupted by an event"
+        /// after every tile distracted the player): auto-walk then ends without its stop line, the tile's own scene follows.
         /// </summary>
         internal static bool StepTaken(string name) => name.Length > 0 && name == _lastStep;
 

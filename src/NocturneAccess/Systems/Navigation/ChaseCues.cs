@@ -10,7 +10,7 @@ using static NocturneAccess.Systems.Navigation.Angles;
 namespace NocturneAccess.Systems.Navigation
 {
     /// <summary>
-    /// The Third Kalpa's chase (0.0.143; Francesco, 2 Nov 2026: cues first, and an off switch he may choose). Raidou (Dante in the
+    /// The Third Kalpa's chase (0.0.143; Artemis626, 2 Nov 2026: cues first, and an off switch the player may choose). Raidou (Dante in the
     /// other edition) is the game's own chase AI, fldTest.fldRun_Dante; read offline and from the 21:49 probe run: while story flag
     /// 2803 is on, fldTest.fldRunEncountChk catches the player within 250 (x-z) and starts a battle; he runs about 750 units a
     /// second, so the cues start far out.
@@ -18,8 +18,8 @@ namespace NocturneAccess.Systems.Navigation
     /// - A pulse (Earcons.ChasePulse, low and soft) while he is within PulseFrom and coming nearer, or within NearAlways whatever
     ///   he does; it repeats faster as he closes in (once a second far out, about seven a second at the catch radius).
     /// - "Raidou moving." when he sets off after standing still (area 4's wait by the door ends, then he hunts).
-    /// - (0.0.143 to 0.0.147: Insert said where he was; removed in 0.0.148, Francesco: with him stopped the key is free.)
-    /// - ChaseOff (config, on by default since 0.0.144; Francesco, 2 Nov 2026, after testing the cues: he is too fast to react to
+    /// - (0.0.143 to 0.0.147: Insert said where he was; removed in 0.0.148, Artemis626: with him stopped the key is free.)
+    /// - ChaseOff (config, on by default since 0.0.144; Artemis626, 2 Nov 2026, after testing the cues: he is too fast to react to
     ///   by ear, an accessibility change stated in the README). Read offline: the AI, his collision, model and sounds run in
     ///   fldTest.fldRunView only while story flags 2803 and 2804 are both on; 2804 is the script's FLD_DANTE_AI_START / STOP flag,
     ///   and fldRunView is the only reader of it. The mod answers evtBitCheck(2804) with false (as FirstPersonView answers 2800:
@@ -35,7 +35,7 @@ namespace NocturneAccess.Systems.Navigation
         private const float NearAlways = 1200f;     // within this: the pulse whatever he does
         private const long SlowestMs = 1000, FastestMs = 140;
         private const long StillMs = 2000;          // standing this long, then moving: "Raidou moving."
-        // Raidou in the Chronicle edition (free DLC), Dante in Maniax (0.0.145; Francesco, 2 Nov 2026: the mod must hold in every
+        // Raidou in the Chronicle edition (free DLC), Dante in Maniax (0.0.145; Artemis626, 2 Nov 2026: the mod must hold in every
         // edition). The game's own test, read offline in AssetBundleCtrl.CheckRaidouDLC: the Chronicle content installed
         // (dds3KernelMain.dds3CheckDLC9) and story flag 3718 on. The Maniax field data (f043m) has the same doors, area files and
         // chase commands; only the partner's pictures differ in its script.
@@ -112,9 +112,9 @@ namespace NocturneAccess.Systems.Navigation
             }
         }
 
-        // The "disabled" line (0.0.146; Francesco, 3 Nov 2026): once after each load or title screen, on first reaching the chase
+        // The "disabled" line (0.0.146; Artemis626, 3 Nov 2026): once after each load or title screen, on first reaching the chase
         // with ChaseOff on (ExploredDoors.ClearAll calls ForgetHeard, as for the way-on tone).
-        // 0.0.149 (Francesco, 3 Nov 2026 13:57 session: the line was cut by the area's arrival page, "It seems as if someone is
+        // 0.0.149 (Artemis626, 3 Nov 2026 13:57 session: the line was cut by the area's arrival page, "It seems as if someone is
         // watching you...", 0.3 s later while the fade still covered the screen): said once the player has been exploring for
         // SettleMs with no dialogue page due or spoken meanwhile, and held against interrupts while it is read.
         private const long SettleMs = 2000;

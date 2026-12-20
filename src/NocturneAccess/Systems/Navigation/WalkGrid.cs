@@ -114,7 +114,7 @@ namespace NocturneAccess.Systems.Navigation
         /// <param name="everyFrame">
         /// Called on every field update (blobber mode, 30 a second): the hidden NPCs, read through the game's NPC table, are
         /// checked at most every HiddenNpcPollMs, so someone the story shows or hides reaches the grid up to that much later
-        /// (Francesco, 2 Oct 2026). A change of area, collision or window rebuilds at once, with a fresh read.
+        /// (Artemis626, 2 Oct 2026). A change of area, collision or window rebuilds at once, with a fresh read.
         /// </param>
         private static bool Ensure(int field, int area, float px, float py, float pz, bool everyFrame)
         {
@@ -415,7 +415,7 @@ namespace NocturneAccess.Systems.Navigation
         /// one stands alone: over at least MarkedMinCells cells, at least half of them with no ground floor, and then only in those
         /// bare cells (0.0.161). Mifunashiro's Third Stratum (field 35 area 7) joins its upper and lower halves by a ramp that exists
         /// only as 0x1 and 0x800 polygons (#32, #33, #185, y 400 to 800): with no floor there, the Mirror Chamber door was "beyond
-        /// doors" until Francesco walked down by hand (7 Nov 2026, 22:19 to 22:22; dumps 22:19:47, 22:20:09). Over all 238 saved
+        /// doors" until the player walked down by hand (7 Nov 2026, 22:19 to 22:22; dumps 22:19:47, 22:20:09). Over all 238 saved
         /// dumps the other 0x1 floors are caps of small wall boxes (under 150 cells) and stay out. The overlays (0x100, 0x800,
         /// 0x1000, 0x2000, 0x8000) stay out too: dozens of them float over empty space, up to 36 000 cells (field 15 area 3), and
         /// would be walked on as air (tools/overlayfloors.pl, tools/navregions.pl NAVMARKED). Returns the cells added.
@@ -465,7 +465,7 @@ namespace NocturneAccess.Systems.Navigation
         /// A cell with no floor at its centre whose two sides, half a cell from the centre north and south (or east and west), lie on
         /// floors within MergeBand of each other takes the higher of the two (0.0.77). Ginza 1F (field 19 area 2): the hall floor
         /// ends at z -1090 and the pocket in front of same-area door 01d_08 starts at -1100; the row of cell centres at -1095 fell
-        /// in that seam, so the pocket, the door and the exit beyond it were "not reachable" from the hall, which Francesco walked
+        /// in that seam, so the pocket, the door and the exit beyond it were "not reachable" from the hall, which the player walked
         /// by hand (14 Oct 2026, 13:40; 4 and 6 Oct too). Checked on all 84 dumps (tools/navregions.pl, NAVSEAM): only Ginza 1F
         /// changes reachability; elsewhere 1 to 4 cells are bridged, joining no region. Returns the cells bridged.
         /// 0.0.138: the sides are probed a cell less 1 from the centre and may differ by a step (StepHeight): the Amala Temple
@@ -531,7 +531,7 @@ namespace NocturneAccess.Systems.Navigation
         // (a stair landing above the room under it) gets a layer where floors on two opposite sides, probed out to the game's body
         // radius (45, fldHit.fldHitChkUnit's dungeon radius), lie within a step of each other and none of its floors is within a step
         // of them. The Kagutsuchi Tower's 187F west stairs (field 32 area 16, dump 26 Nov 2026 14:27:53): a 50-unit gap between the
-        // landing (x -2000) and the first step (x -1950), over 186F's floor, cut 189F off from 187F; Francesco walked across it.
+        // landing (x -2000) and the first step (x -1950), over 186F's floor, cut 189F off from 187F; Artemis626 walked across it.
         private const float BodyProbe = 45f;
 
         // 0.0.230: the gap a body of radius 45 spans is up to 90 wide, wherever in it the cell centre falls. Probing exactly 45 from the
@@ -663,7 +663,7 @@ namespace NocturneAccess.Systems.Navigation
         private static bool Avoided(int k) => _avoid.Length == _state.Length && _avoid[k] != 0 && _avoid[k] != _allow;
 
         // ---- Story events kept out of routes when another way exists (0.0.120) ----
-        // The Amala Network 2's soul room (field 28 area 5; Francesco, 27 Oct 2026): five souls stand across its corridors, each
+        // The Amala Network 2's soul room (field 28 area 5; Artemis626, 27 Oct 2026): five souls stand across its corridors, each
         // raising a barrier when walked into (fldCommand_FLD_ATARI_ON), and Home planned straight through them until the room
         // was sealed. Routes now pay SoftCost for entering the volume of a story event not yet played (those still listed): they cross as few
         // as they can, none where there is a way round (offline, dump 13:39:44: soul 05 and then the west or east soul reach the
@@ -1173,7 +1173,7 @@ namespace NocturneAccess.Systems.Navigation
         /// </summary>
         internal static int StoryCrossings(float px, float py, float pz, float tx, float ty, float tz)
         {
-            // 0.0.159: kept per grid build and story volumes, and quiet (Francesco, 6 Nov 2026: after 0.0.157's chain search the
+            // 0.0.159: kept per grid build and story volumes, and quiet (Artemis626, 6 Nov 2026: after 0.0.157's chain search the
             // Pages list and NVDA slowed down; the log held 3535 plans in three minutes, 375 in one second, each one logged).
             using var probe = Capture.PerfProbe.Time(Capture.PerfProbe.StoryCrossings);
             string key = $"{px:0} {py:0} {pz:0} {tx:0} {ty:0} {tz:0}";
@@ -1321,7 +1321,7 @@ namespace NocturneAccess.Systems.Navigation
         // the Ginza underpass (field 22) the track bed (y 200) runs on as a floor beneath the steps (y 175 to 25), so a cell at the
         // stair's foot holds both; Step took the track bed coming along the tracks and the stair coming down it, and the
         // platforms and the tracks were never joined (dump 6 Oct 14:01, area 8: three B2 regions, one for the tracks, while
-        // Francesco walked between them; tools/navregions.pl). The moves are now the same in both directions.
+        // the player walked between them; tools/navregions.pl). The moves are now the same in both directions.
         private static readonly int[] StepBuf = new int[Layers];
 
         /// <summary>
@@ -1356,7 +1356,7 @@ namespace NocturneAccess.Systems.Navigation
             // y within ContinueBand (20, was 5 and the lowest of those): a ramp rises about 10 a cell, so with 5 it never counted,
             // and Mifunashiro's First Stratum (field 35 area 1) let a route drop from its ramp onto the floor 75 under it; the
             // player climbed the ramp instead, was pushed along the walkway's wall and the walk re-planned the same path three
-            // times (Francesco, 7 Nov 2026, 22:08:54; dump 22:09:42). Floors merge within MergeBand (20), so nearest is one floor.
+            // times (Artemis626, 7 Nov 2026, 22:08:54; dump 22:09:42). Floors merge within MergeBand (20), so nearest is one floor.
             float lowest = float.MaxValue, nearest = float.MaxValue;
             for (int l = 0; l < _count[c]; l++)
             {
@@ -1382,7 +1382,7 @@ namespace NocturneAccess.Systems.Navigation
         // A node with state 3 is free of every wall but the switching blocks standing now: held objects (hoji) whose collision
         // the area's own procedures turn on and off (FieldScript.SwitchedHojis: "atari_hoji_NN" with FLD_ATARI_ON / OFF). The
         // walks and the player's flood never use them; only the "blocks open" flood does (_openBlocks), so the Pages list can
-        // tell a point that the blocks shut off now from one no walk ever reaches (Francesco, 3 Dec 2026: the Kagutsuchi
+        // tell a point that the blocks shut off now from one no walk ever reaches (Artemis626, 3 Dec 2026: the Kagutsuchi
         // Tower's 444F, field 37 area 19, a chain of tiles each dropping the next block, listed only the first tile).
         private static bool _openBlocks;
         private static int _blockedBySwitch;

@@ -8,7 +8,7 @@ using NocturneAccess.Systems.Navigation;
 namespace NocturneAccess.Capture
 {
     /// <summary>
-    /// Log only (0.0.142; Francesco, 2 Nov 2026: step 1 of making the Third Kalpa's chase playable). Raidou (Dante in the
+    /// Log only (0.0.142; Artemis626, 2 Nov 2026: step 1 of making the Third Kalpa's chase playable). Raidou (Dante in the
     /// other edition) is not an NPC but the game's own chase AI, fldTest.fldRun_Dante (FLDRUN_DANTE_t), run by fldTest.fldRunView;
     /// read offline: while story flag 2803 is set, fldTest.fldRunEncountChk catches the player when the x-z distance to him is
     /// under 250. Every SampleMs while that flag is on (and at once when his AI state changes): his state, position, facing,

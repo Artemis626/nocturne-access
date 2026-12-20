@@ -21,10 +21,10 @@ namespace NocturneAccess.Systems.Menus
     /// - the bit order: nbDebugProcess.GetBadString takes the lowest of 12 bits; the game's status icon objects are listed
     ///   in the string literals as steff_shock, freeze, sleep, panic, bind, close, poison, charm, palyze, fly, stone, dead.
     ///   Taken as bits 0 to 11 (unverified in game: every value is logged).
-    /// - the words: the game's own, from its cure help (Francesco's choice, 12 Oct 2026): DATITEMHELP_L0015 "Cures
+    /// - the words: the game's own, from its cure help (Artemis626's choice, 12 Oct 2026): DATITEMHELP_L0015 "Cures
     ///   Bind/Sleep/Panic", L0016 Poison, L0017 Stun, L0018 Charm, L0019 Mute, L0020 Stone (item N's help is L00NN); Fly from
     ///   DATSKILLHELP_L0201 "Turns one foe into a Fly.". The game has no word for dead: "Dead" is the mod's (to confirm with
-    ///   Francesco). Shock and Freeze have no game word: the mod says "Shock" and "Freeze" (Francesco, 4 Nov 2026, 0.0.152).
+    ///   Artemis626). Shock and Freeze have no game word: the mod says "Shock" and "Freeze" (Artemis626, 4 Nov 2026, 0.0.152).
     /// </summary>
     internal static class PartyStatus
     {
@@ -147,9 +147,9 @@ namespace NocturneAccess.Systems.Menus
         }
 
         // ---- A cure used from the menus (0.0.135) ----
-        // Outside battle the game says nothing when an item or skill cures a status: the icon goes and a sound plays (Francesco,
+        // Outside battle the game says nothing when an item or skill cures a status: the icon goes and a sound plays (Artemis626,
         // 30 Oct 2026, 13:42: Dis-Stun on Art, "Art, Stun", then silence). The unit of the row last read in the party pick is watched
-        // for WatchMs; a status it loses is said in Francesco's battle words: "Art: Stun ended."
+        // for WatchMs; a status it loses is said in Artemis626's battle words: "Art: Stun ended."
         private static datUnitWork_t _watch;
         private static string _watchName = "";
         private static int _watchBad;
@@ -205,7 +205,7 @@ namespace NocturneAccess.Systems.Menus
             if (_words != null)
                 return _words;
             // Shock and Freeze (bits 0, 1): the game draws them only as icons (steff_shock, freeze) and has no word for them; the
-            // mod's own words, approved by Francesco, 4 Nov 2026 (Elec hits left Art, Chimera, Quetzalcoatl shocked unsaid).
+            // mod's own words, approved by Artemis626, 4 Nov 2026 (Elec hits left Art, Chimera, Quetzalcoatl shocked unsaid).
             _words = new Dictionary<int, string> { [0] = "Shock", [1] = "Freeze" };
             foreach (var (bit, id, place) in Sources)
             {
@@ -240,7 +240,7 @@ namespace NocturneAccess.Systems.Menus
         }
 
         /// <summary>
-        /// F3 outside battle (0.0.204, Francesco's option C: status at a glance): each party member with HP, MP and statuses, the
+        /// F3 outside battle (0.0.204, Artemis626's option C: status at a glance): each party member with HP, MP and statuses, the
         /// protagonist first. The party is the game's own: datCalc.datPartyDamageFld (the field's poison steps) hurts the
         /// dds3GlobalWork.DDS3_GBWK.unitwork entries whose flag has 0x2 (read offline, 27 Nov 2026); 0x1 marks an owned unit.
         /// </summary>

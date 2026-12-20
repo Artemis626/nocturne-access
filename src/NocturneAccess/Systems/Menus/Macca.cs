@@ -4,7 +4,7 @@ using NocturneAccess.Core;
 namespace NocturneAccess.Systems.Menus
 {
     /// <summary>
-    /// The player's macca (0.0.80; Francesco, 14 Oct 2026: never spoken anywhere). The game draws it only as sprite digits,
+    /// The player's macca (0.0.80; Artemis626, 14 Oct 2026: never spoken anywhere). The game draws it only as sprite digits,
     /// so it comes from game data: dds3GlobalWork.DDS3_GBWK.maka (the reference mod BetterNewGamePlus saves and restores
     /// the player's macca through it). Said by Delete (Where am I) and in the protagonist's Stats summary.
     /// </summary>

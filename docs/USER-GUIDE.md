@@ -2,7 +2,7 @@
 
 **Spoiler warning:** this document names places, bosses and events of the game that some players may consider spoilers.
 
-Draft, started 26 Nov 2026. Written with AI help, to be reviewed by Francesco. Chapters 1 (installing), 9 (settings) and 11 (logs) are written; the others list what they will cover.
+Draft, started 26 Nov 2026. Written with AI help, to be reviewed by Artemis626. Chapters 1 (installing), 9 (settings) and 11 (logs) are written; the others list what they will cover.
 
 ## About this guide
 

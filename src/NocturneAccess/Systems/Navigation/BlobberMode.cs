@@ -11,7 +11,7 @@ using NocturneAccess.Systems.Menus;
 namespace NocturneAccess.Systems.Navigation
 {
     /// <summary>
-    /// Blobber mode, version 2 (docs/NAVIGATION-DESIGN.md sections 11 and 12; Francesco 1 Oct 2026: toggle, on by
+    /// Blobber mode, version 2 (docs/NAVIGATION-DESIGN.md sections 11 and 12; Artemis626 1 Oct 2026: toggle, on by
     /// default; it never changes the game's input, only movement is snapped to the grid; cues never block; fixed-camera
     /// rooms keep the game's own controls; speak only changes).
     ///
@@ -27,7 +27,7 @@ namespace NocturneAccess.Systems.Navigation
     /// Speech (only changes): when the player reaches a cell centre while moving, what changed ahead, left and right
     /// (wall, opening, door); after the game's own turn, the facing and what is ahead.
     ///
-    /// F3 (RequestCentre, Francesco 1 Oct 2026): CentreWalk walks to the centre of the current cell with the game's own
+    /// F3 (RequestCentre, Artemis626 1 Oct 2026): CentreWalk walks to the centre of the current cell with the game's own
     /// moves (after collision slid the player off the grid), then speaks "Centred." with the facing and all three sides.
     /// </summary>
     internal static class BlobberMode

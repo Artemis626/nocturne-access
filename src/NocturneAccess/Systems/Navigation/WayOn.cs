@@ -11,7 +11,7 @@ using NocturneAccess.Speech;
 namespace NocturneAccess.Systems.Navigation
 {
     /// <summary>
-    /// Shift+End, the way on (0.0.118; Francesco, 26 Oct 2026: the Labyrinth of Amala is near unsolvable without a sighted
+    /// Shift+End, the way on (0.0.118; Artemis626, 26 Oct 2026: the Labyrinth of Amala is near unsolvable without a sighted
     /// player's map, so its route comes from walkthroughs, as the Obelisk's puzzles did). Says "Way on." and selects the
     /// area's onward point, then speaks End's line for it (name and directions); Home then walks there. The Pages list stays
     /// as it was: only the point chosen is kept listed (across rooms, like a landmark) until the player leaves the area.
@@ -32,7 +32,7 @@ namespace NocturneAccess.Systems.Navigation
         internal static bool IsMarked(int field, int area, string name)
             => field == _markField && area == _markArea && Marked.Contains(name);
 
-        // ---- The tone (0.0.122; Francesco, 27 Oct 2026) ----
+        // ---- The tone (0.0.122; Artemis626, 27 Oct 2026) ----
         // Once per area with a way on: when the player first has control there after a save is loaded (the title screen and a
         // load forget what was heard: ExploredDoors.ClearAll), and on first entering each such area.
         private static readonly HashSet<(int, int)> Heard = new HashSet<(int, int)>();
@@ -47,8 +47,8 @@ namespace NocturneAccess.Systems.Navigation
         }
 
         // ---- Choosing again after the way on's own door (0.0.180) ----
-        // Francesco, 21 Nov 2026 (14:16:50): the Fifth Kalpa's area 18 is a chain of same-area doors. Its way-on door 01d_09 put
-        // him beside the exit 01d_10 (first in the area's list), but the selected point stayed 01d_09, now behind him, and End said
+        // Artemis626, 21 Nov 2026 (14:16:50): the Fifth Kalpa's area 18 is a chain of same-area doors. Its way-on door 01d_09 put
+        // the player beside the exit 01d_10 (first in the area's list), but the selected point stayed 01d_09, now behind them, and End said
         // "Explored door, no unexplored doors behind it. Beyond doors, no known way yet". When the game moves the player through the
         // chosen way-on door inside the area, the way on chooses again, silently, once the player has control: End and Home
         // then go to the next way-on point.
@@ -65,7 +65,7 @@ namespace NocturneAccess.Systems.Navigation
             Log.Detail($"{Tag} Field {field} area {area}: the way-on door {name} taken inside the area; choosing again.");
         }
 
-        /// <summary>The way on is on (0.0.198, Francesco: some players dislike this kind of guidance; config WayOnEnabled, settings window).</summary>
+        /// <summary>The way on is on (0.0.198, Artemis626: some players dislike this kind of guidance; config WayOnEnabled, settings window).</summary>
         internal static bool Enabled => Config.WayOnEnabled?.Value ?? true;
 
         /// <summary>Turned off: the chosen point is no longer kept in the Pages list, and nothing is chosen again.</summary>
@@ -134,7 +134,7 @@ namespace NocturneAccess.Systems.Navigation
             // 15's 01d_07 (its landing inside the shadow 01eve_04: the alarm on purpose) was left out (14:34:08).
             if (WalkGrid.SoftZoneAt(w.DestX, w.DestZ) >= 0)
                 return false;
-            // The landing must lie in the player's own part, warps kept out (0.0.225; Francesco, 3 Dec 2026: the Kagutsuchi Tower warp
+            // The landing must lie in the player's own part, warps kept out (0.0.225; Artemis626, 3 Dec 2026: the Kagutsuchi Tower warp
             // maze, field 37 area 8, has no walls between its corridors, only warp pads; the walk test went across the pads, so
             // 01d_04, the only way from the landing to 01d_08, was "land where the player can walk already: left out").
             int own = WalkGrid.RegionAt(gb.playerX, gb.playerY, gb.playerZ);
@@ -159,7 +159,7 @@ namespace NocturneAccess.Systems.Navigation
             }
             if (FourthKalpaCues.InChallenge(gb.fieldID, gb.areaID))
             {
-                // 0.0.168: no way on beyond the Twelve Meters of Eternity, by Francesco's choice; say why (16 Nov 2026).
+                // 0.0.168: no way on beyond the Twelve Meters of Eternity, by Artemis626's choice; say why (16 Nov 2026).
                 Log.Detail($"{Tag} Field {gb.fieldID} area {gb.areaID}: beyond the Twelve Meters of Eternity, the challenge line.");
                 SpeechManager.Say(FourthKalpaCues.ChallengeWords, interrupt: true, force: true);
                 return;
@@ -187,7 +187,7 @@ namespace NocturneAccess.Systems.Navigation
             Marked.UnionWith(names);
             List<Poi> pois = PointsOfInterest.Build(gb);
             List<Poi> candidates = names.Select(n => pois.FirstOrDefault(q => q.Names.Contains(n))).Where(q => q != null).ToList();
-            // Equal highest stats: the nearer stat route first (Francesco: the nearest, or any).
+            // Equal highest stats: the nearer stat route first (Artemis626: the nearest, or any).
             if (Tied.Count > 1)
                 candidates = candidates.Where(q => Tied.Overlaps(q.Names)).OrderBy(q => q.Distance)
                                        .Concat(candidates.Where(q => !Tied.Overlaps(q.Names))).ToList();
@@ -199,8 +199,8 @@ namespace NocturneAccess.Systems.Navigation
             // 29 Oct 2026, 15:15: the north door "via 1 door" was chosen, and the walk to the pair ran into a pixie that sends the
             // player back to area 15, four times running).
             // A warp or same-area door whose landing the player can already walk to leads nowhere new: it is the one just taken, or
-            // its far side is this room (0.0.153; Francesco, 5 Nov 2026, 13:47: the White Temple's beam 01d_22, area 22, put him
-            // on 01pos_51, and the way on named the same beam three times, "No path from here", until he took a door by hand).
+            // its far side is this room (0.0.153; Artemis626, 5 Nov 2026, 13:47: the White Temple's beam 01d_22, area 22, put the player
+            // on 01pos_51, and the way on named the same beam three times, "No path from here", until the player took a door by hand).
             var spent = candidates.Where(q => q.Reachable && LandsWithinReach(gb, q)).ToList();
             if (spent.Count > 0 && spent.Count < candidates.Count)
             {
@@ -249,7 +249,7 @@ namespace NocturneAccess.Systems.Navigation
             PointsOfInterest.Select(gb, pick);
             if (!speak)
                 return;
-            // A stat route says its stat (mod words Francesco kept, 2 Nov 2026): "Way on, Strength."
+            // A stat route says its stat (mod words Artemis626 kept, 2 Nov 2026): "Way on, Strength."
             string word = pick.Names.Select(n => RouteWord.TryGetValue(n, out string w) ? w : null).FirstOrDefault(w => w != null);
             string lead = word != null ? $"Way on, {word}. " : Words + " ";
             if (pick.Names.Any(Alarming.Contains))
@@ -290,7 +290,7 @@ namespace NocturneAccess.Systems.Navigation
             return names.Count > 0;
         }
 
-        // ---- Stat routes (0.0.141; Francesco, 2 Nov 2026) ----
+        // ---- Stat routes (0.0.141; Artemis626, 2 Nov 2026) ----
         // The Third Kalpa's three wings lead to the same ladder down, each behind doors that test one stat ("Voice of the Door":
         // prm_PLAYER_GET_PARAM, passed when the stat is at least the number). "01eve_01@S15" is a Strength route needing 15
         // (S Strength, M Magic, L Luck: the game's param ids 0, 2, 5). The route of the player's highest stat is kept; first among
@@ -299,7 +299,7 @@ namespace NocturneAccess.Systems.Navigation
         private static readonly HashSet<string> Tied = new HashSet<string>(StringComparer.Ordinal);
         private static readonly Dictionary<string, string> RouteWord = new Dictionary<string, string>(StringComparer.Ordinal);
 
-        // ---- Demon test doors (0.0.175; Francesco, 20 Nov 2026: the Fifth Kalpa's way on) ----
+        // ---- Demon test doors (0.0.175; Artemis626, 20 Nov 2026: the Fifth Kalpa's way on) ----
         // The Fifth Kalpa's "Voice of the Door" asks the player to choose a demon (fldCommand_FLD_ANAHORI_INIT / GET, script
         // commands 0x161 / 0x162) and passes when prm_NAKAMA_GET_PARAM (0x171, datCalc.datGetNakamaParam(did, id)) of that demon
         // is at least the number: "01eve_03@dM25" is a door needing a demon with Magic 25 (ids as the Third Kalpa's: S 0, M 2,
@@ -328,10 +328,10 @@ namespace NocturneAccess.Systems.Navigation
                     continue;
                 (string Name, int Have) best = BestDemon(s.Id);
                 bool passes = best.Name != null && best.Have >= need;
-                // The numbers too (Francesco, 20 Nov 2026): "Way on, Magic, no demon of yours passes yet: best Beidou Xingjun,
+                // The numbers too (Artemis626, 20 Nov 2026): "Way on, Magic, no demon of yours passes yet: best Beidou Xingjun,
                 // 24 of 25." / "Way on, Agility, Raidou, 25 of 20."
-                // When none passes, the door ignores Mitama fusion bonuses, which the Stats screen adds in silently (Francesco,
-                // 20 Nov 2026, his choice: Clotho said Magic 26 and failed at 22; 0.0.179).
+                // When none passes, the door ignores Mitama fusion bonuses, which the Stats screen adds in silently (Artemis626,
+                // 20 Nov 2026, Artemis626's choice: Clotho said Magic 26 and failed at 22; 0.0.179).
                 RouteWord[v] = passes ? $"{s.Word}, {best.Name}, {best.Have} of {need}"
                     : best.Name != null ? $"{s.Word}, {NoDemonWords}: best {best.Name}, {best.Have} of {need}, {MitamaWords}"
                     : $"{s.Word}, {NoDemonWords}";
@@ -343,7 +343,7 @@ namespace NocturneAccess.Systems.Navigation
         /// <summary>
         /// The demon the door would accept with the most of a stat. Only the units the game's own pick offers count
         /// (fldMain.fldAnahoriSelectInit, read offline 20 Nov 2026: unitwork 0 to 15 whose flag has 0x1 and none of 0x4, 0x10,
-        /// 0x800, with HP above 0): Raidou was named for the Agility door and is not in the game's list (Francesco, 20 Nov 2026,
+        /// 0x800, with HP above 0): Raidou was named for the Agility door and is not in the game's list (Artemis626, 20 Nov 2026,
         /// 0.0.178). datGetNakamaParam reads the base stat only, without the Mitama bonus the Stats screen adds: Clotho shown
         /// with Magic 26 and Matador with Agility 22 after Mitama fusions both failed (21:54, 21:59), as the game reads them.
         /// </summary>
@@ -417,7 +417,7 @@ namespace NocturneAccess.Systems.Navigation
 
         /// <summary>The volume name of a candidate whose flag condition holds now, else null.</summary>
         // 0.0.158: "!01d_07-1703": taking this point sets off the Red Temple's alarm on purpose (its landing lies inside a shadow);
-        // the way on says so first (Francesco, 6 Nov 2026, asked for the warning; the words are the mod's).
+        // the way on says so first (Artemis626, 6 Nov 2026, asked for the warning; the words are the mod's).
         private static readonly HashSet<string> Alarming = new HashSet<string>(StringComparer.Ordinal);
         private const string AlarmWords = "Sets off the alarm on purpose.";
 
@@ -433,7 +433,7 @@ namespace NocturneAccess.Systems.Navigation
         }
 
         // 0.0.165: several conditions, all to hold: "01d_16+2003-2004" (the Third Kalpa's second traversal, after flag 2003 and
-        // before the Fourth Kalpa's switch sets 2004; Francesco, 13 Nov 2026).
+        // before the Fourth Kalpa's switch sets 2004; Artemis626, 13 Nov 2026).
         // 0.0.197: '>' and '<' test a moving block of this area instead of a story flag: "01eve_06>1>7" holds once the held
         // objects 1 and 7 are at their path end (fldGlobal.fldGbChkGimic(field, area + 1, hojiID) not 0: the game's own gimmick
         // flag, set by OBJ_PATH_MOVE when a ride ends), "01eve_07<7" while 7 is not. The Kagutsuchi Tower's 186F to 188F lifts
@@ -489,7 +489,7 @@ namespace NocturneAccess.Systems.Navigation
                     int hash = line.IndexOf('#');
                     string[] parts = (hash >= 0 ? line.Substring(0, hash) : line).Split(new[] { ' ', '\t' }, StringSplitOptions.RemoveEmptyEntries);
                     // "16 until 74": the field's way on holds only while story flag 74 is off (0.0.133: Yoyogi Park's pixies leave
-                    // with Sakahagi's defeat, and Francesco wants no way on there afterwards).
+                    // with Sakahagi's defeat, and Artemis626 wants no way on there afterwards).
                     if (parts.Length == 3 && parts[1] == "until" && int.TryParse(parts[0], out int uf) && int.TryParse(parts[2], out int flag))
                     {
                         Until[uf] = flag;

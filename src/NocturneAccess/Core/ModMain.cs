@@ -21,7 +21,7 @@ namespace NocturneAccess.Core
     {
         internal const string ModName = "Nocturne Access";
         internal const string ModVersion = "1.0.3";
-        internal const string ModAuthor = "Francesco";
+        internal const string ModAuthor = "Artemis626";
 
         public override void OnInitializeMelon()
         {
@@ -61,7 +61,7 @@ namespace NocturneAccess.Core
             GameFlagWatch.Install();
             ScriptWarps.Install();
             ModSettings.Install();
-            // Capture.FadeWatch.Install(): off since 0.0.182 (Francesco, 21 Nov 2026: the black screen comes from moving through doors
+            // Capture.FadeWatch.Install(): off since 0.0.182 (Artemis626, 21 Nov 2026: the black screen comes from moving through doors
             // faster than the game's transition, with the way on and Home chaining doors; on 0.0.178 to 0.0.181; Capture/FadeWatch.cs kept).
             BlobberMode.Init();
             NavProbe.Install();
@@ -116,13 +116,13 @@ namespace NocturneAccess.Core
             ("fourth kalpa cues", FourthKalpaCues.Tick),
             ("time puzzle", TimePuzzle.Tick),
             // ("pipe probe", PipeProbe.Tick): off since 0.0.151 (the falling minigame's autopilot was built from it and verified 23 Oct 2026; Capture/PipeProbe.cs kept)
-            // ("chase probe", ChaseProbe.Tick): off since 0.0.148 (Francesco, 3 Nov 2026; the chase is off by default; Capture/ChaseProbe.cs kept for a later accessible chase)
+            // ("chase probe", ChaseProbe.Tick): off since 0.0.148 (Artemis626, 3 Nov 2026; the chase is off by default; Capture/ChaseProbe.cs kept for a later accessible chase)
             ("chase cues", ChaseCues.Tick),
             ("puzzle warning", PuzzleWarning.Tick),
             ("camera cue", CameraCue.Tick),
             ("prize gifts", Systems.PrizeGifts.Tick),
             ("tutorial", Systems.Tutorial.Tick),
-            // ("magatama probe", Capture.MagatamaProbe.Tick): off since 0.0.223 (Francesco, 1 Dec 2026: the missing Magatama is Murakumo, seen on screen; Capture/MagatamaProbe.cs kept)
+            // ("magatama probe", Capture.MagatamaProbe.Tick): off since 0.0.223 (Artemis626, 1 Dec 2026: the missing Magatama is Murakumo, seen on screen; Capture/MagatamaProbe.cs kept)
             ("script warps", ScriptWarps.Tick),
             ("pipe autopilot", PipePilot.Tick),
             ("way-on tone", WayOn.Tick),

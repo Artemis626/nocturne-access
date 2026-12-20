@@ -8,8 +8,8 @@ using NocturneAccess.Speech;
 namespace NocturneAccess.Systems.Navigation
 {
     /// <summary>
-    /// Descriptive cues for the Labyrinth of Amala's Fourth Kalpa (field 44; 0.0.168, Francesco, 16 Nov 2026: no way on there, a
-    /// few spoken descriptions instead). All read offline from the field's bundle (`research/gamedata/f044`) and his logs:
+    /// Descriptive cues for the Labyrinth of Amala's Fourth Kalpa (field 44; 0.0.168, Artemis626, 16 Nov 2026: no way on there, a
+    /// few spoken descriptions instead). All read offline from the field's bundle (`research/gamedata/f044`) and the play-test logs:
     ///
     /// - Cursed floors: the damage reaction (fldPlayer.fldPlayerAct 52) came only in areas 2 and 4 (11 Nov 21:29, 13 Nov 21:42
     ///   to 21:50, 44 steps); their floors carry no damage attribute (dump 13 Nov 21:46:36: Attr 0x0, 0x800, 0x1000 only), so the
@@ -18,7 +18,7 @@ namespace NocturneAccess.Systems.Navigation
     /// - The Twelve Meters of Eternity: the corridor in B1 (area 10), procedure 011_01eve_01, reads the moon
     ///   (evtCommand_GET_MOON, script command 0x25) and calls door row 64 at phase 0 (area 23, 01pos_04: the Wicked King's side),
     ///   61 at odd phases (area 11, Hell's Vault), 63 at phases 2 and 6 (area 20, Hell's Maze), else 62 (area 14, the beams).
-    ///   Areas 11 to 26 have no auto-map record: the game hides the map there from everyone. Francesco chose areas 11 to 26 for
+    ///   Areas 11 to 26 have no auto-map record: the game hides the map there from everyone. Artemis626 chose areas 11 to 26 for
     ///   the challenge line, on arrival and on Shift+End (WayOn.Speak).
     /// - The secret: arriving in area 23 straight from area 10 is the new-moon walk through the corridor. A sighted player sees
     ///   the different place; a Soul in area 3 hints at it (F044INF_L0136), nothing else does.
@@ -52,8 +52,8 @@ namespace NocturneAccess.Systems.Navigation
         // ladder 01d_02 to area 25 (door rows 132, 144), after it to their twins 24 and 26 (rows 131, 143; F042.WAP); 13 and 24 share
         // one area file (f042_014.f2 = f042_025.f2), as the Fourth Kalpa's cursed area 2 and its twin 3 share a layout. The Soul by
         // area 14's door says "It's cursed, y'know." (F042INF_L0055) or "The curse has been undone." (L0056). Not seen in game yet:
-        // Francesco crossed after Beelzebub (18 Nov 2026), so only the uncursed twins.
-        // 0.0.202: the Kagutsuchi Tower's upper floors (field 36; Francesco, 26 Nov 2026: "cursed tiles", the line as in the Fourth
+        // The player crossed after Beelzebub (18 Nov 2026), so only the uncursed twins.
+        // 0.0.202: the Kagutsuchi Tower's upper floors (field 36; Artemis626, 26 Nov 2026: "cursed tiles", the line as in the Fourth
         // Kalpa on first entering the area; the game's own damage sound marks each tile). Unlike the Kalpas, patches of tiles with
         // Attr 0x4000 (dump 26 Nov 18:55:00, area 0); read offline from the area files (research/gamedata/f036, tools/unity/f2dump.pl):
         // areas 0 (20 polygons), 1 (10), 2 (9), 3 (11), 4 (4) and 6 (7); none in the other areas, nor in field 32.
@@ -67,7 +67,7 @@ namespace NocturneAccess.Systems.Navigation
 
         private const int SecondKalpa = 42;
         private const int EfreetArea = 16;   // B3, Efreet (the Star Key chain): beyond the cursed areas 13 and 25
-        internal const string FreeWords = "This area is free from the curse.";   // Francesco's words, 18 Nov 2026
+        internal const string FreeWords = "This area is free from the curse.";   // Artemis626's words, 18 Nov 2026
 
         private const int KingFlag = 276;   // the door rows' gate to the uncursed twins: set with the Wicked King's defeat
         private const string LiftedId = "<F044INF_L0078>";   // "The curse has been lifted." (the area 8 Soul's line)
@@ -132,13 +132,13 @@ namespace NocturneAccess.Systems.Navigation
             string line = null;
             bool secret = false;
             bool wasCursed = Cursed(oldField, oldArea), isCursed = Cursed(field, area);
-            // In the tower the cursed areas adjoin one another, so the line comes on entering each of them (Francesco: "when first
+            // In the tower the cursed areas adjoin one another, so the line comes on entering each of them (Artemis626: "when first
             // entering the area"), not only on leaving a clear one.
             if (isCursed && (!wasCursed || (TowerCursed(field, area) && (oldField != field || oldArea != area))))
                 line = CursedWords;
             else if (wasCursed && !isCursed)
                 line = ClearWords;
-            // Efreet's room, by any way in (Francesco, 18 Nov 2026: a label instead of a way on); it replaces the clear line.
+            // Efreet's room, by any way in (Artemis626, 18 Nov 2026: a label instead of a way on); it replaces the clear line.
             if (field == SecondKalpa && area == EfreetArea && oldArea != area)
                 line = FreeWords;
 

@@ -9,7 +9,7 @@ using NocturneAccess.Speech;
 namespace NocturneAccess.Systems.Navigation
 {
     /// <summary>
-    /// A thud when the player walks into a wall (0.0.83; Francesco, 15 Oct 2026: unlike Strange Journey, this game has no such
+    /// A thud when the player walks into a wall (0.0.83; Artemis626, 15 Oct 2026: unlike Strange Journey, this game has no such
     /// sound). While a movement key is held (in first person W only: A, D and S turn) and the player has not moved for
     /// StillMs while not turning, the game's collision has stopped them: one thud (Earcons.Thud). It sounds again only after
     /// the player has moved or let go. Only the player's own keys count (PadInput.Real), never the mod's walks.

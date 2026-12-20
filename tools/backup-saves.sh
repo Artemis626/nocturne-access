@@ -1,5 +1,5 @@
 #!/bin/bash
-# Backs up Francesco's save files into save-backups/<date_time>/ (git-ignored; 21 Nov 2026, before mod changes that write to the
+# Backs up the developer's save files into save-backups/<date_time>/ (git-ignored; 21 Nov 2026, before mod changes that write to the
 # game's save state, such as the Geis gift of 0.0.181). Copies the game's save folder (SMT3HDDATA.sav holds every save file and the
 # suspend data; SMT3HDCONFIG the options) and the mod's per-save explored doors (UserData/NocturneAccess/Explored).
 # Run with the game closed, so the files are not mid-write: bash tools/backup-saves.sh [label]

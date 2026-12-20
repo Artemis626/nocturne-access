@@ -210,7 +210,7 @@ namespace NocturneAccess.Systems.Menus
         }
 
         /// <summary>
-        /// The skill cursor (0.0.71; Francesco, 12 Oct 2026: choosing the skill to give up at a level-up, "Skill slots are full.
+        /// The skill cursor (0.0.71; Artemis626, 12 Oct 2026: choosing the skill to give up at a level-up, "Skill slots are full.
         /// Please select a skill to discard.", was silent). UI dump 15:02:35: the rows are obtainedText (sskill_obtained01..08),
         /// the highlighted one drawn TMC21 ("Plead"), the others TMC00; its description in skillHelp (sfeature/skillhelp_mask/
         /// TextTM_full, "Ask for Macca and items."). statusUI.skillCurObj holds one cursor object per row. A move is spoken
@@ -250,7 +250,7 @@ namespace NocturneAccess.Systems.Menus
         }
 
         /// <summary>
-        /// The Cathedral's manual skill inheritance (0.0.77; Francesco, 14 Oct 2026: "Select Skills" on the fusion result was
+        /// The Cathedral's manual skill inheritance (0.0.77; Artemis626, 14 Oct 2026: "Select Skills" on the fusion result was
         /// silent). F6 dumps 13:36:22 and 13:36:27: the question in skill_select_parts/commode/TextTM ("Which skill will you
         /// inherit?"), five list rows skill_select/menu_skill/menu_skill_window/menuskill_top and menuskill_base02..05 (TextTM,
         /// the highlighted one TMC01, the window scrolls), the skill's description in skill_select/menu_skill/menu_note/
@@ -350,9 +350,9 @@ namespace NocturneAccess.Systems.Menus
 
         /// <summary>
         /// The list row drawn TMC01 and its window row (0 to 4), or "" and -1. A skill already chosen is drawn TMC02 under the
-        /// cursor as well, with no highlight, and the list fell silent on it (Francesco, 28 Oct 2026, 15:45 UI dump: Mediarama,
+        /// cursor as well, with no highlight, and the list fell silent on it (Artemis626, 28 Oct 2026, 15:45 UI dump: Mediarama,
         /// inherited, TMC02 in menuskill_base04 with mSkillSelectCur 3): with no row lit the game's cursor row is taken, and a
-        /// row drawn TMC02 is said "Unavailable" first (Francesco's word for the battle menu, 27 Oct 2026; 0.0.127).
+        /// row drawn TMC02 is said "Unavailable" first (Artemis626's word for the battle menu, 27 Oct 2026; 0.0.127).
         /// </summary>
         private static string InheritRow(Transform root, out int windowRow)
         {
@@ -384,7 +384,7 @@ namespace NocturneAccess.Systems.Menus
             return (under.text ?? "").Contains("<material=\"TMC02\">") ? $"{UnusableWord}. {name}" : name;
         }
 
-        private const string UnusableWord = "Unavailable";   // Francesco's word (27 Oct 2026)
+        private const string UnusableWord = "Unavailable";   // Artemis626's word (27 Oct 2026)
 
         private static TMP_Text InheritRowText(Transform root, int i)
             => Component(root, $"skill_select/menu_skill/menu_skill_window/{InheritRows[i]}/TextTM");
@@ -583,7 +583,7 @@ namespace NocturneAccess.Systems.Menus
                 parts.Add($"Level {level.Value}");
             AddPair(parts, "HP", Number(_ui.ObjNowHp), Number(_ui.ObjMaxHp));
             AddPair(parts, "MP", Number(_ui.ObjNowMp), Number(_ui.ObjMaxMp));
-            // The protagonist's briefing says the party's macca (0.0.80, Francesco); not on the Cathedral's tabs.
+            // The protagonist's briefing says the party's macca (0.0.80, Artemis626); not on the Cathedral's tabs.
             if (tab.Length == 0 && Macca.IsProtagonist(level, Number(_ui.ObjMaxHp), Number(_ui.ObjMaxMp)))
             {
                 string macca = Macca.Spoken();

@@ -11,7 +11,7 @@ using NocturneAccess.Speech;
 namespace NocturneAccess.Systems.Battle
 {
     /// <summary>
-    /// An ailment or instakill that does not take (0.0.176; Francesco, 20 Nov 2026: "No effect on X.", his words). The game draws
+    /// An ailment or instakill that does not take (0.0.176; Artemis626, 20 Nov 2026: "No effect on X.", chosen wording). The game draws
     /// no word for it: Binding Cry on all foes (20 Nov 13:28:48) left no popup and no status, so nothing was said.
     ///
     /// When an action banner lands for a skill (actor nowcommand 1) whose datNormalSkill entry carries an ailment chance

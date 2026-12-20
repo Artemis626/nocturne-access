@@ -10,7 +10,7 @@ using UnityEngine;
 namespace NocturneAccess.Systems.Navigation
 {
     /// <summary>
-    /// Which way a lift goes (0.0.206; Francesco, 27 Nov 2026: the map shows each lift's direction, as it does a ladder's, but the
+    /// Which way a lift goes (0.0.206; Artemis626, 27 Nov 2026: the map shows each lift's direction, as it does a ladder's, but the
     /// game's prompt only says "Ride"). The auto-map draws an up or a down arrow on every lift: its icon records
     /// (fldAutoMap.pfldAmArea[area].pSB[].pIcon[]) carry type 2 on lifts that go up and type 3 on lifts that go down, checked
     /// against the scripts' destinations on every saved dump with Ride volumes: the Obelisk (field 31), the Kagutsuchi Tower's
@@ -24,7 +24,7 @@ namespace NocturneAccess.Systems.Navigation
         internal const int RidePrompt = 5;   // fldPanel.inputpanel_mes0[5], "Ride" (the script prompt table in every dump)
         private const uint UpIcon = 2, DownIcon = 3;
         private const float SpotReach = 150f;
-        internal const string UpWords = "lift goes up", DownWords = "lift goes down";   // Francesco's words, 27 Nov 2026
+        internal const string UpWords = "lift goes up", DownWords = "lift goes down";   // Artemis626's words, 27 Nov 2026
 
         private struct Icon { public uint Type; public float X, Y, Z; }
 
@@ -74,7 +74,7 @@ namespace NocturneAccess.Systems.Navigation
         /// 0.0.230: a Ride with no arrow on the auto-map whose spot holds exactly two event volumes, one high above the other, is the
         /// top or the bottom of one riding block's shaft: the lower goes up, the upper goes down. The Kagutsuchi Tower's field 37
         /// area 23 (dumps 3 Dec 2026): block 1 rides between 01eve_01 (y -600) and 01eve_02 (y -3100) at 250 2250, the map draws
-        /// no arrow on any of the area's four blocks (Francesco: "these elevators lack tags"). Blocks that move sideways say nothing.
+        /// no arrow on any of the area's four blocks (Artemis626: "these elevators lack tags"). Blocks that move sideways say nothing.
         /// </summary>
         private static string Stacked(fldGlobalWork_t gb, string name, Vector4 p, IList<float> others)
         {

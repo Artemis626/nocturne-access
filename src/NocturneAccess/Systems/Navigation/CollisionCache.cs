@@ -48,7 +48,7 @@ namespace NocturneAccess.Systems.Navigation
         /// A trigger, never a wall (0.0.93): the dungeon hit test (`fldHit.fldHitChkUnit`) branches on each of these bits to
         /// automap names, block openings or the sky, and none of those branches stops the player; only polygons with none of
         /// them reach the blocking test. Asakusa area 8's stairs carry a slanted 0x8000 polygon (#139) across their whole
-        /// width: as a wall it cut the overworld exit off the walking map, while Francesco walked the stairs.
+        /// width: as a wall it cut the overworld exit off the walking map, while the player walked the stairs.
         /// 0x400 is left out on purpose: the hit test skips it too, but its polygons carry a TomeIdx ("stopper") and Ginza's
         /// four tall 0x400 boxes may block through code not yet read; they stay walls, as before.
         /// </summary>
@@ -131,7 +131,7 @@ namespace NocturneAccess.Systems.Navigation
         // player's position before testing the stored points. So the polygon really stands at its points plus that position.
         // The Nihilo cube hall (field 20 area 17) authors its gates twice: closed at x 1000 to 3600 and open 5000 further east;
         // when a switch moves a held object's matter 5000 west (its gimmick at the path end), the open gates stand in the room
-        // and the closed ones 5000 west of it. Francesco walked through "solid" cubes on 10 Oct 2026, 21:35 (x 1318, z 600 to
+        // and the closed ones 5000 west of it. The player walked through "solid" cubes on 10 Oct 2026, 21:35 (x 1318, z 600 to
         // 2340); the mod's map, reading the stored points, had nothing reachable there ("0 of 0").
         // The copy adds the matter position to the points and the plane; every MoveCheckMs each polygon's point plus its current
         // matter position is compared with the copy, so a moving gimmick rebuilds the map, logged.

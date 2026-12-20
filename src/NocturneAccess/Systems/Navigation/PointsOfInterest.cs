@@ -13,7 +13,7 @@ namespace NocturneAccess.Systems.Navigation
 {
     internal enum PoiKind { Door, Person, ItemBox, Place, Event }
 
-    /// <summary>The Page Up list's filters (Shift+Page Up / Page Down, Francesco 4 Oct 2026), in their order; All first.</summary>
+    /// <summary>The Page Up list's filters (Shift+Page Up / Page Down, Artemis626 4 Oct 2026), in their order; All first.</summary>
     internal enum PoiCategory { All, Doors, Rooms, Exits, Warps, Ladders, Souls, Demons, ItemBoxes, Actions, Events, Unexplored }
 
     internal sealed class Poi
@@ -33,7 +33,7 @@ namespace NocturneAccess.Systems.Navigation
         public bool HasFront => NX * NX + NZ * NZ > 0.25f;
         /// <summary>
         /// A story event that is an upright plane (box sizez 0 with a horizontal facing): the game fires it only when the player
-        /// walks through it, so a walk to it goes through to the far side (0.0.209; Francesco, 27 Nov 2026: the Kagutsuchi Tower's
+        /// walks through it, so a walk to it goes through to the far side (0.0.209; Artemis626, 27 Nov 2026: the Kagutsuchi Tower's
         /// magic blocks, field 36 area 12, `01eve_03`: the first-person walk ended 64 short of the plane, "Near the story event",
         /// and the way on named the same tile again and again). CX, CZ: the plane's facing.
         /// </summary>
@@ -46,7 +46,7 @@ namespace NocturneAccess.Systems.Navigation
         /// <summary>
         /// A walk-on warp into another area named as a door (01d_NN), not an event: a ledge the game expects the player to drop off
         /// into a lower area (the Kagutsuchi Tower, fields 36 and 37: area 20 01d_01 to area 13). Said "Drop to lower floor"
-        /// (Francesco, 3 Dec 2026: "Warp" hid that the game expects a fall). Field 26's event-named walk-on warps stay "Warp".
+        /// (Artemis626, 3 Dec 2026: "Warp" hid that the game expects a fall). Field 26's event-named walk-on warps stay "Warp".
         /// </summary>
         public bool Drop => AwayWarp && ResName.StartsWith("01d_", StringComparison.Ordinal);
         public bool World;              // on the world map (FieldState.WorldMap): doors are entrances to places, heights are terrain
@@ -66,7 +66,7 @@ namespace NocturneAccess.Systems.Navigation
         public bool Action, Story, Jump;
         /// <summary>
         /// An event whose game prompt is "Open Door" (prompt 2): listed with the doors, "Door, includes an event, passage"
-        /// (Francesco, 23 Nov 2026, 0.0.189: the Diet Building's Central Tower 2F door to East Wing 2F, 01eve_03, plays the
+        /// (Artemis626, 23 Nov 2026, 0.0.189: the Diet Building's Central Tower 2F door to East Wing 2F, 01eve_03, plays the
         /// statue's scene first and only then becomes a door; under Actions it was missed). The kind comes from its door row
         /// whatever the flag (DoorTable.KindOf anyFlag).
         /// </summary>
@@ -128,7 +128,7 @@ namespace NocturneAccess.Systems.Navigation
         {
             get
             {
-                // The game's own prompt for it, "Climb Ladder" or "Descend Ladder" (PANELMES 6 / 7, 0.0.75; Francesco, 13 Oct
+                // The game's own prompt for it, "Climb Ladder" or "Descend Ladder" (PANELMES 6 / 7, 0.0.75; Artemis626, 13 Oct
                 // 2026: ladders into other areas had lost their way since 0.0.74); else the place name and the mod's up / down.
                 string prompt = LadderDir > 0 ? FieldScript.PanelText(ClimbPrompt) : LadderDir < 0 ? FieldScript.PanelText(DescendPrompt) : "";
                 if (prompt.Length > 0)
@@ -140,7 +140,7 @@ namespace NocturneAccess.Systems.Navigation
         private const int ClimbPrompt = 6, DescendPrompt = 7;
 
         /// <summary>
-        /// A landmark, listed from anywhere in a dungeon area (Francesco, 17 Oct 2026, 0.0.90: fourteen unidentifiable doors reachable
+        /// A landmark, listed from anywhere in a dungeon area (Artemis626, 17 Oct 2026, 0.0.90: fourteen unidentifiable doors reachable
         /// from any point made the list confusing): a door or room the game names (Terminal, S-Terminal, Stone Cave, Mysterious
         /// Wall; Name from its place pad) or an exit to the overworld. Its way is said ("via 2 doors"), or "beyond doors" when none
         /// is known. Everything else (plain doors, ladders, item boxes, people, events) is listed only where the player can walk to
@@ -160,7 +160,7 @@ namespace NocturneAccess.Systems.Navigation
 
         /// <summary>
         /// In the Pages list (0.0.251): reachable, behind switching blocks, or the way on Shift+End chose. A landmark with no known
-        /// way there is no longer listed (Francesco, 7 Dec 2026: Shinjuku Medical Center, field 15 area 4, listed the S-Terminal
+        /// way there is no longer listed (Artemis626, 7 Dec 2026: Shinjuku Medical Center, field 15 area 4, listed the S-Terminal
         /// and Healing Room doors a floor below, "no known way there yet", crowding the filters). Listed (above) still serves the
         /// way on's own fall-back to a landmark beyond doors.
         /// </summary>
@@ -176,7 +176,7 @@ namespace NocturneAccess.Systems.Navigation
         public string State => Explored ? "explored" : Empty ? "empty" : "";
 
         /// <summary>
-        /// Where a plain door leads (0.0.78; Francesco, 14 Oct 2026, options 1 and 2): the game's name of the field it leads into
+        /// Where a plain door leads (0.0.78; Artemis626, 14 Oct 2026, options 1 and 2): the game's name of the field it leads into
         /// (FldNameData.GetFieldName, known before any visit; DestinationIsField), else the location banner the game showed on
         /// arriving through it (ExploredDoors.DestinationOf), unless that is the banner shown here. "" when not known.
         /// </summary>
@@ -195,7 +195,7 @@ namespace NocturneAccess.Systems.Navigation
         public string Leads = "";
 
         /// <summary>A door walked into (movetype 2) at the end of a run of steep, shallow steps into another area of this field:
-        /// an escalator (Ikebukuro's East Hall, 14 Oct 2026; Francesco chose the word). EscalatorDir +1 up, -1 down, 0 not known.</summary>
+        /// an escalator (Ikebukuro's East Hall, 14 Oct 2026; Artemis626 chose the word). EscalatorDir +1 up, -1 down, 0 not known.</summary>
         public bool Escalator;
         public int EscalatorDir;
 
@@ -207,7 +207,7 @@ namespace NocturneAccess.Systems.Navigation
         /// <summary>The door table's kind as said: "exit" is left out when the field it leads into is named.</summary>
         private string ShownKind => DestinationIsField && DoorKind == "exit" ? "" : DoorKind;
 
-        /// <summary>"Explored door to East Hall 1F, passage", "Door to Mantra's Headquarters", "Escalator up, passage" (Francesco,
+        /// <summary>"Explored door to East Hall 1F, passage", "Door to Mantra's Headquarters", "Escalator up, passage" (Artemis626,
         /// 14 Oct 2026: "explored" before the door); inside a sentence the mod's words in lower case, the game's names as they are.</summary>
         private string DoorPhrase(bool inSentence)
         {
@@ -225,7 +225,7 @@ namespace NocturneAccess.Systems.Navigation
         public bool NextStep;            // the Obelisk time puzzle's next tile (TimePuzzle, 0.0.98): the only point listed
         public string StepAnswer = "";   // the answer its question needs ("No"), or ""
 
-        /// <summary>"Next step: Time passed quickly", "Next step: Will you go back? Answer No." (Francesco chose "Next step", 20 Oct 2026).</summary>
+        /// <summary>"Next step: Time passed quickly", "Next step: Will you go back? Answer No." (Artemis626 chose "Next step", 20 Oct 2026).</summary>
         private string StepPhrase(bool inSentence)
         {
             string what = Detail.Length > 0 ? Detail : "Story event";
@@ -245,7 +245,7 @@ namespace NocturneAccess.Systems.Navigation
             : Kind == PoiKind.Event ? (Slide ? "slide" : Story ? "story event" : Name.Length > 0 ? "event, " + Name : "event")
             : PlainDoor ? DoorPhrase(true)
             : DoorKind.Length > 0 || ToWorld ? Spoken.ToLowerInvariant()
-            : Kind == PoiKind.Door && World && Name.Length > 0 ? "entrance to " + Name + (Mark.Length > 0 ? ", " + Mark : "")   // 0.0.187 (Francesco): "walking to entrance to Asakusa"
+            : Kind == PoiKind.Door && World && Name.Length > 0 ? "entrance to " + Name + (Mark.Length > 0 ? ", " + Mark : "")   // 0.0.187 (Artemis626): "walking to entrance to Asakusa"
             : (State.Length > 0 ? State + " " : "") + (Name.Length > 0 || Soul || Demon ? Label : Label.ToLowerInvariant());
 
         /// <summary>Something beyond the plain label is known (End says it first).</summary>
@@ -314,23 +314,23 @@ namespace NocturneAccess.Systems.Navigation
         // field script; fldWap.fldDoor_Find2 case 4) wait on prompt 3, "Jump Off" (ETC_EN PANELMES_L0003).
         private const int JumpMoveType = 4, JumpPrompt = 3, LadderMoveType = 5;
 
-        // Ways a sighted player picks by eye, marked after the game's own prompt (Francesco's words; the others stay unmarked
+        // Ways a sighted player picks by eye, marked after the game's own prompt (Artemis626's words; the others stay unmarked
         // for exploration). The Obelisk 61F to 70F (field 31 area 5): five cubes in a row at z 1250, 01eve_05 to 01eve_13 west to
         // east; each rides its rail (path_hoji_03 to 07) to an end point on 70F (006_01eve_NN: 01pos_06, 08, 10, 12, 14). Only
         // 01eve_07's, 01pos_08 at -250 3250, lies on the platform of the lift to 77F (01eve_26, 6 metres on; dump 20 Oct
-        // 21:04:46), the second cube from the left facing north (Francesco, 20 Oct 2026, after much trial and error).
+        // 21:04:46), the second cube from the left facing north (Artemis626, 20 Oct 2026, after much trial and error).
         /// <summary>The Labyrinth of Amala: field 40 (the entrance, "Labyrinth of Amala") and its Kalpas from 41 ("First Kalpa",
         /// dumps 22 Oct 2026), taken as 41 to 45.</summary>
         internal static bool Labyrinth(int field) => field >= 40 && field <= 45;
         private const int LabyrinthSwitchPad = 5;   // BASYO41_L0005 to BASYO45_L0005 "Switch"; field 40 has pads 1 to 3 only
 
-        // ---- The Kagutsuchi Tower's 167F doors (0.0.196; Francesco, 25 Nov 2026) ----
+        // ---- The Kagutsuchi Tower's 167F doors (0.0.196; Artemis626, 25 Nov 2026) ----
         // Field 32: the hub, area 0, has four doors at the 167F level (y -3600) on the cardinal axes, each paired with door
         // 01d_03 of one route area, which the route's lift (01eve_01 / 02) reaches from 162F; only the door of the player's Reason
         // opens, and the game says so nowhere. Read offline (f032.bf, 001_start): flag 146 puts the arrival at 01pos_31 (north),
         // 147 at 01pos_32 (west), 145 at 01pos_29 (east), none of them at 01pos_33 (south); AppMedia's tower chart: "Yosuga east,
-        // Musubi west, Shijima north, other south" (https://appmedia.jp/?p=5582803). Francesco (no Reason) opened the south one.
-        // The game's words for the Reasons (F032INF_L0010 to L0012); "none" is the mod's (Francesco kept it, 25 Nov 2026). Door table rows
+        // Musubi west, Shijima north, other south" (https://appmedia.jp/?p=5582803). The player (no Reason) opened the south one.
+        // The game's words for the Reasons (F032INF_L0010 to L0012); "none" is the mod's (Artemis626 kept it, 25 Nov 2026). Door table rows
         // (F032.WAP): area 1 01d_03 to 01pos_04 (0, 6450), area 4 to 01pos_08 (-6450, 0), area 7 to 01pos_11 (0, -6450), area 10
         // to 01pos_15 (6450, 0); back: 01d_04, 01d_08, 01d_11, 01d_15.
         private static readonly Dictionary<(int Field, int Area, string Volume), string> ReasonDoors = new Dictionary<(int, int, string), string>
@@ -350,13 +350,13 @@ namespace NocturneAccess.Systems.Navigation
             [(31, 5, "01eve_07")] = "to elevator for next floor",
         };
 
-        // ---- The Diet Building's statue room (0.0.190; Francesco, 23 Nov 2026) ----
+        // ---- The Diet Building's statue room (0.0.190; Artemis626, 23 Nov 2026) ----
         // East Wing 1F (field 33 area 23): eight "Examine" statues; the voice asks to find its "true self". Sighted players look
         // for the statue whose floor reflection shows no figure (Samurai Gamers, Game8), which leads to Mot. Read offline
         // (f033.bf): 024_start, while flag 1687 is off, sets 1687, clears 1688 to 1691 and sets one of them at random; the
         // true statue is 01eve_01 with 1688, 01eve_03 with 1689, 01eve_05 with 1690, 01eve_06 with 1691 (it sets 1686 and
         // 2327); 01eve_02, 04, 07, 08 are never true. A wrong pick clears 1687 (a new draw on the next entry) and
-        // 024_randcallfield sends the player away. The true one says ", true statue" (mod words, Francesco kept them) while 1687 is on
+        // 024_randcallfield sends the player away. The true one says ", true statue" (mod words, Artemis626 kept them) while 1687 is on
         // and 1686 off.
         private static readonly (string Volume, int Flag)[] TrueStatues = { ("01eve_01", 1688), ("01eve_03", 1689), ("01eve_05", 1690), ("01eve_06", 1691) };
         private const int StatueDrawn = 1687, StatueFound = 1686;
@@ -396,7 +396,7 @@ namespace NocturneAccess.Systems.Navigation
             return "";
         }
 
-        // The Labyrinth entrance's shafts (field 40 area 0; Francesco, 2 Nov 2026: five "Hole" points told apart only by sight). Each
+        // The Labyrinth entrance's shafts (field 40 area 0; Artemis626, 2 Nov 2026: five "Hole" points told apart only by sight). Each
         // one's procedure (001_01eve_02 to 06, f040.bf) ends in FLD_CALL_WAPEX 66 to 70, the door rows whose u10 is the Kalpa's field
         // (41 to 45; the 20:59:50 dump's door table): the point says the game's name of that field ("to First Kalpa").
         private static readonly Dictionary<(int Field, int Area, string Volume), int> KalpaShafts = new Dictionary<(int, int, string), int>
@@ -418,7 +418,7 @@ namespace NocturneAccess.Systems.Navigation
         // Rag's Jewelry and the Cathedral lost their names and were taken for plain doors, "explored"); Shibuya's were under 700.
         private const float PadMaxSize = 1000f;
         // 0.0.161: or a long thin pad: Mifunashiro's S-Terminal pad (field 35 area 4, basyo 2, polygon #264) is 1100 by 600, and its
-        // door 01d_03 was a plain "Door, passage" (Francesco, 7 Nov 2026). Over all saved dumps this admits only it and field 18
+        // door 01d_03 was a plain "Door, passage" (Artemis626, 7 Nov 2026). Over all saved dumps this admits only it and field 18
         // area 2's basyo 5 (600 by 1110); every pad admitted before stays.
         private const float PadMaxLong = 1200f, PadMaxArea = 700000f;
 
@@ -458,7 +458,7 @@ namespace NocturneAccess.Systems.Navigation
                 Vector4 p = h.sisei.pos;
                 int basyo = -1;
                 string placeName = h.resourceType == 10 ? PlaceName(gb.fieldID, pads, p.x, p.y, p.z, EventName.IsMatch(name) ? EventOnPad : PadReach, out basyo) : "";
-                // The Labyrinth's switches (0.0.149; Francesco, 3 Nov 2026: the Third Kalpa's area 6 listed them as rooms) stand on
+                // The Labyrinth's switches (0.0.149; Artemis626, 3 Nov 2026: the Third Kalpa's area 6 listed them as rooms) stand on
                 // the game's "Switch" pad (place name 5 in every Kalpa, BASYO41_L0005 to BASYO45_L0005): they are actions, as the
                 // switches of area 5 with no pad are, so the pad's name is not taken.
                 if (Labyrinth(gb.fieldID) && EventName.IsMatch(name) && basyo == LabyrinthSwitchPad)
@@ -512,7 +512,7 @@ namespace NocturneAccess.Systems.Navigation
                 // 12's sight line 01eve_09, a plane 2400 long at yaw 166, and area 16's 01eve_06, a box 1800 by 300 at yaw -78, were
                 // left out as area triggers by their upright rectangles, so routes never went round them).
                 bool roomSized = kind == PoiKind.Event && (world ? RoomSized(box) : RoomSizedTurned(box, p, i));
-                // What the volume's own script does now (FieldScript, 0.0.71; Francesco, 12 Oct 2026: "Event" was too vague,
+                // What the volume's own script does now (FieldScript, 0.0.71; Artemis626, 12 Oct 2026: "Event" was too vague,
                 // switches and jump-offs are actions): an action is spoken with the game's prompt and narration, a story event
                 // as such, and one with nothing to do now (played already, or off in the game's on/off table) is left out.
                 ScriptVerdict script = null;
@@ -531,7 +531,7 @@ namespace NocturneAccess.Systems.Navigation
                             placeDetail += (placeDetail.Length > 0 ? ", " : "") + "to " + to;
                     }
                 }
-                // A named spot whose script only asks to examine it (0.0.254; Francesco, 8 Dec 2026: Shinjuku Medical Center's Vending
+                // A named spot whose script only asks to examine it (0.0.254; Artemis626, 8 Dec 2026: Shinjuku Medical Center's Vending
                 // Machine, place pad BASYO15_L0017 on event volume 02eve_08, "Examine: The vending machine isn't working", was listed
                 // under Rooms): an action, not a room, and no landmark.
                 bool placeExamine = false;
@@ -553,10 +553,10 @@ namespace NocturneAccess.Systems.Navigation
                         Skipped.Add($"{name} room-sized, an area trigger ({script})");
                         continue;
                     }
-                    // No procedure for it in the field's script: the game has nothing to run there (0.0.78; Francesco, 14 Oct 2026:
+                    // No procedure for it in the field's script: the game has nothing to run there (0.0.78; Artemis626, 14 Oct 2026:
                     // Talk prompts in the Mantra Headquarters prison that did nothing). 01eve_04 of field 24 areas 13 and 14 was kept
                     // as "Event, Talk" from a prompt learned while a prisoner stood beside it; the only such volumes in 92 dumps.
-                    // Unless the game's door table lists it: then it is a door with an event's name (0.0.87; Francesco, 16 Oct 2026:
+                    // Unless the game's door table lists it: then it is a door with an event's name (0.0.87; Artemis626, 16 Oct 2026:
                     // the Ikebukuro Tunnel's stairs were missing). Field 26 area 0's 01eve_01 (movetype 2, walked into, to area 1,
                     // the "Platform"), area 1's 01eve_01 / 02 / 03 (to areas 0, 18, 19). The prison phantoms are not in the table.
                     if (script.Outcome == ScriptOutcome.Missing && script.Reason == "no such procedure"
@@ -572,9 +572,9 @@ namespace NocturneAccess.Systems.Navigation
                     }
                     // 0.0.163: the 0.0.71 safety net (a volume whose prompt was once seen stayed listed though the dry run found
                     // nothing to do) is gone. Across the 20 archived sessions it held one volume only: Nyx's Lounge's 01eve_01
-                    // (field 19 area 6), Loki's "Talk" from before he left, a phantom event (Francesco, 11 Nov 2026).
+                    // (field 19 area 6), Loki's "Talk" from before he left, a phantom event (Artemis626, 11 Nov 2026).
                     // 0.0.185: an event volume whose scene is played and whose door-table row a story flag has switched on is a
-                    // door now (the Diet Building's 01eve_02 after the statue scene, flag 1672: Francesco, 22 Nov 2026, the door
+                    // door now (the Diet Building's 01eve_02 after the statue scene, flag 1672: Artemis626, 22 Nov 2026, the door
                     // vanished with the event).
                     if (script != null && script.Outcome == ScriptOutcome.Inactive && DoorTable.GatedRowOn(gb.fieldID, gb.areaID, name))
                     {
@@ -596,7 +596,7 @@ namespace NocturneAccess.Systems.Navigation
                     continue;
                 }
                 // A door the game jumps down through (door table movetype 4: Assembly of Nihilo B12's 01d_03, 01d_05, 01d_06 land
-                // on B13; the game's prompt "Jump Off", 11 Oct 2026, 21:55:14): an action, not a room (Francesco, 12 Oct 2026).
+                // on B13; the game's prompt "Jump Off", 11 Oct 2026, 21:55:14): an action, not a room (Artemis626, 12 Oct 2026).
                 bool jump = kind == PoiKind.Door && !world && DoorTable.MoveTypeOf(gb.fieldID, gb.areaID, name) == JumpMoveType;
                 bool awayWarp = kind == PoiKind.Door && !world && WarpMap.IsAwayWarp(gb, i);
                 bool generic = kind == PoiKind.Door && placeName.Length == 0 && !world;   // world map entrances lead to places, not rooms
@@ -628,20 +628,20 @@ namespace NocturneAccess.Systems.Navigation
                         if (!learned.Equals(here, StringComparison.OrdinalIgnoreCase))
                             destination = learned;
                     }
-                    // The Labyrinth of Amala (0.0.109, Francesco chose it, 22 Oct 2026): its areas have no names and its doors all
+                    // The Labyrinth of Amala (0.0.109, Artemis626 chose it, 22 Oct 2026): its areas have no names and its doors all
                     // said "Door"; the game's door table says which area each leads to before any visit: the area's name where the
                     // game has one, else "area N" (the game's area number). 0.0.149: the area's name is the banner learned through
                     // any door into it; the game's own area-name table is a list of floors there, not indexed by area
                     // (FldNameData.GetAreaName(43, 7) gives AREA43_L0007 "Burial Chamber" for a corridor whose banner is "B3":
-                    // Francesco, 3 Nov 2026).
-                    // 0.0.172 (Francesco, 17 Nov 2026: early areas' landmarks are not named): elsewhere too for a door already
+                    // Artemis626, 3 Nov 2026).
+                    // 0.0.172 (Artemis626, 17 Nov 2026: early areas' landmarks are not named): elsewhere too for a door already
                     // gone through, since doors walked before 0.0.78 (14 Oct 2026) never learned a destination (Shibuya's Club
                     // Inferno door, 17/6/01d_02, first learned on 17 Nov at 16:37:19).
                     if (destination.Length == 0 && (Labyrinth(gb.fieldID) || ExploredDoors.IsExplored(gb.fieldID, gb.areaID, name))
                         && DoorTable.Leads(gb.fieldID, gb.areaID, name, out int lf, out int la)
                         && lf == gb.fieldID && la >= 0 && la != gb.areaID)
                     {
-                        // 0.0.164 (Francesco's A1, 12 Nov 2026): no "area N" any more: the game's area numbers are loading chunks
+                        // 0.0.164 (Artemis626's A1, 12 Nov 2026): no "area N" any more: the game's area numbers are loading chunks
                         // (the Fourth Kalpa's Hell's Maze is one grid split into areas 19 to 22). An area whose banner is not
                         // known yet (never entered: the 11 Nov 2026 "area 22" and "area 19") says only "Door"; the banner is learned
                         // on the first arrival and then names every door into that area.
@@ -673,7 +673,7 @@ namespace NocturneAccess.Systems.Navigation
                     CX = nx,
                     CZ = nz,
                     Distance = (float)Math.Sqrt((p.x - px) * (p.x - px) + (p.z - pz) * (p.z - pz)),
-                    Explored = generic && !toWorld && ExploredDoors.IsExplored(gb.fieldID, gb.areaID, name),   // an exit to the overworld is used again and again: never "explored" (Francesco, 0.0.45)
+                    Explored = generic && !toWorld && ExploredDoors.IsExplored(gb.fieldID, gb.areaID, name),   // an exit to the overworld is used again and again: never "explored" (Artemis626, 0.0.45)
                     Warp = kind == PoiKind.Door && !world && WarpMap.TouchWarp(gb, i) != null,
                     AwayWarp = awayWarp,
                     Empty = kind == PoiKind.ItemBox && Opened(takara),
@@ -785,8 +785,8 @@ namespace NocturneAccess.Systems.Navigation
                 FarSidesOfPairs(gb, kept, px, py, pz);
             if (!world)
                 MarkLadders(gb, kept);
-            // Beyond warps (0.0.52): a point no walk reaches may be reached by taking warps (Francesco, 4 Oct 2026: parts of the Amala
-            // Network were missing from the list until he stood in them). From 0.0.55 ladders and same-area doors too (the Ginza
+            // Beyond warps (0.0.52): a point no walk reaches may be reached by taking warps (Artemis626, 4 Oct 2026: parts of the Amala
+            // Network were missing from the list until the player stood in them). From 0.0.55 ladders and same-area doors too (the Ginza
             // underpass, 5 Oct 2026: its rooms in one area are joined by ladders, and everything past one was left out).
             if (grid && !world && WarpMap.All(gb.fieldID, gb.areaID).Any(w => w.HasDest))
                 foreach (Poi q in kept.Where(q => !q.Reachable))
@@ -806,11 +806,11 @@ namespace NocturneAccess.Systems.Navigation
             // player has gone through (Ginza underpass area 4, 5 Oct 2026). Also learns this area's door links for later routes.
             if (grid && !world)
                 AreaRoutes.Mark(gb, kept);
-            // Dungeons only: on the world map unreachable entrances stay left out (Francesco, 16 Oct 2026: listing them would fill
+            // Dungeons only: on the world map unreachable entrances stay left out (Artemis626, 16 Oct 2026: listing them would fill
             // every overworld zone with places out of reach; 0.0.85 tried it and was reverted in 0.0.86).
             if (!world)
                 MarkLaddersAndExits(gb, kept);
-            // Exits and doors to exits are landmarks too (Francesco, 17 Oct 2026, 0.0.91): "to exit" is known only now.
+            // Exits and doors to exits are landmarks too (Artemis626, 17 Oct 2026, 0.0.91): "to exit" is known only now.
             foreach (Poi q in kept.Where(q => !world && !q.Reachable && !q.Redundant && q.Landmark))
             {
                 if (q.HeldLegs != null)
@@ -832,7 +832,7 @@ namespace NocturneAccess.Systems.Navigation
                 ListResetWarps(gb, kept);
                 // The story events still listed (not played yet) are gone round by routes where another way exists (0.0.120).
                 // 0.0.130: not those whose every path only puts the player just past them (Yoyogi Park's unguarded catwalks).
-                // 0.0.160: by each volume's turned shape (Francesco, 6 Nov 2026, 14:51: Home from area 16's door 01d_22 to 01d_17
+                // 0.0.160: by each volume's turned shape (Artemis626, 6 Nov 2026, 14:51: Home from area 16's door 01d_22 to 01d_17
                 // walked west then south through the shadow box 01eve_05, 1400 by 400 at yaw 56; its upright rectangle held 01d_17
                 // itself, so the walk counted the box as the target's own and crossed it freely. Offline, dump 14:54:13 with the
                 // six shadows turned: 01pos_22 and 01d_17 share the room's south-east part).
@@ -851,7 +851,7 @@ namespace NocturneAccess.Systems.Navigation
         }
 
         /// <summary>
-        /// Francesco, 6 Oct 2026 (after Matador):
+        /// Artemis626, 6 Oct 2026 (after Matador):
         /// - ladders are their own kind, said "Ladder up" or "Ladder down" from where their landing lies; the far end of a ladder
         ///   the player can walk to is left out ("Ladder door, here, downstairs, via 1 ladder" was the top of the ladder in front);
         /// - Terminal doors, stairs and other exits, and every named door, are always listed while on this map, even when no way
@@ -861,13 +861,13 @@ namespace NocturneAccess.Systems.Navigation
         /// <summary>
         /// A same-area door pair stands on both sides of one thin wall: Second Kalpa area 7 (field 42, 23 Oct 2026, 15:36) has
         /// 01d_13 at x 3800 and 01d_14 at 4000, 200 wide each, the wall at 3900, and its footprint test (box plus VolumeMargin)
-        /// passed for both from one side, so the doors of the next rooms were listed as walkable (Francesco: about 7 doors in a
+        /// passed for both from one side, so the doors of the next rooms were listed as walkable (Artemis626: about 7 doors in a
         /// room with 3). The game's own landing decides (0.0.114): going through the partner puts the player in front of this door,
         /// in its room; when no walk from here reaches that landing, this door is the far side, and the warp routes below decide
         /// for it as for any point in another room (plain doors left out, landmarks "via 1 door").
         /// </summary>
         // ---- Story events that only let the player through (0.0.130) ----
-        // Yoyogi Park's High Pixie square (field 16 area 11; Francesco, 28 Oct 2026, 21:51 session): every catwalk is a story
+        // Yoyogi Park's High Pixie square (field 16 area 11; Artemis626, 28 Oct 2026, 21:51 session): every catwalk is a story
         // volume, but which ones send the player off follows the formation flag 1123. A guarded catwalk puts the player at the
         // square's entrance (01pos_11) or in another area (CALL_FIELD2 to the Terminal room, area 12, or the ring, area 13); an
         // unguarded one turns the formation and puts the player just past itself (01pos_41 to 01pos_52, about 200 away). Counting
@@ -937,7 +937,7 @@ namespace NocturneAccess.Systems.Navigation
 
         /// <summary>
         /// Points no walk reaches now that a walk would reach with every switching block open (0.0.227, WalkGrid state 3): listed
-        /// "behind switching blocks" instead of left out or "no known way there yet". Francesco, 3 Dec 2026: on the Kagutsuchi
+        /// "behind switching blocks" instead of left out or "no known way there yet". Artemis626, 3 Dec 2026: on the Kagutsuchi
         /// Tower's 444F (field 37 area 19) each tile drops the next block, and the list held only the first tile, as if the road
         /// did not exist until the game drew it. The same tests as the reach above, on the "blocks open" flood.
         /// </summary>
@@ -1001,7 +1001,7 @@ namespace NocturneAccess.Systems.Navigation
             {
                 // A ladder into another area is not in WarpMap (same-area moves only): the door table's movetype says ladder
                 // (0.0.74; the cube hall's 01d_04, 12 Oct 2026, 21:28: listed as "Door, passage", left out while not reachable,
-                // so Francesco did not find it in front of him). Its far end is in the other area: no up or down.
+                // so the player did not find it straight ahead). Its far end is in the other area: no up or down.
                 Warp w = WarpMap.At(gb, q.Index);
                 bool ladder = w != null ? w.Ladder : DoorTable.MoveTypeOf(gb.fieldID, gb.areaID, q.ResName) == LadderMoveType;
                 if (!ladder)
@@ -1032,7 +1032,7 @@ namespace NocturneAccess.Systems.Navigation
             // 0.0.192: a named landmark beyond doors whose twin of the same name stands within TwinReach and is walked to is the
             // same place seen from the other side: the Assembly of Nihilo's Marunouchi Entrance (field 20 area 24) has the Terminal
             // room's two doors 200 apart, 01d_03 (in, walkable) and 01d_04 (its inner side); map order put 01d_04 first, so Page Up
-            // said "Terminal door, beyond doors" and Home "No known way there yet" (Francesco, 24 Nov 2026, 22:25).
+            // said "Terminal door, beyond doors" and Home "No known way there yet" (Artemis626, 24 Nov 2026, 22:25).
             foreach (Poi q in kept.Where(q => !q.Reachable && !q.Redundant && q.Landmark && q.Name.Length > 0))
             {
                 if (kept.Any(o => o != q && o.Reachable && o.Kind == q.Kind && o.Name == q.Name
@@ -1096,7 +1096,7 @@ namespace NocturneAccess.Systems.Navigation
 
         /// <summary>
         /// The game names this spot an exit on its place pad: "Exit" (BASYO11_L0009 and in most fields), "Ginza Exit", "Underpass:
-        /// Waseda Exit" (0.0.254; Francesco, 8 Dec 2026: Shinjuku Medical Center area 1's "Exit door" 01d_04, the way out after
+        /// Waseda Exit" (0.0.254; Artemis626, 8 Dec 2026: Shinjuku Medical Center area 1's "Exit door" 01d_04, the way out after
         /// Forneus, leads to the lobby, area 19, so the door table calls it a passage, and it was listed under Rooms).
         /// </summary>
         private static bool GameExitName(string name) =>
@@ -1104,12 +1104,12 @@ namespace NocturneAccess.Systems.Navigation
 
         /// <summary>
         /// Whether a point shows under a filter: its own category only, every point under All. 0.0.218 also listed named-room doors
-        /// under Doors; Francesco, 7 Dec 2026 (0.0.251): Doors and Rooms stay apart, only All holds both.
+        /// under Doors; Artemis626, 7 Dec 2026 (0.0.251): Doors and Rooms stay apart, only All holds both.
         /// </summary>
         internal static bool InFilter(Poi q, PoiCategory f) => f == PoiCategory.All || (f == PoiCategory.Unexplored ? IsUnexplored(q) : q.Category == f);
 
         /// <summary>
-        /// The Unexplored filter (1.0.3; players' request, Francesco 18 Dec 2026: a setting, off by default): the doors, rooms and
+        /// The Unexplored filter (1.0.3; players' request, Artemis626 18 Dec 2026: a setting, off by default): the doors, rooms and
         /// ladders of this area not yet gone through in this save file (ExploredDoors), so "where haven't I been?" is one filter
         /// away. Not on the world map, whose entrances are used again and again. A point can be under its own filter and this one.
         /// </summary>
@@ -1117,7 +1117,7 @@ namespace NocturneAccess.Systems.Navigation
         {
             if (q.World || (q.Category != PoiCategory.Doors && q.Category != PoiCategory.Rooms && q.Category != PoiCategory.Ladders))
                 return false;
-            // Landmarks with a game name (Terminal, shops, the Cathedral, the Fountain, named rooms) are left out: Francesco,
+            // Landmarks with a game name (Terminal, shops, the Cathedral, the Fountain, named rooms) are left out: Artemis626,
             // 18 Dec 2026, after the first test (Shibuya's Fountain and Cathedral were in it); doors to other areas stay.
             if (q.Landmark && q.Name.Length > 0)
                 return false;
@@ -1130,7 +1130,7 @@ namespace NocturneAccess.Systems.Navigation
 
         private static readonly string[] CategoryNames = { "All", "Doors", "Rooms", "Exits", "Warps", "Ladders", "Souls", "Demons", "Item boxes", "Actions", "Events", "Unexplored" };
 
-        /// <summary>The filter's name; on the world map the Doors filter is "Entrances" (Francesco, 23 Nov 2026, 0.0.187).</summary>
+        /// <summary>The filter's name; on the world map the Doors filter is "Entrances" (Artemis626, 23 Nov 2026, 0.0.187).</summary>
         private static string FilterName(fldGlobalWork_t gb, PoiCategory c) => c == PoiCategory.Doors && FieldState.WorldMap(gb) ? "Entrances" : CategoryNames[(int)c];
 
         /// <summary>
@@ -1221,8 +1221,8 @@ namespace NocturneAccess.Systems.Navigation
 
         /// <summary>
         /// Asakusa's overworld (field 5) has fifteen entrances the game names alike ("Asakusa entrance"), in separate pieces of a
-        /// spiral round Mifunashiro (Francesco, 19 Oct 2026: the game's own design). Each gets its direction and distance from
-        /// the Mifunashiro entrance (Francesco chose this, 19 Oct): "Asakusa entrance, 10 metres south of Mifunashiro". Where
+        /// spiral round Mifunashiro (Artemis626, 19 Oct 2026: the game's own design). Each gets its direction and distance from
+        /// the Mifunashiro entrance (Artemis626 chose this, 19 Oct): "Asakusa entrance, 10 metres south of Mifunashiro". Where
         /// two would say the same (01d_03 and 01d_04, both 10 metres south), they take the 16-point direction
         /// ("south-south-west"). The anchor is the entrance whose door leads to Mifunashiro's field; its name is the game's.
         /// </summary>
@@ -1490,7 +1490,7 @@ namespace NocturneAccess.Systems.Navigation
         /// <summary>
         /// The list Page Up / Page Down go through: the reachable points of the current filter. In map order (0.0.51, config
         /// PoiMapOrder) it is fixed for the area: north to south in bands of MapBand units, west to east in a band, so a point
-        /// keeps its number while the player walks (Francesco, 4 Oct 2026: nearest first renumbered everything after each
+        /// keeps its number while the player walks (Artemis626, 4 Oct 2026: nearest first renumbered everything after each
         /// corridor, "2 of 7" became "5 of 7", which prevents a mental map). Points reachable from one place and not from
         /// another still come and go (another room, another block).
         /// </summary>
@@ -1502,7 +1502,7 @@ namespace NocturneAccess.Systems.Navigation
                          string.Join("; ", all.Select(q => $"{q.Index} {q.Spoken} [{q.Category}] {q.ResName} at {FieldData.F(q.X)} {FieldData.F(q.Z)} d {FieldData.F(q.Distance)}" +
                                                             $"{(q.ScriptNote.Length > 0 ? ", script " + q.ScriptNote : "")}{(q.InPages ? q.Via : q.Beyond ? " (no known way, left out)" : " (not reachable, left out)")}")) +
                          (Skipped.Count > 0 ? "; left out by their scripts: " + string.Join("; ", Skipped) : ""));
-            // The Obelisk's time puzzle (0.0.98, Francesco): while a sphere's effect is on, only the next tile, whatever the filter.
+            // The Obelisk's time puzzle (0.0.98, Artemis626): while a sphere's effect is on, only the next tile, whatever the filter.
             TimePuzzle.Step? step = TimePuzzle.Next(gb);
             string[] options = step.HasValue ? step.Value.Volume.Split('|') : Array.Empty<string>();
             Poi next = all.Where(q => options.Contains(q.ResName)).OrderBy(q => q.Distance).FirstOrDefault();   // "a|b": the nearer exit
@@ -1528,7 +1528,7 @@ namespace NocturneAccess.Systems.Navigation
         private static PoiCategory _filter = PoiCategory.All;
 
         /// <summary>
-        /// A new area clears the selection and puts the filter back to All, returning true when a filter was on (Francesco, 5 Oct
+        /// A new area clears the selection and puts the filter back to All, returning true when a filter was on (Artemis626, 5 Oct
         /// 2026: the Ginza stairs to the overworld and Harumi's ladder seemed missing; they were listed, under Exits and Rooms,
         /// while the Doors filter chosen in an earlier area was still on).
         /// </summary>
@@ -1612,7 +1612,7 @@ namespace NocturneAccess.Systems.Navigation
         }
 
         /// <summary>
-        /// F8, the area summary (1.0.3; players' report that dungeons are confusing, Francesco 18 Dec 2026: a key, no setting).
+        /// F8, the area summary (1.0.3; players' report that dungeons are confusing, Artemis626 18 Dec 2026: a key, no setting).
         /// Counts what the Pages list holds here, whatever the filter: doors (with rooms and ladders) and how many of them you have
         /// gone through in this save file (as the Unexplored filter counts them), exits, item boxes and how many are opened, and a
         /// Terminal. On the world map, the entrances. "4 of 7 doors explored. 1 exit. 3 item boxes, 1 opened. Terminal here."
@@ -1647,7 +1647,7 @@ namespace NocturneAccess.Systems.Navigation
                 List<Poi> boxes = listed.Where(q => q.Category == PoiCategory.ItemBoxes).ToList();
                 if (boxes.Count > 0)
                     parts.Add($"{boxes.Count} {(boxes.Count == 1 ? "item box" : "item boxes")}, {boxes.Count(q => q.Empty)} opened");
-                // The area's facilities by their game names (Francesco, 18 Dec 2026): Terminal, shops, the Cathedral, the Fountain.
+                // The area's facilities by their game names (Artemis626, 18 Dec 2026): Terminal, shops, the Cathedral, the Fountain.
                 List<string> here = listed.Where(q => q.Landmark && IsFacility(q.Name)).Select(q => q.Name).Distinct().ToList();
                 if (here.Count > 0)
                     parts.Add("Here: " + string.Join(", ", here));

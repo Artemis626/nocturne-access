@@ -9,7 +9,7 @@ using NocturneAccess.Systems.Navigation;
 namespace NocturneAccess.Systems
 {
     /// <summary>
-    /// Prizes behind minigames the mod cannot make accessible, given for another challenge (Francesco, 20 and 21 Nov 2026; memory
+    /// Prizes behind minigames the mod cannot make accessible, given for another challenge (Artemis626, 20 and 21 Nov 2026; memory
     /// "inaccessible-prizes"). 0.0.181: the Puzzle Boy's Geis Magatama once Metatron is beaten.
     ///
     /// Read offline (21 Nov 2026): Asakusa's script f027, procedure 007_end_pzl, gives the prize when flag 1477 (puzzle cleared) is on

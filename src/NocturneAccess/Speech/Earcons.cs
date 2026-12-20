@@ -7,7 +7,7 @@ using NocturneAccess.Core;
 namespace NocturneAccess.Speech
 {
     /// <summary>
-    /// Short sounds the mod makes itself (0.0.83; Francesco, 15 Oct 2026: a thud on walking into a wall, which this game, unlike
+    /// Short sounds the mod makes itself (0.0.83; Artemis626, 15 Oct 2026: a thud on walking into a wall, which this game, unlike
     /// Strange Journey, does not have). Synthesised in memory as a WAV and played through Windows (winmm PlaySound), so no file
     /// ships with the mod and the game's own audio is not touched.
     /// </summary>
@@ -25,7 +25,7 @@ namespace NocturneAccess.Speech
         internal static void Thud() => Play(ref _thud, MakeThud, "thud");
 
         /// <summary>
-        /// The way-on cue (0.0.122; Francesco, 27 Oct 2026: a tone of its own when an area has a Shift+End way on, unlike the thud
+        /// The way-on cue (0.0.122; Artemis626, 27 Oct 2026: a tone of its own when an area has a Shift+End way on, unlike the thud
         /// and not high): two soft, rounded notes rising a fourth, D4 then G4 (294, 392 Hz), with a little of the octave for warmth,
         /// 450 ms in all.
         /// </summary>
@@ -53,7 +53,7 @@ namespace NocturneAccess.Speech
         private static GCHandle _pulse;
 
         /// <summary>
-        /// The door cue (0.0.167; Francesco, 13 Nov 2026: speech can cut the game's "Open Door" prompt, a sound cannot): two soft
+        /// The door cue (0.0.167; Artemis626, 13 Nov 2026: speech can cut the game's "Open Door" prompt, a sound cannot): two soft
         /// taps on C4 (262 Hz, a little of the octave), 60 ms each, 70 ms apart, like a knock; one pitch, unlike the way-on tone's
         /// rising fourth and higher than the chase pulse.
         /// </summary>
@@ -62,7 +62,7 @@ namespace NocturneAccess.Speech
         private static GCHandle _door;
 
         /// <summary>
-        /// The secret-area cue (0.0.168; Francesco, 16 Nov 2026: arriving where only sight tells a special place was reached): three
+        /// The secret-area cue (0.0.168; Artemis626, 16 Nov 2026: arriving where only sight tells a special place was reached): three
         /// soft notes rising G3, C4, E4 (196, 262, 330 Hz), 160, 160 and 320 ms, the way-on tone's timbre; a chord unlike every other
         /// cue, and not high.
         /// </summary>
@@ -141,7 +141,7 @@ namespace NocturneAccess.Speech
         }
 
         /// <summary>
-        /// The Red Temple's alarm (0.0.158; Francesco, 6 Nov 2026: a simple cue when the shadows' alarm goes on, and another when it
+        /// The Red Temple's alarm (0.0.158; Artemis626, 6 Nov 2026: a simple cue when the shadows' alarm goes on, and another when it
         /// goes off): on, two soft low notes falling a fourth, A3 then E3 (220, 165 Hz); off, the same rising, E3 then A3. Lower
         /// than the way-on tone (D4 to G4) and three notes' worth shorter.
         /// </summary>
@@ -152,7 +152,7 @@ namespace NocturneAccess.Speech
         private static GCHandle _alarmOn, _alarmOff;
 
         /// <summary>
-        /// The camera cues (0.0.212; Francesco, 27 Nov 2026: the game switches between its free camera, where first person works,
+        /// The camera cues (0.0.212; Artemis626, 27 Nov 2026: the game switches between its free camera, where first person works,
         /// and fixed-camera rooms with other controls, and only sight tells): a soft low swish (noise through a low-pass, 160 ms)
         /// then one note: into a fixed camera F3 (175 Hz), back to the free camera A3 (220 Hz). The swish sets them apart from
         /// every other cue.
@@ -253,7 +253,7 @@ namespace NocturneAccess.Speech
                 IntPtr sound = handle.AddrOfPinnedObject();
                 lock (Queue)
                 {
-                    // One sound at a time, in order (0.0.214; Francesco, 29 Nov 2026: a camera tone was cut by the way-on tone 100 ms
+                    // One sound at a time, in order (0.0.214; Artemis626, 29 Nov 2026: a camera tone was cut by the way-on tone 100 ms
                     // later, since every PlaySound stops the sound playing). A tone already waiting is not queued twice.
                     foreach (var (s, _, _) in Queue)
                         if (s == sound)

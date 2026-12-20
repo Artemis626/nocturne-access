@@ -10,7 +10,7 @@ namespace NocturneAccess.Systems.Navigation
     /// <summary>
     /// The game's own pad buttons (SDF_PADMAP) during the field update: reads the player's real presses and can press
     /// buttons, so walking goes through the game's movement code, collision, doors and events exactly as with a real key.
-    /// It never hides a real press (Francesco, 1 Oct 2026: blobber mode must not change the game's input).
+    /// It never hides a real press (Artemis626, 1 Oct 2026: blobber mode must not change the game's input).
     ///
     /// Disassembly of GameAssembly.dll (docs/NAVIGATION-DESIGN.md sections 8 and 12): fldPlayerCalc_Nml (third person)
     /// reads walking from dds3PadManager.DDS3_ORGMAP_PRESS(L 4, R 5, U 6, D 7, cip 0); fldPlayerCalc_Nml_syukan (first

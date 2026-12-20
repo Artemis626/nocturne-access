@@ -52,7 +52,7 @@ namespace NocturneAccess.Systems.Battle
         /// <summary>
         /// The formindex of the unit acting (0.0.150): activeunit indexes nbMainProcessData_t.party on both sides, and each entry has
         /// its own formindex. 0.0.108 read it so for the party's turn line only; the enemy's action banner, the skill's HP cost
-        /// and the half-turn line still took activeunit as a formindex. Francesco, 4 Nov 2026 (Pale Rider, 15:28:57): after a
+        /// and the half-turn line still took activeunit as a formindex. Artemis626, 4 Nov 2026 (Pale Rider, 15:28:57): after a
         /// Call Evil, "Loa 1: Last Resort" while Loa 3 (just called, 414 HP) was the one that died by it.
         /// </summary>
         internal static int ActiveForm(nbMainProcessData_t d)
@@ -164,7 +164,7 @@ namespace NocturneAccess.Systems.Battle
             }
             else
             {
-                // Every unit the action hurt, not only its first target (0.0.151; Francesco, 4 Nov 2026: enemies' hits on the
+                // Every unit the action hurt, not only its first target (0.0.151; Artemis626, 4 Nov 2026: enemies' hits on the
                 // party's weaknesses were not told. Mother Harlot's Mazionga, an all-party Elec skill, took half a turn at 21:47:55;
                 // the mod tested only nowtform, Art (not weak), and said "Critical hit"). The weak units hurt in this action are
                 // named; a magic skill never crits, so with none found it claims nothing.

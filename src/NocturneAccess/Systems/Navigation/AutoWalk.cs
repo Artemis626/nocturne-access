@@ -218,7 +218,7 @@ namespace NocturneAccess.Systems.Navigation
                 _still = 0;   // fldPlayerCalc_Wm2 ignores the pads then (read offline): waiting, not blocked
             if (damagePause)   // the reaction and the pause after it (0.0.116)
             {
-                // A damage floor (0.0.88; Francesco, 16 Oct 2026, the Ikebukuro Tunnel's poison swamps): every step on it plays the
+                // A damage floor (0.0.88; Artemis626, 16 Oct 2026, the Ikebukuro Tunnel's poison swamps): every step on it plays the
                 // game's damage reaction (fldPlayerAct 52) and the player stands for a moment, so the walk took it for a wall,
                 // learned false refusals and said "Blocked." (21:21:26, 21:35:45, 21:44:25). Waiting, not blocked.
                 _still = 0;
@@ -238,7 +238,7 @@ namespace NocturneAccess.Systems.Navigation
             }
 
             // People and item boxes: the game's hit index fires at the edge of its range, the prompt ("Talk", "Examine") only
-            // closer (Shibuya, 3 Oct 15:17: the demon's hit at 232 units, "Talk" at 172, after Francesco stepped on). Arrival is
+            // closer (Shibuya, 3 Oct 15:17: the demon's hit at 232 units, "Talk" at 172, after the player stepped on). Arrival is
             // the prompt on screen; with the hit but no prompt, carry on straight at the target (Approach ends with "Near the
             // ..." if it never comes). Before the prompt has ever been written this session, the hit counts, as up to 0.0.43.
             bool? prompt = _target.IsDoorLike ? null : Menus.AnnouncementReader.InteractionPromptVisible;
@@ -246,8 +246,8 @@ namespace NocturneAccess.Systems.Navigation
             {
                 if (prompt.Value)
                 {
-                    // A story volume needs the player turned to it, as a door does (Francesco, 5 Oct 2026: in Nyx's Lounge the
-                    // "Talk" and "Open Door" of Loki and his room did nothing until he turned): face it first (0.0.54).
+                    // A story volume needs the player turned to it, as a door does (Artemis626, 5 Oct 2026: in Nyx's Lounge the
+                    // "Talk" and "Open Door" of Loki and his room did nothing until the player turned): face it first (0.0.54).
                     if (_target.Kind == PoiKind.Event && !_world)
                     {
                         if (!Facing(gb, toTarget) && ++_facing <= FaceTicks)
@@ -904,7 +904,7 @@ namespace NocturneAccess.Systems.Navigation
             // stall on, block it so the re-plan goes round instead of repeating the same route (0.0.62, the highway, 8 Oct 21:27).
             // The run is the one whose segment the player stands on: pushed back by the game, the marker may already count as on the
             // next run (21:27:07: "next run 2" at -1470, then back at -1506 on run 1).
-            // First person too (0.0.82; Francesco, 15 Oct 2026): Kabukicho Prison's walks re-planned the same route into a railing
+            // First person too (0.0.82; Artemis626, 15 Oct 2026): Kabukicho Prison's walks re-planned the same route into a railing
             // six times; the still test there already leaves turns out (Turning), so a stall is the game refusing the move.
             if (_replans >= 2 && _runs != null && _runs.Count > 0 && (why.StartsWith("still") || why.StartsWith("no progress")))
             {
@@ -938,10 +938,10 @@ namespace NocturneAccess.Systems.Navigation
                 toTarget = Bearing(x, z, _target.X - _target.CX * CrossDistance * _crossFrom, _target.Z - _target.CZ * CrossDistance * _crossFrom);
             // The game's hit is already the target and the player faces it: step on until its prompt shows (0.0.84; 15 Oct 2026
             // 21:42:34, Kabukicho Prison area 3's switch 01eve_01: the walk stopped 68 from its centre, three Home presses ended
-            // at once, "Examine" came at 5 when Francesco pressed W). Walking past it turns the bearing round: then it stops.
+            // at once, "Examine" came at 5 when the player pressed W). Walking past it turns the bearing round: then it stops.
             if (close && InReach(_target, flat) && FacingSquare(gb, Square(toTarget)))
                 close = false;
-            // An event volume fires only when the player stands in its box: walk on until inside it (0.0.254; Francesco, 8 Dec 2026,
+            // An event volume fires only when the player stands in its box: walk on until inside it (0.0.254; Artemis626, 8 Dec 2026,
             // 20:15:48: Shinjuku Medical Center area 4's Talk 01eve_11, a box 300 by 100 against the corridor's south wall, ended
             // 79 from its centre and 29 short of the box, "Near the Talk.", so the spot seemed empty).
             if (close && _target.Kind == PoiKind.Event && _target.HasBox
@@ -1092,7 +1092,7 @@ namespace NocturneAccess.Systems.Navigation
             fldGlobalWork_t gb = fldGlobal.fldGb;
             string at = gb == null ? "" : $" at {FieldData.F(gb.playerX)} {FieldData.F(gb.playerZ)}";
             Log.Detail($"[Nav:Walk] Ended{at} after {Clock.ElapsedMilliseconds - _startMs} ms, {_replans} re-plans: {why}.");
-            // A time puzzle step the game has fired: its own scene follows, the stop line is left out (0.0.101, Francesco).
+            // A time puzzle step the game has fired: its own scene follows, the stop line is left out (0.0.101, Artemis626).
             // A key the player pressed still says it. Not tested on Poi.NextStep: Home walks to the point re-read by
             // PointsOfInterest.Current, which has no such mark (0.0.101 said the line on every step, 21:55 session).
             if (speech != null && _target != null && !why.StartsWith("pad ", StringComparison.Ordinal)
@@ -1101,7 +1101,7 @@ namespace NocturneAccess.Systems.Navigation
                 Log.Detail($"[Nav:Walk] Puzzle step {_target.ResName} taken: \"{speech}\" not said.");
                 return;
             }
-            // The game's own event speaks for itself (0.0.119; Francesco, 26 Oct 2026: "Walk interrupted by an event." came 0.9 s
+            // The game's own event speaks for itself (0.0.119; Artemis626, 26 Oct 2026: "Walk interrupted by an event." came 0.9 s
             // after "> You can feel the presence of a terrifying demon..." and cut it, three times in the 20:32 session).
             if (speech != null && _target != null && why.StartsWith("the game stopped taking movement", StringComparison.Ordinal)
                 && (Dialogue.DialogueReader.PageDue || Dialogue.DialogueReader.SpokeWithin(EventWaitMs + 1000)))

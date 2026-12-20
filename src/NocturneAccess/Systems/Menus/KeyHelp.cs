@@ -12,8 +12,8 @@ using UnityEngine;
 namespace NocturneAccess.Systems.Menus
 {
     /// <summary>
-    /// The key help (0.0.172; Francesco, 17 Nov 2026: a key that says every key usable on the current screen, the game's and the
-    /// mod's, needed before the public release; first case the Demon Compendium; F7, his choice, was routes through other areas).
+    /// The key help (0.0.172; Artemis626, 17 Nov 2026: a key that says every key usable on the current screen, the game's and the
+    /// mod's, needed before the public release; first case the Demon Compendium; F7, Artemis626's choice, was routes through other areas).
     ///
     /// The game's keys come from its own button guide, drawn at the bottom of many screens: Canvas_UI/buttonguide01/guide/
     /// buttonguide_setNN, each set with its key labels (buttonNN/Text1TM or Text2TM) and its action (guidetext/Text_buttonTM).

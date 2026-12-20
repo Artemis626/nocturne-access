@@ -20,7 +20,7 @@ namespace NocturneAccess.Systems.Navigation
     }
 
     /// <summary>
-    /// Routes through other areas (0.0.56, F7; Francesco, 6 Oct 2026: "routes via previously walked doors", toggleable). Some areas
+    /// Routes through other areas (0.0.56, F7; Artemis626, 6 Oct 2026: "routes via previously walked doors", toggleable). Some areas
     /// are split into parts joined only through other areas: in the Great Underpass of Ginza (field 22) area 4 has 01d_02 and
     /// 01d_03 on one part and 01d_01 on another, and the Page Up list left 01d_01 out ("not reachable") while the player stood on
     /// the first part (5 Oct 2026, 20:54). Only what the player has seen is used, so nothing is offered that the game may refuse:
@@ -137,7 +137,7 @@ namespace NocturneAccess.Systems.Navigation
             ExploredDoors.Append(LandsLine(key, at, names), $"The landing of {key}");
         }
 
-        // ---- What lies behind an explored door (0.0.164, Francesco's B4, 12 Nov 2026) ----
+        // ---- What lies behind an explored door (0.0.164, Artemis626's B4, 12 Nov 2026) ----
 
         /// <summary>The mod's words for what the player's own exploration shows behind an explored door ("" when not known).</summary>
         internal const string LeadsOnWords = "leads to unexplored doors", NothingNewWords = "no unexplored doors behind it";
@@ -147,8 +147,8 @@ namespace NocturneAccess.Systems.Navigation
         /// learned there (Lands), or from the door the player came in by and the doors it reaches (Passes, Reach). An unexplored
         /// door there that the player cannot already walk to (hereKeys) gives LeadsOnWords; every door there explored,
         /// NothingNewWords; nothing learned, "" (nothing is guessed). Only doors count, never events or item boxes, and the door
-        /// table is never read (Francesco, 11 Nov 2026: the Fourth Kalpa takes the map away on purpose).
-        /// 0.0.186 (Francesco, 23 Nov 2026, the Diet Building): one room deep. 0.0.164 followed explored doors on through every
+        /// table is never read (Artemis626, 11 Nov 2026: the Fourth Kalpa takes the map away on purpose).
+        /// 0.0.186 (Artemis626, 23 Nov 2026, the Diet Building): one room deep. 0.0.164 followed explored doors on through every
         /// room, so one unexplored door anywhere tagged nearly every door, the one just come in by too; and its words "nothing
         /// new behind it" were contradicted by item boxes and people behind the door.
         /// </summary>
@@ -268,7 +268,7 @@ namespace NocturneAccess.Systems.Navigation
                 List<Poi> starts = doors.Where(q => q.Reachable).ToList();
                 if (starts.Count == 0)
                     return;
-                // Landmarks only (0.0.252, Francesco, 7 Dec 2026): plain doors, boxes and people stay listed only where walkable,
+                // Landmarks only (0.0.252, Artemis626, 7 Dec 2026): plain doors, boxes and people stay listed only where walkable,
                 // as the 17 Oct landmark rule says; the setting became "Landmarks reached by leaving the area (experimental)" (0.0.253).
                 foreach (Poi q in pois.Where(q => !q.Reachable && q.Landmark))
                 {

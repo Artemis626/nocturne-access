@@ -207,7 +207,7 @@ namespace NocturneAccess.Systems.Menus
                 return g.ItemCnt;
 
             Il2CppStructArray<byte> counts = dds3GlobalWork.DDS3_GBWK?.item;
-            // Key items draw no count; most are single, but Deathstones stack (Francesco, 30 Oct 2026, 14:09 UI dump: "Deathstone"
+            // Key items draw no count; most are single, but Deathstones stack (Artemis626, 30 Oct 2026, 14:09 UI dump: "Deathstone"
             // alone): a key item says its count only above one (0.0.135).
             if (counts != null && id < counts.Length && (title != KeyItemsTitle || counts[id] > 1))
                 detail = $"have {counts[id]}";

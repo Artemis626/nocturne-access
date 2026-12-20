@@ -8,11 +8,11 @@ using NocturneAccess.Systems.Navigation;
 namespace NocturneAccess.Systems.Menus
 {
     /// <summary>
-    /// The opening movie before the title menu (0.0.237; Francesco, 5 Dec 2026: the screens before the main menu were silent; an early
+    /// The opening movie before the title menu (0.0.237; Artemis626, 5 Dec 2026: the screens before the main menu were silent; an early
     /// attempt at the splash screen failed because the game draws it behind the movie). The game plays its movies through Unity's
     /// VideoPlayer, kept in mviManager.video (proxy; the title's own titleMovePlayCheck is protected code, not readable offline).
     /// When a movie starts playing while no save is loaded (WhereAmI.GameLoaded: field 0 on the title and load screens; story movies
-    /// play only in a loaded game), Francesco's line is said once for that playback: the title replays the movie when left idle.
+    /// play only in a loaded game), Artemis626's line is said once for that playback: the title replays the movie when left idle.
     /// </summary>
     internal static class OpeningMovie
     {
@@ -48,8 +48,8 @@ namespace NocturneAccess.Systems.Menus
                 Log.Detail($"{Tag} Playing (movie {mviManager.PlayingNo}, {(title ? "no save loaded: the opening" : "in a game: not said")}).");
                 if (title && !_said)
                 {
-                    _said = true;   // 0.0.241: once per run (Francesco: said four times; logo videos 23, 18 and movie 13 twice each count as a start)
-                    // 1.0.3 (Francesco, 18 Dec 2026): a setting silences it, off by default.
+                    _said = true;   // 0.0.241: once per run (Artemis626: said four times; logo videos 23, 18 and movie 13 twice each count as a start)
+                    // 1.0.3 (Artemis626, 18 Dec 2026): a setting silences it, off by default.
                     if (Config.OpeningMovieLineOff.Value)
                     {
                         Log.Detail($"{Tag} Line not said (OpeningMovieLineOff).");

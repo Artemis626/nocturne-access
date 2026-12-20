@@ -15,7 +15,7 @@ namespace NocturneAccess.Capture
     /// The fade, read offline from GameAssembly.dll (14 Oct 2026): dds3KernelDraw.dds3FadeCheck is "dds3DrawFlag &amp; 3 is not 0";
     /// dds3FadeGetAlphaF returns fadergba[3] / 128 clamped to 1 while it is, else 0; fadergba[0..2] is the colour,
     /// fadenow / fademax the frame count. A fade that covers the screen for long is logged once.
-    /// Restored in 0.0.135 (removed in 0.0.80 when the black screen did not come back): Francesco, 30 Oct 2026, a third black
+    /// Restored in 0.0.135 (removed in 0.0.80 when the black screen did not come back): Artemis626, 30 Oct 2026, a third black
     /// screen over the whole picture while the game answered, after two fusions at Asakusa's Cathedral (fusion scene field 807
     /// and back, 14:21 and 14:25); the warning no longer waits for the player to be walking.
     /// </summary>

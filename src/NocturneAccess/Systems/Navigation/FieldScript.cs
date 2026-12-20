@@ -363,9 +363,9 @@ namespace NocturneAccess.Systems.Navigation
 
         /// <summary>
         /// The procedure event volume `volume` of `area` runs: "{area + 1:000}_{volume}", or when the script has none of that name, the
-        /// one its area file names (Data/ScriptNames.txt, read offline; 0.0.154). Francesco, 5 Nov 2026 (20:37 session): the Red
+        /// one its area file names (Data/ScriptNames.txt, read offline; 0.0.154). Artemis626, 5 Nov 2026 (20:37 session): the Red
         /// Temple's entrance hall (field 34 area 11) holds 01eve_13 and 01eve_14, whose file names 013_01eve_13 and 013_01eve_14
-        /// (they clear flag 1703, the shadows' alarm); looked up as 012_ they were dropped as phantoms, and the way on sent him
+        /// (they clear flag 1703, the shadows' alarm); looked up as 012_ they were dropped as phantoms, and the way on sent the player
         /// between the hall and area 12 for good.
         /// </summary>
         /// <summary>True when the field's script has the procedure volume `volume` of `area` runs (ProcName), 0.0.191.</summary>
@@ -468,7 +468,7 @@ namespace NocturneAccess.Systems.Navigation
         /// decides per volume. Null when the script cannot be read.
         /// </summary>
         /// <summary>
-        /// A slide (0.0.184, Francesco's word, 22 Nov 2026): a story volume whose every path, with the flags of now, puts the
+        /// A slide (0.0.184, Artemis626's word, 22 Nov 2026): a story volume whose every path, with the flags of now, puts the
         /// player in another area (CALL_FIELD2). The Yurakucho Tunnel's prompt-less 01eve volumes (f021.bf: 004_01eve_14 to area
         /// + 1 14 at 01pos_07; 009_01eve_03 to 06; 011_01eve_12, 13) slide the player down. The caller checks there is no narration.
         /// </summary>

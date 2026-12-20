@@ -10,7 +10,7 @@ using NocturneAccess.Speech;
 namespace NocturneAccess.Systems.Navigation
 {
     /// <summary>
-    /// "You've been warped." (Francesco's words, 22 Nov 2026, the Diet Building): when an event volume the player walked into moves
+    /// "You've been warped." (Artemis626's words, 22 Nov 2026, the Diet Building): when an event volume the player walked into moves
     /// the player by its own script, the line is said once the player has control again, held against key presses. The game plays
     /// its own sound, so no tone. The move is the script command CALL_FIELD2 (0x98, `evtCommand.evtCommand_CALL_FIELD2`, a
     /// postfix): the Diet Building's trick paintings (f033.bf: areas 7 to 18, to the same area or the next, "You entered the
@@ -92,7 +92,7 @@ namespace NocturneAccess.Systems.Navigation
             if (now - _exploringSinceMs < SettleMs)
                 return;
             fldGlobalWork_t gb = fldGlobal.fldGb;
-            // 0.0.193 (Francesco, 25 Nov 2026: cutscenes and elevators said it at every scene change): only a move inside the same
+            // 0.0.193 (Artemis626, 25 Nov 2026: cutscenes and elevators said it at every scene change): only a move inside the same
             // area is said. Into another area the game's place banner already tells it (the Obelisk's lift 31/12/01eve_01 to area
             // 0, field 17's 01eve_01 to area 8); every Diet Building painting heard (33/9, 33/14) stayed in its area.
             if (gb == null || gb.fieldID != _field || gb.areaID != _area)
@@ -101,7 +101,7 @@ namespace NocturneAccess.Systems.Navigation
                 _calledMs = -1;
                 return;
             }
-            // 0.0.196 (Francesco, 25 Nov 2026: the Kagutsuchi Tower's lifts, field 32, said it): a lift inside one area shows the
+            // 0.0.196 (Artemis626, 25 Nov 2026: the Kagutsuchi Tower's lifts, field 32, said it): a lift inside one area shows the
             // floor banner of a new place ("162F" then "167F") around the move, so the game tells it. The Diet Building paintings
             // show the banner too, but with the same name as before ("West Wing 2F"): those are still said.
             long bannerAgo = Menus.AnnouncementReader.LocationShownMs < 0 ? long.MaxValue

@@ -91,7 +91,7 @@ namespace NocturneAccess.Systems.Battle
         {
             nbMainProcessData_t d = nbMainProcess.nbGetMainProcessData();
             // activeunit is a party index, not a slot (0.0.150); read as a slot it named another unit once the order changed, whose
-            // skills lacked the row, so no cost was said (Francesco, 21 Nov 2026: Boogie-Woogie, Agidyne, Tarukaja; 0.0.180).
+            // skills lacked the row, so no cost was said (Artemis626, 21 Nov 2026: Boogie-Woogie, Agidyne, Tarukaja; 0.0.180).
             int form = BattleReader.ActiveForm(d);
             if (form < 0)
                 return "";
@@ -102,7 +102,7 @@ namespace NocturneAccess.Systems.Battle
         }
 
         /// <summary>
-        /// The battle menu row's detail (0.0.88): a skill's cost ("4 HP"), else an item's owned count ("have 2"; Francesco, 16 Oct
+        /// The battle menu row's detail (0.0.88): a skill's cost ("4 HP"), else an item's owned count ("have 2"; Artemis626, 16 Oct
         /// 2026: the battle item list said only "3 of 4", the row in its four-row window, while the count is drawn as images).
         /// The count is dds3GlobalWork.DDS3_GBWK.item[id], as the camp lists and shops say it; the id from the game's item names.
         /// </summary>

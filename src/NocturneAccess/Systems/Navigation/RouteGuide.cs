@@ -20,7 +20,7 @@ namespace NocturneAccess.Systems.Navigation
     /// - In reach: "In reach." when facing the target, else the turn to face it.
     /// - World map (0.0.41): compass words, which are also the arrow keys there (Up = north): "South-west, 12 metres, then
     ///   south."; short sidesteps between runs of one direction are folded in; "In reach." needs no facing.
-    /// 0.0.25 spoke every change while walking; Francesco (20:37 session): too much audio clutter, the wall and corridor
+    /// 0.0.25 spoke every change while walking; Artemis626 (20:37 session): too much audio clutter, the wall and corridor
     /// cues must come first, so directions are spoken only when End is pressed.
     /// </summary>
     internal static class RouteGuide
@@ -49,7 +49,7 @@ namespace NocturneAccess.Systems.Navigation
                 return;
             }
             string text = Directions(gb, target);
-            // The target named first, always (0.0.117; Francesco, 26 Oct 2026: End confirms the selection, so Insert went):
+            // The target named first, always (0.0.117; Artemis626, 26 Oct 2026: End confirms the selection, so Insert went):
             // "Door. Ahead, 12 metres." / "Explored door to area 12, passage. Ahead, ..." (before, only points with details).
             text = $"{lead}{TextUtil.Capitalize(target.InSentence)}. {text}";
             Log.Detail($"[Nav:Guide] To {target.Label} {target.ResName} (gEvnRng {target.Index}) from {FieldData.F(gb.playerX)} {FieldData.F(gb.playerZ)}: {text}");

@@ -19,10 +19,10 @@ using UnityInput = UnityEngine.Input;
 namespace NocturneAccess.Systems.Menus
 {
     /// <summary>
-    /// The mod settings window (0.0.194; Francesco, 25 Nov 2026): a small visible window with spoken rows, opened with Shift+F
+    /// The mod settings window (0.0.194; Artemis626, 25 Nov 2026): a small visible window with spoken rows, opened with Shift+F
     /// (F is the game's own menu key) only in the field, on the overworld and in battle, never inside a game menu. 0.0.194 tested
-    /// two settings (verified 25 Nov 15:07, "clean and simple"); 0.0.195 groups the player settings under categories (Francesco).
-    /// Left out on purpose, file only: content changes (ChaseOff, GeisGift, PipeNoDamage: Francesco, the Raidou chase), switches that
+    /// two settings (verified 25 Nov 15:07, "clean and simple"); 0.0.195 groups the player settings under categories (Artemis626).
+    /// Left out on purpose, file only: content changes (ChaseOff, GeisGift, PipeNoDamage: Artemis626, the Raidou chase), switches that
     /// could silence the mod or need a restart (Read dialogue, menus, battles; pad injection; first person), development and
     /// debug entries, the speech backend and the keys.
     ///
@@ -108,13 +108,13 @@ namespace NocturneAccess.Systems.Menus
                 Bool(Config.SpeakerEveryPage),
                 Bool(Config.BrailleOutput),
                 Bool(Config.SpeakTotals),
-                // 0.0.248 (Francesco, 7 Dec 2026): last in Speech; off by default.
+                // 0.0.248 (Artemis626, 7 Dec 2026): last in Speech; off by default.
                 Bool(Config.SpeakModKeysOnly, "On: only the answers to the mod's keys are spoken, and the tutorial. Off: everything."),
-                // 1.0.3 (Francesco, 18 Dec 2026): off by default.
+                // 1.0.3 (Artemis626, 18 Dec 2026): off by default.
                 Bool(Config.OpeningMovieLineOff));
             Cat("Battle",
                 Bool(Config.SpeakHpChanges),
-                // 0.0.243: Enemy HP first; while it is off, the settings below apply to allies only (Francesco, 5 Dec 2026).
+                // 0.0.243: Enemy HP first; while it is off, the settings below apply to allies only (Artemis626, 5 Dec 2026).
                 Bool(Config.SpeakEnemyHp, "Off: no enemy HP anywhere, whatever the settings below say. On: they apply to enemies too."),
                 Bool(Config.SpeakHpLeft, "Enemies too only while Enemy HP is on."),
                 Bool(Config.SpeakMpLeft),
@@ -126,7 +126,7 @@ namespace NocturneAccess.Systems.Menus
                 Bool(Config.PoiMapOrder),
                 Bool(Config.AreaRoutes, changed: on => { if (!on) AutoWalk.CancelJourney("routes through other areas turned off"); }),
                 Bool(Config.WayOnEnabled, changed: on => { if (!on) WayOn.Forget(); }),
-                // 1.0.3 (Francesco, 18 Dec 2026): off by default.
+                // 1.0.3 (Artemis626, 18 Dec 2026): off by default.
                 Bool(Config.UnexploredFilter));
             Cat("Sounds",
                 Bool(Config.WallBumpSound),
@@ -136,9 +136,9 @@ namespace NocturneAccess.Systems.Menus
                 Bool(Config.SecretSound),
                 Bool(Config.CameraSound),
                 Bool(Config.ChaseSound),
-                // 1.0.3 (Francesco, 18 Dec 2026): off by default.
+                // 1.0.3 (Artemis626, 18 Dec 2026): off by default.
                 Bool(Config.EncounterHeartbeat));
-            // 0.0.234 (Francesco, 4 Dec 2026): every sound the mod makes, by its meaning; Enter plays it, even when switched off above.
+            // 0.0.234 (Artemis626, 4 Dec 2026): every sound the mod makes, by its meaning; Enter plays it, even when switched off above.
             Cat("Sound library",
                 Sound("Wall bump: you walked into a wall", Earcons.Thud),
                 Sound("Door: a door can be gone through from here", Earcons.Door),
@@ -154,7 +154,7 @@ namespace NocturneAccess.Systems.Menus
             // 0.0.234: the tutorial before the Conception (docs/TUTORIAL-PLAN.md).
             Cat("Tutorial",
                 Bool(Config.TutorialOffer, changed: Tutorial.OfferChanged),
-                // 0.0.239 (Francesco, 5 Dec 2026): in the opening the row restarts the interactive tutorial; anywhere else it plays the
+                // 0.0.239 (Artemis626, 5 Dec 2026): in the opening the row restarts the interactive tutorial; anywhere else it plays the
                 // spoken summary, since the opening's places cannot be reached again outside a new game.
                 new Item
                 {

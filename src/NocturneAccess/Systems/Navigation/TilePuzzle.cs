@@ -10,7 +10,7 @@ using NocturneAccess.Core;
 namespace NocturneAccess.Systems.Navigation
 {
     /// <summary>
-    /// The next tile of a switching-wall puzzle, read from the game's own state (0.0.210; Francesco, 27 Nov 2026: three attempts
+    /// The next tile of a switching-wall puzzle, read from the game's own state (0.0.210; Artemis626, 27 Nov 2026: three attempts
     /// at the Kagutsuchi Tower's magic blocks failed the same way, the way on naming a tile already walked through). Each tile's
     /// procedure turns held objects' walls on and off, so the hit flags of those walls (fldGlobal.fldGbChkHit) are the puzzle's
     /// progress, whatever the player did, after battles and reloads. Data/TilePuzzles.txt, written offline by

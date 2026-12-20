@@ -125,13 +125,13 @@ namespace NocturneAccess.Core
                 "Also send each spoken line to the braille display.");
             DedupeWindowMs = speech.CreateEntry("DedupeWindowMs", 250, "Dedupe window (ms)",
                 "An identical line repeated within this many milliseconds is spoken once. Hotkeys always speak.");
-            // Francesco, 4 Dec 2026: the total after HP and MP is a choice (0.0.232); on by default, as before.
+            // Artemis626, 4 Dec 2026: the total after HP and MP is a choice (0.0.232); on by default, as before.
             SpeakTotals = speech.CreateEntry("SpeakTotals", true, "Say totals with HP and MP",
                 "On: \"HP 38 of 65\" (the total too). Off: \"HP 38\". Battle lines, F2, F3, F5, party lists, the Fountain and the Stats screen.");
-            // Francesco, 7 Dec 2026: for players with limited hand or arm movement who read the screen themselves (0.0.248).
+            // Artemis626, 7 Dec 2026: for players with limited hand or arm movement who read the screen themselves (0.0.248).
             SpeakModKeysOnly = speech.CreateEntry("SpeakModKeysOnly", false, "Speak only mod keys",
                 "On: the screen reader speaks only the answers to the mod's keys (points of interest, walks, directions, the way on, status keys, the settings window) and the tutorial; no dialogue, menus, battle lines or wall cues. Sounds keep their own settings.");
-            // 1.0.3 (Francesco, 18 Dec 2026): off by default.
+            // 1.0.3 (Artemis626, 18 Dec 2026): off by default.
             OpeningMovieLineOff = speech.CreateEntry("OpeningMovieLineOff", false, "Silence the opening movie line",
                 "On: the line said when the opening movie starts (\"Opening movie, followed by title screen: press Enter to skip the movie, then press Enter again to access the main menu.\") is not said. Off: it is said, once per run.");
 
@@ -155,19 +155,19 @@ namespace NocturneAccess.Core
                 "Speaks the battle start with the enemies, actions, targets and results, and HP changes. Needs a restart.");
             SpeakHpChanges = battle.CreateEntry("SpeakHpChanges", true, "Speak HP changes",
                 "After each hit or heal, say the unit's HP (from game data).");
-            // Francesco, 4 Dec 2026: the MP left is its own choice, "MP after actions", off by default (0.0.233).
+            // Artemis626, 4 Dec 2026: the MP left is its own choice, "MP after actions", off by default (0.0.233).
             SpeakMpLeft = battle.CreateEntry("SpeakMpLeft", false, "MP after actions",
                 "After MP is restored or drained, also say the MP left (\"Rangda: 83 MP restored, MP 233 of 294.\"); off: \"Rangda: 83 MP restored.\"");
             SpeakHpLeft = battle.CreateEntry("SpeakHpLeft", false, "Speak HP left after actions",
                 "After each hit or heal, also say the HP left (\"Zhen 1: 27 damage, HP 38 of 65.\"); off: \"Zhen 1: 27 damage.\" A unit brought to 0 says \"0 HP\" either way. Enemies only while Enemy HP is on. F2 and F3 always give the party's HP.");
 
-            // Francesco, 5 Dec 2026: an enemy's HP on picking it was an assist he played with unknowingly; kept as a choice, off
+            // Artemis626, 5 Dec 2026: an enemy's HP on picking it was an assist played with unknowingly; kept as a choice, off
             // (sighted players read a foe's state from its animations, not from numbers) (0.0.242).
             SpeakEnemyHp = battle.CreateEntry("SpeakEnemyHp", false, "Enemy HP",
                 "Say an enemy's HP when it is picked as a target and in the enemy list (F4). Off: the name and status only. An assist: the game shows no numbers for enemies.");
 
-            // Francesco, 5 Dec 2026: F5 by default gives the latest turn of each side; this gives the last 8 side turns (0.0.245; 0.0.244
-            // gave the whole battle, which he dropped: too much output).
+            // Artemis626, 5 Dec 2026: F5 by default gives the latest turn of each side; this gives the last 8 side turns (0.0.245; 0.0.244
+            // gave the whole battle, which was dropped: too much output).
             BattleLogFull = battle.CreateEntry("BattleLogFull", false, "Longer battle log",
                 "F5 says the last 8 turns of the battle (yours and the enemies', 4 each). Off: only the latest turn of each side.");
 
@@ -211,7 +211,7 @@ namespace NocturneAccess.Core
                 "The Labyrinth of Amala falling minigame takes no HP from the party for the objects hit (the game takes it at the end, down to 1 HP each). Macca lost to hits is unchanged.");
             PipeAutopilot = navigation.CreateEntry("PipeAutopilot", true, "Falling minigame autopilot",
                 "The mod steers the Labyrinth of Amala's falling minigame (a direction key takes over at once). Read at the start of each fall (0.0.204; it was F4 during the fall).");
-            // 1.0.3 (players' request, Francesco 18 Dec 2026): off by default.
+            // 1.0.3 (players' request, Artemis626 18 Dec 2026): off by default.
             EncounterHeartbeat = navigation.CreateEntry("EncounterHeartbeat", false, "Encounter heartbeat",
                 "The panic meter as a sound: while you walk where random battles happen, a soft low heartbeat, slow when the next battle is about halfway, fast when it is near; silent when it is far, and where there are no battles. It follows the game's own encounter counter, the one the compass alert shows.");
             UnexploredFilter = navigation.CreateEntry("UnexploredFilter", false, "Unexplored filter",
@@ -219,9 +219,9 @@ namespace NocturneAccess.Core
             ChaseSound = navigation.CreateEntry("ChaseSound", true, "Chase pulse",
                 "In the Labyrinth's Third Kalpa chase: a soft low pulse while Raidou (or Dante) comes nearer within 30 metres, or is within 12 metres; faster as he closes in. He catches you within 2.5 metres.");
             ChaseOff = navigation.CreateEntry("ChaseOff", true, "Third Kalpa chase off",
-                "Accessibility change (Francesco, 2 Nov 2026: Raidou, or Dante, is too fast to avoid by ear). In the Labyrinth's Third Kalpa chase the pursuer stands still and never starts a battle; the stages, doors and story go on as the game's. On by default. The boss fight at the end is not affected. Set to false for the game's chase, with the mod's pulse and Insert key.");
+                "Accessibility change (Raidou, or Dante, is too fast to avoid by ear). In the Labyrinth's Third Kalpa chase the pursuer stands still and never starts a battle; the stages, doors and story go on as the game's. On by default. The boss fight at the end is not affected. Set to false for the game's chase, with the mod's pulse and Insert key.");
             GeisGift = navigation.CreateEntry("GeisGift", true, "Geis Magatama after Metatron",
-                "Accessibility change (Francesco, 21 Nov 2026): the Puzzle Boy minigame in Asakusa is visual only, and its prize, the Geis Magatama, is needed for later challenges. Once Metatron is beaten in the Labyrinth of Amala, the mod gives Geis the way the Puzzle Boy does (and marks his prize as taken). On by default; false leaves it to the minigame.");
+                "Accessibility change: the Puzzle Boy minigame in Asakusa is visual only, and its prize, the Geis Magatama, is needed for later challenges. Once Metatron is beaten in the Labyrinth of Amala, the mod gives Geis the way the Puzzle Boy does (and marks his prize as taken). On by default; false leaves it to the minigame.");
 
             MelonPreferences_Category keys = MelonPreferences.CreateCategory("NocturneAccess_Keys", "Keys");
             keys.SetFilePath(FilePath, true, false);
@@ -240,7 +240,7 @@ namespace NocturneAccess.Core
             KeyDumpUi = keys.CreateEntry("DumpUi", "Ctrl+F6", "Dump UI key",
                 "Debug: writes every text currently visible on screen to Latest.log.");
             // "ProbeToggle" (Shift+F7) replaces the entry "ToggleProbe" (F7) of 0.0.55 and earlier, so saved configs pick up the new
-            // default: F7 became the routes through other areas (0.0.56, Francesco: a function key; debug keys may use Shift).
+            // default: F7 became the routes through other areas (0.0.56, Artemis626: a function key; debug keys may use Shift).
             KeyToggleProbe = keys.CreateEntry("ProbeToggle", "Ctrl+F7", "Toggle probe key",
                 "Debug: pauses or resumes the text probe (only when TextProbe = true).");
             // "NavigationDump" (Shift+F6) replaces the 0.0.12 entry "NavDump" (F5), so saved configs pick up the new default.
@@ -266,21 +266,21 @@ namespace NocturneAccess.Core
                 "Names the selected point of interest, then speaks directions to it from where you stand (first person: ahead, left, right; fixed-camera rooms: the key direction on screen). Press again for new directions as you go.");
             KeyWayOn = keys.CreateEntry("WayOn", "Shift+End", "Way on key",
                 "Says \"Way on.\", selects the area's way onward (from walkthroughs, where the mod has one) and speaks its directions as End does; Home then walks there.");
-            // 0.0.172: F7 is the key help (Francesco, 17 Nov 2026); the routes switch has no key by default (a new entry, so a saved
+            // 0.0.172: F7 is the key help (Artemis626, 17 Nov 2026); the routes switch has no key by default (a new entry, so a saved
             // "AreaRoutes = F7" no longer binds it); AreaRoutes in the Navigation section still turns the routes on.
             KeyAreaRoutes = keys.CreateEntry("AreaRoutesToggle", "None", "Landmarks reached by leaving the area (experimental) key",
                 "Turns on or off landmarks reached by leaving the area in the Page Up list, Home and End (no key by default since 0.0.172).");
             KeyHelp = keys.CreateEntry("KeyHelp", "F1", "Key help",
                 "Says the keys of the current screen: the game's own button guide (\"Q, E: Toggle Sort.\"), then the mod's keys for a menu, the field or a battle.");
-            // 0.0.194: the mod settings window (Francesco, 25 Nov 2026: Shift+F, F being the game's own menu key; field, overworld and battle only).
+            // 0.0.194: the mod settings window (Artemis626, 25 Nov 2026: Shift+F, F being the game's own menu key; field, overworld and battle only).
             KeyModSettings = keys.CreateEntry("ModSettings", "Shift+F", "Mod settings key",
                 "Opens or closes the mod settings window (in the field, on the overworld and in battle; never inside a game menu). While it is open the game sees no keys.");
-            // 0.0.204: the key layout by blocks (Francesco's option C, docs/KEYS-PLAN.md): F1 key help, F2 repeat, F3 to F5 battle,
+            // 0.0.204: the key layout by blocks (Artemis626's option C): F1 key help, F2 repeat, F3 to F5 battle,
             // F6 centre; blobber mode and HP after actions moved to the settings window; debug keys on Ctrl. A saved file keeps its
             // old key values, so every key entry is reset to its default once, when this marker is below 3 (see the reset below the Debug section).
             KeyLayout = keys.CreateEntry("KeyLayout", 1, "Key layout version",
                 "Do not change: the mod uses it to move saved keys to a new default layout once.");
-            // 0.0.234: the tutorial before the Conception (Francesco, 5 Dec 2026; docs/TUTORIAL-PLAN.md). Its progress is kept in
+            // 0.0.234: the tutorial before the Conception (Artemis626, 5 Dec 2026). Its progress is kept in
             // UserData/NocturneAccess/Tutorial.txt, per player, not per save.
             MelonPreferences_Category tutorial = MelonPreferences.CreateCategory("NocturneAccess_Tutorial", "Tutorial");
             tutorial.SetFilePath(FilePath, true, false);
@@ -288,19 +288,19 @@ namespace NocturneAccess.Core
                 "In a new game, before the Conception, the mod offers a short tutorial of its own keys (F7 starts it). Off: never offered.");
             KeyTutorial = keys.CreateEntry("Tutorial", "F7", "Tutorial key",
                 "While the tutorial runs: repeats the current step; pressed twice quickly, skips it. When the tutorial is offered: starts it.");
-            // 1.0.3 (Francesco, 18 Dec 2026): F8, the last free F key.
+            // 1.0.3 (Artemis626, 18 Dec 2026): F8, the last free F key.
             KeyAreaSummary = keys.CreateEntry("AreaSummary", "F8", "Area summary key",
                 "Sums up the area you are in: how many of its doors you have gone through, its exits, its item boxes and how many are opened, and whether a Terminal is here; on the world map, the entrances.");
 
             MelonPreferences_Category debug = MelonPreferences.CreateCategory("NocturneAccess_Debug", "Debug");
             debug.SetFilePath(FilePath, true, false);
-            // 0.0.250 (release step 4, Francesco's choices of 7 Dec 2026): a new entry, so every saved config starts at Normal.
+            // 0.0.250 (release step 4, Artemis626's choices of 7 Dec 2026): a new entry, so every saved config starts at Normal.
             LogDetail = debug.CreateEntry("LogDetail", "Normal", "Log detail",
                 "How much is written to the log (MelonLoader/Latest.log and UserData/NocturneAccess/Logs). Normal: what a bug report needs (what was spoken, settings, battles, area changes, errors). Detailed: everything, for finding a bug when asked. Off: errors and warnings only (dumps are still written). Needs a restart. The dump keys work at every level.");
             VerboseLogging = debug.CreateEntry("VerboseLogging", false, "Verbose logging",
                 "Writes [DEBUG] lines to Latest.log, including lines dropped by the dedupe window.");
             // "TextProbe" (off) replaces the entry "Probe" (on) of 0.0.56 and earlier, so saved configs pick up the new default
-            // (Francesco, 6 Oct 2026: the probe off by default).
+            // (Artemis626, 6 Oct 2026: the probe off by default).
             ProbeEnabled = debug.CreateEntry("TextProbe", false, "Text probe",
                 "Research tool: logs every UI text and message-engine call to Latest.log. Needs a restart. Off by default; set to true only to research a new screen.");
 

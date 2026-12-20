@@ -157,7 +157,7 @@ namespace NocturneAccess.Systems.Navigation
         }
 
         /// <summary>
-        /// How long the player has had control without a break, or 0 (0.0.236, the tutorial: Francesco, 5 Dec 2026). The game runs a
+        /// How long the player has had control without a break, or 0 (0.0.236, the tutorial: Artemis626, 5 Dec 2026). The game runs a
         /// movement routine (_Nml_syukan, _Nml, _Wm2) only while the player may move: never in scenes, dialogue boxes, menus or
         /// phone messages, although fldPlayerCalc and IsExploring go on through some of them (the opening train: exploring from
         /// 09:55:24, the routine first ran 09:56:33).

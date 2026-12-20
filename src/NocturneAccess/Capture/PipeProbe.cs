@@ -11,7 +11,7 @@ using NocturneAccess.Systems.Navigation;
 namespace NocturneAccess.Capture
 {
     /// <summary>
-    /// Log only (0.0.110; Francesco, 22 Oct 2026: step 2 of automating the Labyrinth of Amala's falling minigame). The minigame
+    /// Log only (0.0.110; Artemis626, 22 Oct 2026: step 2 of automating the Labyrinth of Amala's falling minigame). The minigame
     /// runs as field 999 for about 30 s after "Jump in?" (the game's "pipe" code). Every SampleMs while in it: the player's
     /// state (pipeSection.myIndex, lrRad, udRad, myMaka, playerDAMAGE, myStatus, rBoxNum; pipeMain.pipeFlow), the directions
     /// really held (the minigame reads U, D, L, R with DDS3_PADCHECK_PRESS in pipeSection.ActionKey, read offline) and every

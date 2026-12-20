@@ -10,7 +10,7 @@ using UnityEngine;
 namespace NocturneAccess.Systems.Navigation
 {
     /// <summary>
-    /// The panic meter as a heartbeat (1.0.3; players' request, Francesco 18 Dec 2026: a setting, off by default).
+    /// The panic meter as a heartbeat (1.0.3; players' request, Artemis626 18 Dec 2026: a setting, off by default).
     ///
     /// The game's meter, read offline and confirmed by the probe on 18 Dec 2026 (three battles in Shibuya, NG+): walking raises
     /// `dds3GlobalWork.DDS3_GBWK.encountcnt` by 2 to 4 for each stretch walked (`encountkyori` holds the distance), and
@@ -22,7 +22,7 @@ namespace NocturneAccess.Systems.Navigation
     /// number and change the game's random sequence. The heartbeat plays only while the compass alert is drawn (free movement on a
     /// field with encounters; it stops in battles, menus and scenes) and the player is walking (the count or the distance changed
     /// lately): silent below the alert's first level, then quickening with every step of the count, from one beat in
-    /// 1000 ms at a third of the maximum to one in 300 ms at the maximum, and a little louder (Francesco, 18 Dec 2026: two fixed
+    /// 1000 ms at a third of the maximum to one in 300 ms at the maximum, and a little louder (Artemis626, 18 Dec 2026: two fixed
     /// speeds, 1100 and 550 ms, were hard to tell apart; each level lasts only 4 to 7 seconds of walking). Fast beats use a
     /// shorter lub-dub so they never overlap.
     /// </summary>

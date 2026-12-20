@@ -18,7 +18,7 @@ namespace NocturneAccess.Systems.Navigation
     /// Nothing for the elevator, Terminal and event warps (warptype 1, 2, 3), a door into its own area, or an area with no
     /// doors in the table. The entry is chosen as fldWap.fldDoor_Find does: in table order, union01 = area + 1 and union02 =
     /// the door's name, skipping an entry whose story flag is not set (EventBit.evtBitCheck, plain code).
-    /// Config "DoorKinds" (default on) turns it off (Francesco: option 1, revertible).
+    /// Config "DoorKinds" (default on) turns it off (Artemis626: option 1, revertible).
     /// </summary>
     internal static class DoorTable
     {
@@ -161,7 +161,7 @@ namespace NocturneAccess.Systems.Navigation
                     if (back.WarpType != 0 && back.WarpType != 1)
                         return "passage";   // a Terminal or event door leads on
                     back.Dest(field, toArea, out int f, out int a);
-                    // A room whose only other way out leaves the field (stairs to the overworld): "to exit" (Francesco, 6 Oct 2026).
+                    // A room whose only other way out leaves the field (stairs to the overworld): "to exit" (Artemis626, 6 Oct 2026).
                     if (back.WarpType == 0 && f != field)
                     {
                         exits++;
@@ -171,7 +171,7 @@ namespace NocturneAccess.Systems.Navigation
                         return "passage";
                 }
                 // Only a stairwell with one way out: Asakusa's streets (field 27 areas 7 and 18) open onto the overworld at two
-                // ends and are rooms (Francesco, 28 Oct 2026: "rooms marked as doors to exit"; 0.0.126).
+                // ends and are rooms (Artemis626, 28 Oct 2026: "rooms marked as doors to exit"; 0.0.126).
                 return exits == 1 ? "to exit" : any || exits > 1 ? "room" : "";
             }
             catch (Exception ex)

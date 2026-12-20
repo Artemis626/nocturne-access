@@ -7,12 +7,12 @@ using NocturneAccess.Speech;
 namespace NocturneAccess.Systems.Navigation
 {
     /// <summary>
-    /// A tone when the game switches the camera (0.0.212; Francesco, 27 Nov 2026: the shift between the free camera and a
+    /// A tone when the game switches the camera (0.0.212; Artemis626, 27 Nov 2026: the shift between the free camera and a
     /// fixed-camera room is obvious with sight and invisible without it, and the controls change with it; frequent early in the
     /// game). fldGlobalWork_t.cammode 0 is the free camera, where the mod's first person and blobber mode work; any other value is
     /// a fixed-camera room with the game's own controls (fldPlayer.fldPlayerCalc runs fldPlayerCalc_Nml for cammode 1 or 3,
     /// class index). The player's own V switch is spoken already and changes no cammode. Dungeons only. Config CameraSound.
-    /// 0.0.214 (Francesco, 29 Nov 2026: the tone played on every lift ride, and not for the fixed-camera room after the lift):
+    /// 0.0.214 (Artemis626, 29 Nov 2026: the tone played on every lift ride, and not for the fixed-camera room after the lift):
     /// a lift ride cuts to cammode 1 for its 2 to 4 seconds while the game moves the player, and an area change can show the free
     /// camera for 140 ms. A camera counts only once it has held SettleMs and the player has had movement back for ControlMs (the
     /// movement routines, FieldState.MoveCount, stop while the game has control: dialogue, events, rides), so the tone tells the

@@ -12,14 +12,14 @@ namespace NocturneAccess.Systems.Battle
     /// The battle menu's cursor, read the way the game draws it (0.0.125; GameAssembly.dll read offline, 27 Oct 2026):
     /// nbCommSelProcess.DispCommandList2 draws rows drawlisty .. drawlisty + visible - 1 of commlist[type]; the row at
     /// drawcursor is TMC01, unless commdisable[type][row] is set: then it is TMC02 like every other unusable row. So an
-    /// unusable skill under the cursor carries no highlight, and the battle menu fell silent on it (Francesco, 27 Oct 2026,
+    /// unusable skill under the cursor carries no highlight, and the battle menu fell silent on it (Artemis626, 27 Oct 2026,
     /// the Specter fight: MP drained to 0, "the actions just go blank"; moving back to Attack was silent too, since the menu
     /// still had Attack as its current item). MenuReader asks for this cursor only while no row carries the highlight.
     /// </summary>
     internal static class BattleCursor
     {
         private const string Tag = "[Battle]";
-        private const string Unusable = "Unavailable";   // Francesco's word (27 Oct 2026)
+        private const string Unusable = "Unavailable";   // Artemis626's word (27 Oct 2026)
 
         /// <summary>The battle menu slot (bmenu_commandNN, 1-based) under the game's cursor, or -1.</summary>
         internal static int MenuSlot(Func<IList<(int Slot, string Text, TMP_Text Component)>> rows, out string detail)

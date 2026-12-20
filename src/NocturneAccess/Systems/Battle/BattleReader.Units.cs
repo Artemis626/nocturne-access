@@ -57,7 +57,7 @@ namespace NocturneAccess.Systems.Battle
                 Units.Remove(gone);
 
             // Enemies that joined, once no more have come for a moment (Gathering brings one every 200 ms): the whole side, as at
-            // the start (Francesco, 27 Oct 2026: after "Specter appeared!" six Specters stood and nothing said so; 0.0.125).
+            // the start (Artemis626, 27 Oct 2026: after "Specter appeared!" six Specters stood and nothing said so; 0.0.125).
             if (_joinedAt >= 0 && Clock.ElapsedMilliseconds - _joinedAt >= JoinSettleMs)
             {
                 _joinedAt = -1;
@@ -112,7 +112,7 @@ namespace NocturneAccess.Systems.Battle
             u.MaxHp = w.maxhp;
             u.Mp = w.mp;
             u.MaxMp = w.maxmp;
-            // The party's MP taken by an enemy (Mana Drain) or given back (Chakra Drop): Francesco, 21 and 27 Oct 2026 (0.0.125).
+            // The party's MP taken by an enemy (Mana Drain) or given back (Chakra Drop): Artemis626, 21 and 27 Oct 2026 (0.0.125).
             // A drop while the party acts is its own skill's cost, which the menu already said.
             if (speakChanges && form < PartySlots && u.Mp != oldMp && (u.Mp > oldMp || (_sideKnown && _sideEnemy)))
             {
@@ -139,9 +139,9 @@ namespace NocturneAccess.Systems.Battle
                     what = u.Hp < oldHp ? $"{oldHp - u.Hp} damage" : $"{u.Hp - oldHp} healed";
                 }
                 string text = u.Hp == 0 ? $"{who}: {what}, 0 HP." : $"{who}: {what}, {TextUtil.Points("HP", u.Hp, u.MaxHp)}.";
-                // Francesco (3 Oct 2026): the HP left after every hit is too chatty; F8 turns it on and off (Config.SpeakHpLeft,
+                // Artemis626 (3 Oct 2026): the HP left after every hit is too chatty; F8 turns it on and off (Config.SpeakHpLeft,
                 // off by default). A unit brought to 0 still says "0 HP"; the battle log (F5) and F2 / F3 always keep HP.
-                // 0.0.243 (Francesco, 5 Dec 2026): with "Enemy HP" off an enemy's HP left is never said nor logged (F5), whatever
+                // 0.0.243 (Artemis626, 5 Dec 2026): with "Enemy HP" off an enemy's HP left is never said nor logged (F5), whatever
                 // "Speak HP left after actions" says; the damage amount and "0 HP" stay (the game shows both).
                 bool hpShown = form < PartySlots || (Config.SpeakEnemyHp?.Value ?? false);
                 string bare = $"{who}: {what}.";
@@ -150,8 +150,8 @@ namespace NocturneAccess.Systems.Battle
                 BattleLog.Add(u.Hp == 0 || hpShown ? text : bare);
             }
             // Statuses (0.0.133; after the HP line since 0.0.135, "Art: 51 damage." then "Art: Stun."): the battle draws them only as icons, and after "Girimekhala: Panic Voice" nothing said who was
-            // struck (Francesco, 29 Oct 2026: "status effects are almost uncommunicated during battle"). A status that appears is
-            // said in the game's own words ("Okuninushi: Panic."); one that ends says "Panic ended" (Francesco's words, 29 Oct 2026).
+            // struck (Artemis626, 29 Oct 2026: "status effects are almost uncommunicated during battle"). A status that appears is
+            // said in the game's own words ("Okuninushi: Panic."); one that ends says "Panic ended" (Artemis626's words, 29 Oct 2026).
             if (u.Bad != oldBad)
             {
                 List<string> added = Menus.PartyStatus.WordsFor(u.Bad & ~oldBad);
@@ -164,7 +164,7 @@ namespace NocturneAccess.Systems.Battle
                         SpeechManager.Say(line, interrupt: false, force: true);
                     BattleLog.Add(line);
                 }
-                // An ending, in Francesco's words (29 Oct 2026): "Okuninushi: Panic ended." Not for a unit that fell (its statuses
+                // An ending, in Artemis626's words (29 Oct 2026): "Okuninushi: Panic ended." Not for a unit that fell (its statuses
                 // clear with its death, already said as "0 HP").
                 if (gone.Count > 0 && w.hp > 0)
                 {
@@ -180,7 +180,7 @@ namespace NocturneAccess.Systems.Battle
         /// <summary>
         /// A party slot's name from the game's unit data (0.0.88): the demon's name (datDevilName) of the unit at that formindex, the
         /// party panel's text only for the protagonist (id 0, the player's chosen name) or when the data has none. The panel's
-        /// row can lag behind a summon (Francesco, 16 Oct 2026, the Kin-Ki fight: the turn was said for the wrong unit after
+        /// row can lag behind a summon (Artemis626, 16 Oct 2026, the Kin-Ki fight: the turn was said for the wrong unit after
         /// summoning; 21:19:19, Nue summoned into formindex 1, "Valkyrie's turn").
         /// </summary>
         internal static string PartyName(int form)

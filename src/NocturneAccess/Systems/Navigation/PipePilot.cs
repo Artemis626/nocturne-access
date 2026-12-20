@@ -12,7 +12,7 @@ using NocturneAccess.Speech;
 namespace NocturneAccess.Systems.Navigation
 {
     /// <summary>
-    /// The Labyrinth of Amala's falling minigame steered for the player (0.0.112, step 3; Francesco, 23 Oct 2026: on by
+    /// The Labyrinth of Amala's falling minigame steered for the player (0.0.112, step 3; Artemis626, 23 Oct 2026: on by
     /// default, F4 switches it off and on while falling; a start line since 0.0.142). Field 999 ("pipe" in the game's code) runs
     /// about 30 s after "Jump in?"; coins (ids 5, 6, 9) add macca, ids 1 and 2 take a share of it.
     ///
@@ -72,7 +72,7 @@ namespace NocturneAccess.Systems.Navigation
                 AccessTools.Method(typeof(PipePilot), nameof(BeforeKey)));
             Patcher.Postfix("Falling minigame", typeof(pipeSection), nameof(pipeSection.ActionKey), args,
                 AccessTools.Method(typeof(PipePilot), nameof(AfterKey)));
-            // No damage (0.0.137; Francesco, 30 Oct 2026: hits took the whole party down to 1 HP). The game counts hits in
+            // No damage (0.0.137; Artemis626, 30 Oct 2026: hits took the whole party down to 1 HP). The game counts hits in
             // pipeSection.playerDAMAGE (MyHitAction: +0x10000 a big hit, +1 a small one) and takes the HP once, at the end:
             // pipeResult.pipeResultDraw calls datCalc.datPartyDamagePipe(big, sml), its only caller (read offline). Both counts
             // are set to 0 before it runs; the game's function still runs.
@@ -120,7 +120,7 @@ namespace NocturneAccess.Systems.Navigation
             // memory, on at every launch, switched with F4 during the fall; the Blobber key still switches it while falling if bound).
             _on = Config.PipeAutopilot?.Value ?? true;
             Log.Detail($"[Pipe] Autopilot {(_on ? "on" : "off")} for this fall.");
-            // The start line (0.0.142; Francesco, 2 Nov 2026, his words, the key named as the pilot really works: a held
+            // The start line (0.0.142; Artemis626, 2 Nov 2026, chosen wording, the key named as the pilot really works: a held
             // direction key takes over at once, ManualMs; it replaces 0.0.112's silent start).
             bool noDamage = Config.PipeNoDamage?.Value ?? true;
             SpeechManager.Say("Pipe minigame: " + (_on ? "autoplay engaged" : "autoplay off") + (noDamage ? ", damage off" : ", damage on")

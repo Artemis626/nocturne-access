@@ -11,7 +11,7 @@ using NocturneAccess.Core;
 namespace NocturneAccess.Capture
 {
     /// <summary>
-    /// The timing probe of the release plan's step 2, the performance check (0.0.246; Francesco, 5 Dec 2026: measure before
+    /// The timing probe of the release plan's step 2, the performance check (0.0.246; Artemis626, 5 Dec 2026: measure before
     /// changing anything). Log only: it never changes what the mod says, plays, presses or decides; it only reads clocks and
     /// counters around the code that already runs. Switched on by <see cref="On"/> in code, off again once the measuring sessions
     /// are read (like FadeWatch and the other probes kept in Capture/).

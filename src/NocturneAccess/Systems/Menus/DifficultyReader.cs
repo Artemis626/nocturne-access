@@ -10,7 +10,7 @@ using UnityEngine;
 namespace NocturneAccess.Systems.Menus
 {
     /// <summary>
-    /// The difficulty choice of a new game (0.0.234; Francesco, 5 Dec 2026: the screen was silent). The game draws the levels
+    /// The difficulty choice of a new game (0.0.234; Artemis626, 5 Dec 2026: the screen was silent). The game draws the levels
     /// (MERCIFUL, NORMAL, HARD) as images and the cursor as an animated object, so no reader saw it; its description line is text:
     /// Canvas_UI/titleUI(Clone)/titlemode/titlemode_note (Text_modenote01TM..), rewritten for the highlighted level (class index,
     /// 29 Sep 2026). The screen is the game's ModeSelect (its cursor ModeSelect.modeCursurCnt, read offline in mselCheckPadInput).
@@ -18,7 +18,7 @@ namespace NocturneAccess.Systems.Menus
     /// Reading: while titlemode/titlemodeselect is shown, the note's text and the cursor are polled; on a change the level is named
     /// by the description the game shows for it, matched to its localization lines (ETC_EN TSELHELP_L0000 the standard level =
     /// NORMAL L0020, L0001 = HARD L0021, L0009 a very forgiving level = MERCIFUL L0019; checked in game data 5 Dec 2026), then the
-    /// description is said. On opening the line starts "Choose a difficulty." (Francesco's words, 5 Dec 2026: the level alone gave
+    /// description is said. On opening the line starts "Choose a difficulty." (Artemis626's words, 5 Dec 2026: the level alone gave
     /// no context; the game's heading CONFIG_L0013 was planned there but never resolved in game).
     /// Cursor and note values are logged, so the first run in game confirms the mapping.
     /// </summary>
@@ -74,7 +74,7 @@ namespace NocturneAccess.Systems.Menus
             int cursor = ModeSelect.modeCursurCnt;
             if (!_shown)
             {
-                // 0.0.237: kept until said. The screen shows before its note is written (Francesco, 18:32 session: the opening
+                // 0.0.237: kept until said. The screen shows before its note is written (Artemis626, 18:32 session: the opening
                 // was used up on an empty note and "Choose a difficulty." never came).
                 _headingDue = true;
                 Tutorial.NewGame();
@@ -93,7 +93,7 @@ namespace NocturneAccess.Systems.Menus
             Log.Detail($"{Tag} Cursor {cursor}, level \"{name}\", note \"{note}\".");
             string line = (name.Length > 0 ? name + ". " : "") + note;
             if (opening)
-                line = "Choose a difficulty. " + line;   // Francesco, 5 Dec 2026: context before the level, once per opening
+                line = "Choose a difficulty. " + line;   // Artemis626, 5 Dec 2026: context before the level, once per opening
             _headingDue = false;
             SpeechManager.Say(line, interrupt: true, force: true);
             RepeatBuffer.Record(line);

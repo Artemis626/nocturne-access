@@ -8,7 +8,7 @@ Nocturne names (classes, fields, flags) appear only as examples. In a new game, 
 
 ## 1. Principles the player set (keep them)
 
-These came from Francesco, a low-vision NVDA user who tested every build. They held up for the whole project.
+These came from Artemis626, who designed and tested every build with NVDA. They held up for the whole project.
 
 1. **Never change the game's controls.** A navigation aid adds to the game's input; it does not replace, hide or reinterpret keys. Nocturne's first version of blobber mode reinterpreted A / D as side steps and refused moves into walls. It blocked play: the player could not walk up to a Soul standing against a wall. The working version keeps every key and only snaps movement: when W is released, the walk carries on to the next square's centre.
 2. **Cues never block or refuse input.** "Wall ahead", "Opening left", "Door ahead" describe the game's collision. The game decides what is passable, not the mod.
@@ -392,7 +392,7 @@ What made it work, in the order it matters:
   walkable") step by step, since the rule, not the chain, is what the player gets.
 - A flat event plane fires only when the player walks through it. A plane standing on a closed wall cannot fire, though a walk
   ends 60 from it and the mod's reach test calls it walkable. The first simulation fired tiles from within 75, chose an
-  entry whose first tile was such a plane, and sent Francesco to an invisible wall. Model "touch" by what the game's own hit
+  entry whose first tile was such a plane, and sent the player to an invisible wall. Model "touch" by what the game's own hit
   needs, and check it against one logged approach ("approach ended without the game's hit") before trusting a route.
 - One entry of a puzzle area can be a dead end by design (the tower's far east door into area 14): try every entry, and route
   the player through the one the guide uses.
