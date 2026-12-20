@@ -15,7 +15,7 @@ obj/
 .vscode/
 .idea/
 
-# Francesco's save backups (tools/backup-saves.sh). Personal game data: never commit.
+# Save backups (tools/backup-saves.sh). Personal game data: never commit.
 save-backups/
 
 # Release packages built locally (tools/package-release.sh). Published only on GitHub Releases.
