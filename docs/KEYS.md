@@ -6,7 +6,7 @@
 
 **Remapping since 0.0.213:** every player key can be changed in game: Shift+F, category Keys (see README "Settings" and `docs/USER-GUIDE.md` chapter 9). Debug keys stay in the cfg file.
 
-**Layout since 0.0.204** (Francesco's option C, 27 Nov 2026, `docs/KEYS-PLAN.md`): the keys are grouped by job. The table further down keeps each feature's history and still names the keys it had before 0.0.204; read it with this list.
+**Layout since 0.0.204** (27 Nov 2026): the keys are grouped by job. The table further down keeps each feature's history and still names the keys it had before 0.0.204; read it with this list.
 
 - **General:** F1 key help; F2 repeat; Shift+F the mod settings window.
 - **Battle:** F3 party status (outside battle, since 0.0.204: each party member with HP, MP and statuses); F4 enemies ("Not in battle." outside); F5 battle log (the latest turn of each side; the last 8 with "Longer battle log", 0.0.245). Enemy HP in F4, F5 and target picks only with the setting "Enemy HP" on (0.0.242, 0.0.243).
@@ -28,7 +28,7 @@ Keys are set in `UserData/NocturneAccess.cfg`, section `[NocturneAccess_Keys]`, 
 | F5 | Battle log: the latest turn of each side (since 0.0.244; with the setting "Longer battle log" on, the last 8 side turns, 0.0.245) ("Enemy turn: Preta: Feral Claw. Pixie: 7 damage, HP 25 of 36. Player turn: ..."): actions, results, damage, healing, skill costs, weakness and critical hits, results. Kept until the next battle. | 0.0.29 |
 | Shift+F2 | Debug: battle dump. Writes the battle data of this moment (turn, phase, press turns, every formindex with level, HP, MP, status, stats, skills with names, buffs, the formation and the target selection) to `UserData/NocturneAccess/BattleDumps`, with the same lines in the log as `[Battle:Dump]`. "Battle data saved." | 0.0.28 |
 | F8 | Battle verbosity: (no key since 0.0.204: the setting "Speak HP left after actions"; enemies only with "Enemy HP" on since 0.0.243) turns on or off the HP left spoken after each hit or heal ("Zhen 1: 27 damage, HP 38 of 65." or "Zhen 1: 27 damage."); says "HP after actions on." or "off.", kept in the config (`SpeakHpLeft`, off by default). A unit brought to 0 says "0 HP" either way. F2, F3 and the battle log (F5) always give HP. Until 0.0.43 F8 was Status. | 0.0.45 |
-| F7 | The tutorial (0.0.234, docs/TUTORIAL-PLAN.md): only in a new game before the Conception (fields 11, 1, 14). When offered ("Press F7 to start it"), starts it; while it runs, says the current step again; twice within 0.7 s, skips the step ("Step skipped."). Elsewhere (0.0.240) it pauses and resumes the spoken summary, which only the settings row "Tutorial summary" starts; with no summary on it says so. Config `Tutorial` in `[NocturneAccess_Keys]`. | 0.0.234 |
+| F7 | The tutorial (0.0.234): only in a new game before the Conception (fields 11, 1, 14). When offered ("Press F7 to start it"), starts it; while it runs, says the current step again; twice within 0.7 s, skips the step ("Step skipped."). Elsewhere (0.0.240) it pauses and resumes the spoken summary, which only the settings row "Tutorial summary" starts; with no summary on it says so. Config `Tutorial` in `[NocturneAccess_Keys]`. | 0.0.234 |
 | (old) F7 | Until 0.0.204 key help (now F1): the keys of the current screen. First the game's own button guide where the screen has one (Demon Compendium: "Game keys: W, S, A, D: Select / Page. Q, E: Toggle Sort. C: Cancel. Confirm."; a key drawn only as a picture says just its action), then the mod's keys for a menu, the field or a battle, named as bound. Until 0.0.171 F7 switched routes through other areas; that switch now has no key (`AreaRoutesToggle`, default None; the routes themselves stay `AreaRoutes` in the Navigation section, off). | 0.0.172 (Francesco chose F7, 17 Nov 2026) |
 | Shift+F7 | Debug: pause or resume the text probe (only when `TextProbe = true` in `[NocturneAccess_Debug]`; off by default since 0.0.57). F7 until 0.0.55. | 0.0.2, Shift+F7 since 0.0.56 |
 | F6 | Debug: write every text currently visible on screen to the log | 0.0.2 |
@@ -58,11 +58,11 @@ Keys other software already uses. The mod must not bind these by default.
 
 ## First-person controls (the game's own, measured 1 Oct 2026)
 
-In first person (V) the game reads (log 1 Oct 2026 and its code, `docs/NAVIGATION-DESIGN.md` section 12): W = pad U, forward while held; **S = pad D, turn round (180 degrees)**; A / D = pad L / R, a 90-degree turn per press; Q / E = pad L1 / R1, side steps while held; W or S together with A or D walk diagonally (45 or 135 degrees to the facing). Blobber mode must leave these unchanged.
+In first person (V) the game reads (log 1 Oct 2026 and its code): W = pad U, forward while held; **S = pad D, turn round (180 degrees)**; A / D = pad L / R, a 90-degree turn per press; Q / E = pad L1 / R1, side steps while held; W or S together with A or D walk diagonally (45 or 135 degrees to the facing). Blobber mode must leave these unchanged.
 
 ## Game keyboard bindings
 
-Defaults read from the game's own CONFIG > KEYBOARD+MOUSE screen by the probe (UI dump, 30 Sep 2026). The game reads them through its own layer (`InputUtil`, `InputAssign`, `SteamKeyboard`; see `docs/class-index.md`).
+Defaults read from the game's own CONFIG > KEYBOARD+MOUSE screen by the probe (UI dump, 30 Sep 2026). The game reads them through its own layer (`InputUtil`, `InputAssign`, `SteamKeyboard`).
 
 | Action | Key |
 | --- | --- |

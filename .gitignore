@@ -20,3 +20,13 @@ save-backups/
 
 # Release packages built locally (tools/package-release.sh). Published only on GitHub Releases.
 release/
+
+# Working notes for Claude sessions: local only, never public (20 Dec 2026). Every file under docs/ is private
+# unless listed below; a local copy is kept in the notes backup folder beside this repository.
+CLAUDE.md
+docs/*
+!docs/USER-GUIDE.md
+!docs/KEYS.md
+!docs/TECHNICAL-OVERVIEW.md
+!docs/MOD-WORDS.md
+!docs/NAVIGATION-PLAYBOOK.md

@@ -42,7 +42,7 @@ No code from these projects is included. If any is borrowed, it will be credited
 
 - NocturneModernController, NocturneAddNewSkills (MIT, Gray Ghost): class and method names for field and skill data.
 - MatthiewNocturne (MIT, Matthiew Purple): battle UI class names and object paths.
-- Suikoden Access (Francesco): text-hooking design, `docs/TEXT-HOOKING-HANDOFF.md`.
+- Suikoden Access (Artemis626, the same author): text-hooking design.
 
 ## Game files
 

@@ -2,14 +2,7 @@
 
 **Spoiler warning:** this document names places, bosses and events of the game that some players may consider spoilers.
 
-Written 7 Oct 2026, at version 0.0.60 of Nocturne Access, for a future project: another Shin Megami Tensei game, a blobber, or any dungeon crawler RPG made accessible to blind and low-vision players. It collects what navigation in Nocturne HD needed, what failed and why, and the order in which to build things. Every lesson says what happened in Nocturne, so it can be checked against the detailed records:
-
-- `docs/NAVIGATION-DESIGN.md`: first person, blobber mode, the game's input;
-- `docs/PATHFINDING.md`: points of interest, the walking map, auto-walk, every test;
-- `docs/HANDOFF-PATHFINDING.md`: dungeon navigation summary;
-- `docs/HANDOFF-OVERWORLD.md`: the world map;
-- `docs/EXPLORED-DOORS-PLAN.md`: explored doors, door table;
-- `docs/HANDOFF.md`: per-session results, including warps and ladders.
+Written 7 Oct 2026, at version 0.0.60 of Nocturne Access, for a future project: another Shin Megami Tensei game, a blobber, or any dungeon crawler RPG made accessible to blind and low-vision players. It collects what navigation in Nocturne HD needed, what failed and why, and the order in which to build things. Every lesson says what happened in Nocturne, so it can be checked against the source code (`src/NocturneAccess/Systems/Navigation`).
 
 Nocturne names (classes, fields, flags) appear only as examples. In a new game, find the equivalents; never assume the same names.
 
