@@ -58,15 +58,7 @@ The mod is meant to work the same in every mode the game offers: **New Game** (t
 
 ### Content changed or skipped for accessibility
 
-**Spoiler warning:** some of the points below name places, characters and puzzles that some players may consider spoilers.
-
-A few short parts of the game depend on reacting to what is on screen faster than speech or sound can tell you. Rather than hold back the whole mod for them, the mod changes them, and says so here. Each change to how the game plays can be switched off to play the game's original version: in `UserData/NocturneAccess.cfg` (with the game closed), or with a key in game where noted. The last two items only add words to the Pages list and change nothing in the game.
-
-- **The Labyrinth of Amala, Third Kalpa: Raidou's chase (Dante's in Maniax mode).** A stealth section in real time: the pursuer runs faster than a player can react by ear, even with the mod's warning sounds. With `ChaseOff = true` (the default) he stands still and never catches you, and on first reaching the chase after loading a save the mod says so ("Chase disabled: set ChaseOff to false ...");  the rest of the section, its doors and the story go on as normal. **The boss fight against him at the end is never skipped.** The chase is built around seeing him coming, and no sound cue can make up for that, so it stays off by default. With `ChaseOff = false` you get the game's chase, with a low pulse that quickens as he closes in (`ChaseSound`).
-- **The Labyrinth of Amala's falling minigame.** The mod steers the fall for you (a direction key takes over at once; the "Falling minigame autopilot" setting switches it off), and the party takes no damage from objects hit (`PipeNoDamage = true`, the default; macca lost to hits is unchanged).
-- **Asakusa: the Puzzle Boy minigame (the Manikin child), a visual block puzzle the mod cannot read.** Its prize, the Geis Magatama, is needed for later challenges. Once you beat Metatron in the Labyrinth of Amala, the mod gives you Geis the way the Puzzle Boy does, and marks his prize as taken (`GeisGift = true`, the default; it says "Metatron defeated: the Puzzle Boy's prize is yours. Obtained the Geis Magatama."). With `GeisGift = false` the prize stays with the minigame.
-- **Diet Building, East Wing 1F: the statue room.** Sighted players find the one statue whose floor reflection shows no figure. The game draws that statue at random (again after each wrong pick); the mod reads the game's choice and the Pages list says "Examine, true statue" for it. The other statues and the fight behind the true one are unchanged.
-- **Tower of Kagutsuchi, 167F: the four Reason doors.** Four doors on the floor's cardinal axes, each reached by its own route's lift, and only the one of the player's Reason opens (Shijima north, Musubi west, Yosuga east, no Reason south: the game's script, and [AppMedia's tower chart](https://appmedia.jp/?p=5582803)). The game says this nowhere, so the Pages list adds the Reason to each of them ("Door, passage, Reason: Shijima") without saying which is yours. The doors themselves are unchanged.
+A few short parts of the game depend on sight or on reacting faster than speech can tell you. The mod changes or skips them, each with a switch to play the original; bosses are never skipped. **Spoiler warning:** the list names places, characters, puzzles and bosses that some players may consider spoilers. It is in [`docs/CONTENT-CHANGES.md`](docs/CONTENT-CHANGES.md), together with what will not be made accessible.
 
 Keys: `docs/KEYS.md`. Player's guide: `docs/USER-GUIDE.md`. Roadmap: "Planned" below.
 
@@ -93,7 +85,7 @@ The mod writes its settings to `UserData\NocturneAccess.cfg` and its own files t
 
 ### With the mod-only zip
 
-You need the game, the .NET 6 Desktop Runtime (x64), MelonLoader 0.6.1 from its official releases only (https://github.com/LavaGang/MelonLoader/releases/tag/v0.6.1; the mod is built and tested against this version), and the speech file below. Extract the zip into the game folder: it puts `NocturneAccess.dll` in `Mods`, and the documents in a `Nocturne Access` folder. To update, extract the new mod-only zip over the old one; your settings and explored doors are kept.
+You need the game, the .NET 6 Desktop Runtime (x64), MelonLoader 0.6.1 from its official releases only (https://github.com/LavaGang/MelonLoader/releases/tag/v0.6.1; the mod is built and tested against this version), and the speech files from the full zip (see "Screen reader support"). Extract the zip into the game folder: it puts `NocturneAccess.dll` in `Mods`, and the documents in a `Nocturne Access` folder. To update, extract the new mod-only zip over the old one; your settings and explored doors are kept.
 
 ### Removing the mod
 
@@ -110,25 +102,11 @@ Delete `version.dll` from the game folder: the game then starts without MelonLoa
 
 The mod is aimed primarily at **NVDA**, and it has been fully tested with NVDA only. It speaks by calling NV Access's 64-bit controller client, `nvdaControllerClient.dll`, directly, which is lean, fast and reliable.
 
-The full zip includes the controller client. With the mod-only zip, get it yourself: many players of accessibility mods already have a copy from another mod (use the 64-bit copy). Otherwise download it once from NV Access's own website, which works well with a screen reader:
+Other screen readers (JAWS, Narrator, ZDSR and others) can work through **Prism**, a free speech library by Ethin Probst (MPL-2.0 licence). This support is new and **has not been tested** with any reader other than NVDA: reports are welcome as GitHub issues. When no screen reader is running, Prism speaks with a Windows voice instead. Prism needs Windows 10 or later.
 
-1. Open NV Access's official release page: https://download.nvaccess.org/releases/stable/
-2. Download the file whose name ends in `_controllerClient.zip`, for example `nvda_2025.3_controllerClient.zip`.
-3. In the zip, open the `x64` folder and copy `nvdaControllerClient.dll`. Use the 64-bit copy, not the 32-bit one in `x86`.
-4. Paste it into the game folder, beside `smt3hd.exe` (for example `steamapps\common\smt3hd`). The mod also looks in the game's `UserLibs` folder.
+Both files come in the full zip, beside `smt3hd.exe`; the mod also looks for them in the game's `UserLibs` folder. If you installed from the mod-only zip and lack them, take them from the full zip.
 
-#### Other screen readers and Windows voices (optional, untested)
-
-Other screen readers (JAWS, Narrator, ZDSR and others) can work through **Prism**, a free speech library by Ethin Probst (MPL-2.0 licence). This support is new and **has not been tested** with any reader other than NVDA: reports are welcome as GitHub issues. When no screen reader is running, Prism speaks with a Windows voice instead.
-
-The full zip includes `prism.dll`. With the mod-only zip, get it yourself:
-
-1. Open Prism's release page: https://github.com/ethindp/prism/releases
-2. Download `prism-windows-x64.zip` from the latest release.
-3. In the zip, open `dynamic`, then `release`, then `bin`, and copy `prism.dll` (only that file).
-4. Paste it into the game folder, beside `smt3hd.exe`, or into the game's `UserLibs` folder.
-
-Prism needs Windows 10 or later. When the mod speaks through Prism, its first line says which voice it chose, for example "Nocturne Access speaking through JAWS." NVDA, when it is running and its controller client is there, always comes first; Prism is used only when NVDA is not. To force one, set `Backend` under `[NocturneAccess_Speech]` in `UserData\NocturneAccess.cfg` to `nvda`, `prism`, `tolk` or `log` (default `auto`).
+When the mod speaks through Prism, its first line says which voice it chose, for example "Nocturne Access speaking through JAWS." NVDA, when it is running and its controller client is there, always comes first; Prism is used only when NVDA is not. To force one, set `Backend` under `[NocturneAccess_Speech]` in `UserData\NocturneAccess.cfg` to `nvda`, `prism`, `tolk` or `log` (default `auto`).
 
 The mod works alongside other MelonLoader mods for this game, such as Nocturne Graphics Configurator.
 
@@ -217,31 +195,7 @@ What the project owner plans for after the first release (8 Dec 2026). None of i
 3. **Controller support.** Not yet known whether this is feasible.
 4. **Help beyond blind accessibility.** Support for players with other needs, such as players with no sight issues but with limited movement or missing limbs. Partly done already: the "Speak only mod keys" setting (Speech).
 
-### Not planned
-
-These will not be done, now or later. Each would take a great deal of work for a small part of the game, and the mod already deals with both (see "Content changed or skipped for accessibility"):
-
-- an accessible version of the Puzzle Boy minigame in Asakusa;
-- an accessible version of the Third Kalpa chase (Raidou's, or Dante's in Maniax mode).
-
-## Building
-
-1. Install the .NET 6 SDK or later.
-2. Launch the game once with MelonLoader so it generates `MelonLoader/Il2CppAssemblies`.
-3. Copy the build references from your install:
-
-   ```bash
-   powershell -ExecutionPolicy Bypass -File tools/copy-references.ps1 -GamePath "path to smt3hd"
-   ```
-
-4. Optional: copy `NocturneAccess.local.props.example` to `NocturneAccess.local.props` and set `GamePath`. Each build then copies the mod into the game's `Mods` folder.
-5. Build:
-
-   ```bash
-   dotnet build NocturneAccess.sln -c Release
-   ```
-
-Game files and generated assemblies are never committed.
+Not planned: accessible versions of two of the parts the mod changes or skips, both named in [`docs/CONTENT-CHANGES.md`](docs/CONTENT-CHANGES.md) (spoiler warning: it names places, characters and bosses).
 
 ## Acknowledgements
 
@@ -285,6 +239,25 @@ Each route below was read from the guides, then matched to the game's door table
 | Tower of Kagutsuchi, upper floors: from the second Terminal floor through the magic blocks (invisible switching walls) to the lift up past them, then past Noah to the lift into field 37 (field 37 not yet) | 36 | [Samurai Gamers, The Obelisk Revisited and Tower of Kagutsuchi](https://samurai-gamers.com/shin-megami-tensei-iii-nocturne-hd-remaster/the-obelisk-revisited-and-tower-of-kagutsuchi-walkthrough/), after Ahriman, steps 6 to 12, matched to the game's door table, area files and field script; the order of the magic-block tiles checked offline by running the tiles' own scripts (`tools/unity/hojisim.pl`) |
 | Tower of Kagutsuchi after Thor: the warp-pad maze (field 37 areas 6 to 8) to the large lift down past it; from the S-Terminal floor (area 13) east to the lift up, the switching wall of area 20 and its fall, to the large door out, round the riding-block area (area 23: one lift up, then the slope) and through the Terminal corridor (area 21) and the magic-block room (area 22: six tiles) to the south lift up to the Baal Avatar (the pit maze below it is side content; side rooms have no way on); after the Baal Avatar, area 24's stairs and drop back to the S-Terminal floor and its lift up (area 25 onward checked from the game data only, verified 4 Dec 2026; the summit, area 26, three devices in one room, has no way on: solved by ear) | 37 | [Samurai Gamers, The Obelisk Revisited and Tower of Kagutsuchi](https://samurai-gamers.com/shin-megami-tensei-iii-nocturne-hd-remaster/the-obelisk-revisited-and-tower-of-kagutsuchi-walkthrough/), after Thor, steps 1 to 4, matched to the game's door table and field script; area 7's parts read from a navigation dump with the pads as walls; from the S-Terminal, step 7 onward matched to the door table and checked offline with `tools/unity/hojisim.pl` and navigation dumps of areas 13 and 23 |
 | Bandou Shrine: the four pillars (each guarded by a Heavenly King, any order) through the warp pads between its two levels, then the Inner Sanctum | 38 | The game's field script (each pillar's flag, the fights, the flag that opens the Inner Sanctum), door table and area file; the warp pads' landings read from the area file. No walkthrough needed. A hidden "Examine" spot that skips the four fights is left in the Pages list but never named by the way on |
+
+## Building
+
+1. Install the .NET 6 SDK or later.
+2. Launch the game once with MelonLoader so it generates `MelonLoader/Il2CppAssemblies`.
+3. Copy the build references from your install:
+
+   ```bash
+   powershell -ExecutionPolicy Bypass -File tools/copy-references.ps1 -GamePath "path to smt3hd"
+   ```
+
+4. Optional: copy `NocturneAccess.local.props.example` to `NocturneAccess.local.props` and set `GamePath`. Each build then copies the mod into the game's `Mods` folder.
+5. Build:
+
+   ```bash
+   dotnet build NocturneAccess.sln -c Release
+   ```
+
+Game files and generated assemblies are never committed.
 
 ## License
 

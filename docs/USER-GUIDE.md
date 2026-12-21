@@ -148,7 +148,7 @@ Some settings are changed only in `UserData/NocturneAccess.cfg`, with the game c
 
 ## 10. Content changed for accessibility
 
-To write: the README's list of changes, each with what it changes, why, and how to switch it back to the game's original.
+The list of changes, each with what it changes, why, and how to switch it back to the game's original, is in `CONTENT-CHANGES.md` (spoiler warning: it names places, characters, puzzles and bosses).
 
 ## 11. When something goes wrong
 

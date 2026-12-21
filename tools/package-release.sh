@@ -35,7 +35,7 @@ docs() {  # the documents both zips carry, in "Nocturne Access"
     local d="$1/Nocturne Access"
     mkdir -p "$d"
     cp "$REPO/README.md" "$REPO/LICENSE" "$REPO/THIRD_PARTY_NOTICES.md" "$d/"
-    cp "$REPO/docs/USER-GUIDE.md" "$REPO/docs/KEYS.md" "$d/"
+    cp "$REPO/docs/USER-GUIDE.md" "$REPO/docs/KEYS.md" "$REPO/docs/CONTENT-CHANGES.md" "$d/"
 }
 
 # Full zip: MelonLoader exactly as released, then the mod, the speech files and every licence.
