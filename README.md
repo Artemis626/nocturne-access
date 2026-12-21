@@ -12,6 +12,8 @@ Playable from start to finish. It speaks the game's own text through NVDA: nothi
 
 Bugs, questions and suggestions are welcome as GitHub issues: https://github.com/Artemis626/nocturne-access/issues
 
+More to read: the player's guide, [`docs/USER-GUIDE.md`](docs/USER-GUIDE.md); every key, [`docs/KEYS.md`](docs/KEYS.md); the roadmap, "Planned" below.
+
 ### What you can do in game right now
 
 - **Story and menus:** dialogue with speaker names, choices, prompts, every menu, saving and loading, config, the difficulty choice, name entry with its cursor buttons, and a line on the opening movie that says how to reach the title menu.
@@ -59,8 +61,6 @@ The mod is meant to work the same in every mode the game offers: **New Game** (t
 ### Content changed or skipped for accessibility
 
 A few short parts of the game depend on sight or on reacting faster than speech can tell you. The mod changes or skips them, each with a switch to play the original; bosses are never skipped. **Spoiler warning:** the list names places, characters, puzzles and bosses that some players may consider spoilers. It is in [`docs/CONTENT-CHANGES.md`](docs/CONTENT-CHANGES.md), together with what will not be made accessible.
-
-Keys: `docs/KEYS.md`. Player's guide: `docs/USER-GUIDE.md`. Roadmap: "Planned" below.
 
 ## Installing
 
