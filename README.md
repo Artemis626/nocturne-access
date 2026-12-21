@@ -30,6 +30,19 @@ Two ways to handle it:
 - **Interrupt your screen reader** when a line is voiced: a quick key press stops the speech (with NVDA, for example, Caps Lock or Control). The developer played the whole game this way.
 - **Turn the voices off:** Config, AUDIO tab, VOICE VOLUME at its lowest. The original PlayStation 2 release had no voice acting at all, so this is still the game as it was first designed.
 
+### Languages other than English
+
+The mod is in English only, and it has been tested only with the game set to English. The game itself ships eight text languages (English, French, German, Italian, Spanish, Japanese, Korean and Chinese; Steam's language setting for the game chooses one), and players have asked for the mod in theirs. The developer would like that too. The mod is not translated because it would not be done well, and a careless translation would make the mod worse than English is.
+
+Why it is harder than translating a list of lines:
+
+- **Much of what you hear is built by the mod**, not read from the game: navigation lines ("Explored door to East Hall 1F, passage", "via 3 doors"), battle lines, settings, key help, the tutorial. That is about a thousand phrases, many of them put together from pieces at the moment they are spoken. English allows this; languages with gender, plural forms and a different word order do not. Each of those lines would have to be rebuilt as a whole sentence before it could be translated, and that touches almost every part of the mod.
+- **Some features read the game's own English text.** For example, status names such as Sleep or Panic come from the game's help line "Cures Bind/Sleep/Panic", because the game shows statuses only as icons. In other languages that line has another shape, and every such spot needs its own rule for each language.
+- **A wrong word is worse than an English one.** The mod should use the game's own vocabulary: the same names for statuses, menus and places that the game uses in that language. A line that doesn't match the game can be misleading or make no sense, and you can't check it by looking at the screen.
+- **Each language needs its own playthrough to test.** The game ties saves to their text language (a save made in one language won't load in another), so checking a translation means playing it, in that language, by someone who speaks it. The developer can't do that for languages they don't speak, and untested changes this wide could bring bugs into features that work today.
+
+**Help is welcome.** If you play with a screen reader in another language and would like to help, open an issue on GitHub: to report how the mod behaves with the game in your language, to offer to test, or to discuss translating it. Pull requests are welcome too, if they keep the game's own wording for that language and leave English unchanged.
+
 ### Design principles
 
 - **The game stays as vanilla as possible.** The mod makes up for what a blind player cannot see. It does not make up for what every player finds hard: an obscure quest or an unintuitive chain of events is the same puzzle with or without the mod, so the mod leaves it to the player. Example: the Labyrinth's Star Key, found only through a chain of conversations across several places.
