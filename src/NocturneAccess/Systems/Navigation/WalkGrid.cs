@@ -731,8 +731,33 @@ namespace NocturneAccess.Systems.Navigation
             return _component[k];
         }
 
+        /// <summary>Whether a region holds a node on the walking map's outermost cells (the floor outside every room, 1.0.6).</summary>
+        internal static bool AtMapEdge(int region)
+        {
+            if (region < 0)
+                return false;
+            Regions();
+            bool On(int c)
+            {
+                for (int l = 0; l < _count[c]; l++)
+                    if (_component[c * Layers + l] == region)
+                        return true;
+                return false;
+            }
+            for (int d = 0; d < 2; d++)
+            {
+                for (int i = 0; i < _w; i++)
+                    if (On(d * _w + i) || On((_h - 1 - d) * _w + i))
+                        return true;
+                for (int j = 0; j < _h; j++)
+                    if (On(j * _w + d) || On(j * _w + _w - 1 - d))
+                        return true;
+            }
+            return false;
+        }
+
         /// <summary>The regions of the walkable nodes within margin of a warp's volume but outside it: the sides it is entered from.</summary>
-        internal static HashSet<int> RegionsAround(Zone zone, float y, float margin)
+        internal static HashSet<int> RegionsAround(Zone zone, float y, float margin, bool anyHeight = false)
         {
             Regions();
             var set = new HashSet<int>();
@@ -744,7 +769,7 @@ namespace NocturneAccess.Systems.Navigation
                 for (int l = 0; l < _count[c]; l++)
                 {
                     int k = c * Layers + l;
-                    if (_component[k] >= 0 && AtHeight(k, y))
+                    if (_component[k] >= 0 && (anyHeight || AtHeight(k, y)))
                         set.Add(_component[k]);
                 }
             });

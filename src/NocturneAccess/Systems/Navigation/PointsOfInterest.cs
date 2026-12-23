@@ -49,6 +49,7 @@ namespace NocturneAccess.Systems.Navigation
         /// (Artemis626, 3 Dec 2026: "Warp" hid that the game expects a fall). Field 26's event-named walk-on warps stay "Warp".
         /// </summary>
         public bool Drop => AwayWarp && ResName.StartsWith("01d_", StringComparison.Ordinal);
+        public bool WalkIn;             // a walk-in warp into another area kept out of routes but listed as a door (the Amala Network, 1.0.6; WarpMap.IsWalkIn)
         public bool World;              // on the world map (FieldState.WorldMap): doors are entrances to places, heights are terrain
         public bool ToWorld;            // a dungeon door that leads to the world map (DoorTable.ToField below 10): "Exit to overworld" (0.0.44), never "explored" (0.0.45)
 
@@ -598,7 +599,8 @@ namespace NocturneAccess.Systems.Navigation
                 // A door the game jumps down through (door table movetype 4: Assembly of Nihilo B12's 01d_03, 01d_05, 01d_06 land
                 // on B13; the game's prompt "Jump Off", 11 Oct 2026, 21:55:14): an action, not a room (Artemis626, 12 Oct 2026).
                 bool jump = kind == PoiKind.Door && !world && DoorTable.MoveTypeOf(gb.fieldID, gb.areaID, name) == JumpMoveType;
-                bool awayWarp = kind == PoiKind.Door && !world && WarpMap.IsAwayWarp(gb, i);
+                bool walkIn = kind == PoiKind.Door && !world && WarpMap.IsWalkIn(gb, i);
+                bool awayWarp = kind == PoiKind.Door && !world && !walkIn && WarpMap.IsAwayWarp(gb, i);
                 bool generic = kind == PoiKind.Door && placeName.Length == 0 && !world;   // world map entrances lead to places, not rooms
                 int toField = kind == PoiKind.Door && !world ? DoorTable.ToField(gb.fieldID, gb.areaID, name) : -1;
                 bool toWorld = toField > 0 && FieldState.WorldMapField(toField);
@@ -676,6 +678,7 @@ namespace NocturneAccess.Systems.Navigation
                     Explored = generic && !toWorld && ExploredDoors.IsExplored(gb.fieldID, gb.areaID, name),   // an exit to the overworld is used again and again: never "explored" (Artemis626, 0.0.45)
                     Warp = kind == PoiKind.Door && !world && WarpMap.TouchWarp(gb, i) != null,
                     AwayWarp = awayWarp,
+                    WalkIn = walkIn,
                     Empty = kind == PoiKind.ItemBox && Opened(takara),
                     World = world,
                     ToWorld = toWorld,
@@ -750,7 +753,9 @@ namespace NocturneAccess.Systems.Navigation
                     continue;
                 }
                 // A warp's own volume and margin are kept out of the grid: WarpMap.RouteTo below decides for it.
-                if (grid && q.AwayWarp)
+                if (grid && q.WalkIn)
+                    q.Reachable = WarpMap.WalkInRegions(gb, q.Index).Contains(WalkGrid.RegionAt(px, py, pz));
+                else if (grid && q.AwayWarp)
                     // Its volume and AvoidMargin round it are kept out of the grid (0.0.88): the ring just outside counts.
                     q.Reachable = q.HasBox && WalkGrid.ReachableInRect(px, py, pz, q.BoxX0 - AwayWarpRing, q.BoxZ0 - AwayWarpRing,
                                                                        q.BoxX1 + AwayWarpRing, q.BoxZ1 + AwayWarpRing, q.FloorY);

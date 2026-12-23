@@ -246,6 +246,23 @@ namespace NocturneAccess.Systems.Navigation
         // ask first (doorwarp_label, tobiwarp_label: COMM 0x5E with their prompt).
         internal const int BeamMoveType = 10;
 
+        // 1.0.6: the first Amala Network (field 18): its walk-in warps (movetype 2) into another area stand across the corridors like
+        // its same-area ones, with no wall behind them (floors read offline, equal to the dumps of areas 0, 2, 6 and 8), so the
+        // walking map joined a room through them to the empty floor outside the corridors and on to every other room of the area,
+        // and routes ran through a warp into another area. Kept out of routes here; they keep their door names in the list
+        // (Poi.WalkIn). Other fields use movetype 2 for walk-in passages too, and play well as they are: left alone.
+        private const int WalkInField = 18;
+
+        /// <summary>gEvnRng[index] is a walk-in warp into another area that routes keep out of though it is listed as a door.</summary>
+        internal static bool IsWalkIn(fldGlobalWork_t gb, int index)
+            => gb != null && gb.fieldID == WalkInField && IsAwayWarp(gb, index);
+
+        /// <summary>The walking-map regions a walk-in warp is entered from: the ring round its volume, at any height near its box (stairs).</summary>
+        internal static HashSet<int> WalkInRegions(fldGlobalWork_t gb, int index)
+            => AwayWarps(gb.fieldID, gb.areaID).TryGetValue(index, out WalkGrid.Zone zone)
+                ? WalkGrid.RegionsAround(zone, 0f, EntryMargin, anyHeight: true)
+                : new HashSet<int>();
+
         /// <summary>A door table movetype the game fires on walking in: 2 (the Amala Network's hidden warps) and 10 (beams).</summary>
         internal static bool IsTouchMoveType(int moveType) => moveType == 2 || moveType == BeamMoveType;
         private static int _awayField = int.MinValue, _awayArea = int.MinValue, _awayCount = -1;
@@ -278,10 +295,11 @@ namespace NocturneAccess.Systems.Navigation
                         continue;
                     string name = h.resourceName ?? "";
                     int moveType = DoorTable.MoveTypeOf(field, area, name);
-                    if (moveType != WarpAwayMoveType && moveType != BeamMoveType)
+                    bool walkIn = field == WalkInField && moveType == 2;
+                    if (moveType != WarpAwayMoveType && moveType != BeamMoveType && !walkIn)
                         continue;
-                    // A beam into another area only (its same-area beams are touch warps of All).
-                    if (moveType == BeamMoveType && DoorTable.Leads(field, area, name, out int bf, out int ba) && bf == field && ba == area)
+                    // A beam or walk-in warp into another area only (the same-area ones are touch warps of All).
+                    if ((moveType == BeamMoveType || walkIn) && DoorTable.Leads(field, area, name, out int bf, out int ba) && bf == field && ba == area)
                         continue;
                     WalkGrid.Zone zone = ZoneOf(boxes != null && i < boxes.Length ? boxes[i] : null, h.sisei.pos, i, out _);
                     _away[i] = zone;
@@ -533,6 +551,11 @@ namespace NocturneAccess.Systems.Navigation
             {
                 g.Entries[w] = WalkGrid.RegionsAround(w.Zone, w.FloorY, EntryMargin);
                 g.Dests[w] = WalkGrid.RegionAt(w.DestX, w.DestY, w.DestZ);
+                // 1.0.6: the Amala Network's Anomaly and boss rooms have no walls (field 18 areas 6 and 8): their landing lies in the
+                // empty floor round all the corridors, which touches every walk-in warp from behind, so a route went in there and
+                // out to the stairs. A landing out there leads nowhere (offline, all nine areas: only that floor reaches the edge).
+                if (gb.fieldID == WalkInField && WalkGrid.AtMapEdge(g.Dests[w]))
+                    g.Dests[w] = -1;
             }
             // Entered from where its partner lands (0.0.59): the ring round a door in a thick wall holds no walkable cell.
             foreach (Warp w in g.Warps)
@@ -588,6 +611,8 @@ namespace NocturneAccess.Systems.Navigation
                     ? new HashSet<int>(entries)
                     : WalkGrid.RegionsAround(w.Zone, w.FloorY, EntryMargin);
             }
+            if (target.WalkIn)
+                return WalkInRegions(gb, target.Index);
             float radius = target.IsDoorLike ? Math.Max(target.ReachRadius, 120f) : target.ReachRadius;
             return WalkGrid.RegionsNear(target.X, target.FloorY, target.Z, radius);
         }

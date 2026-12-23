@@ -7,6 +7,23 @@
 # dumps, or the field's FNNN.WAP read offline with tools/unity/wap.pl), the area files' arrival points (fNNN_AAA.f2) and the field
 # script (fNNN.bf): never a guide's own words.
 
+# ---- Amala Network, first visit (field 18): from the first floor to the way out ----
+# A blind player's report (23 Dec 2026): stuck past the first Anomaly room. Read offline from the door table (F018.WAP), the area
+# files (floors equal to the October 2026 dumps of areas 0, 2, 6 and 8) and the field script; order checked against Samurai
+# Gamers' Shibuya and Amala Network walkthrough and LP Archive, FrankZP part 6; areas 0 to 3 also against the player's logs.
+# Corridors end in walk-in warps, some of them back to an earlier room; the rooms of one area are joined by the others.
+# Story flags: 1187 the first Anomaly room played (the scene opens the stairs up in area 1), 1190 the second one (it opens the
+# stairs of area 6), 1195 the way out open (after the boss).
+18 0  01d_10                                   # B3: the stairs up
+18 1  01d_07+1187 01d_06-1187                  # B2: before the first Anomaly room on to area 2; after it the stairs up
+18 2  01d_06-1187 01d_01+1187                  # B2, Terminal hall: to area 3; after the scene back to area 1
+18 3  01d_13-1187 01d_01+1187                  # B2: the first Anomaly door; after the scene back to area 2
+18 4  01d_09 01d_08                            # B1: to area 5 (01d_08 from the Soul's side room)
+18 5  01d_06-1190 01d_12+1190                  # B1: to the second Anomaly room; after it to area 6's stairs
+18 6  01d_11-1190 01d_09+1190 01d_05+1190 01d_10 01d_01 01d_08   # B1: the second Anomaly door, then either stairs up; from the other rooms back to area 5
+18 7  01d_01 01d_14                            # 1F side rooms: back to area 8; the stairs room down to area 6
+18 8  01d_06-1195 01d_13+1195                  # 1F: the boss's room; then the way out it opened
+
 # ---- Amala Network 2 (field 28), area 5: the soul room ----
 # Five souls (01eve_01 to 05) each raise a barrier when walked into (atari_hoji_0N, f028.bf script area 6); the side warps
 # 01d_03 / 01d_04 reset the room to the start. Checked offline (dump 27 Oct 13:39:44, tools/navregions.pl NAVBLOCK with the
