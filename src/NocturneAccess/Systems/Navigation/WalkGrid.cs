@@ -80,6 +80,7 @@ namespace NocturneAccess.Systems.Navigation
 
         private static int _version = -1, _field = int.MinValue, _area = int.MinValue;
         private static float _x0, _z0;                         // centre of cell (0, 0)
+        private static float _minX, _maxX, _minZ, _maxZ;       // the floors' bounds over the whole area, before any window is cut (1.0.5)
         private static int _w, _h;
         private static byte[] _count = Array.Empty<byte>();     // floor layers per cell
         private static float[] _height = Array.Empty<float>();  // per node (cell * Layers + layer)
@@ -121,7 +122,12 @@ namespace NocturneAccess.Systems.Navigation
             CollisionCache.Refresh(field, area);
             // An area with no floor has no window to leave: it was rebuilt and logged on every frame in blobber mode
             // (field 15 area 19, 5 426 of the 7 616 lines of the 20:10 session, 2 Oct 2026).
-            bool same = _version == CollisionCache.Version && _field == field && _area == area && (_w == 0 || Contains(px, pz));
+            // The player is measured from the nearest point of the area's floor bounds (1.0.5): some scenes stand the player in a room with no
+            // floor in the collision, outside every bound (the Amala Network's Anomaly rooms, field 18: area 1 at x 8600, floors end at
+            // 6000; area 6 at z 14500, floors end at 9000). No window can hold such a player, so the grid was rebuilt on every field
+            // update and the game ran at about one frame a second: a player took it for a freeze (22 Dec 2026).
+            bool same = _version == CollisionCache.Version && _field == field && _area == area
+                        && (_w == 0 || Contains(Math.Clamp(px, _minX, _maxX), Math.Clamp(pz, _minZ, _maxZ)));
             long now = Clock.ElapsedMilliseconds;
             if (same && everyFrame && now - _hiddenReadMs < HiddenNpcPollMs)
                 return _w > 0;
@@ -265,6 +271,7 @@ namespace NocturneAccess.Systems.Navigation
             // 0.0.138: a dungeon area is whole up to DungeonWholeCells squared: the Amala Temple's plaza (field 34 area 1) is
             // 22 000 wide, and the 400-cell window round the player left out the Black and Red Temple doors at x -8000 and 8000
             // ("beyond doors", 2 Nov 2026, 13:34 to 13:38).
+            _minX = minX; _maxX = maxX; _minZ = minZ; _maxZ = maxZ;
             int side = MaxCells, whole = world ? MaxCells : DungeonWholeCells;
             double wholeX = (maxX - minX) / CellSize + 2, wholeZ = (maxZ - minZ) / CellSize + 2;
             if (wholeX * wholeZ <= (double)whole * whole && wholeX <= MaxSide && wholeZ <= MaxSide)
