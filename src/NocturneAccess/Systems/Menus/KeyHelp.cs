@@ -141,6 +141,8 @@ namespace NocturneAccess.Systems.Menus
             {
                 Add("where am I", "your macca");   // not on the title and load screens, before a save is loaded (0.0.174)
             }
+            if (MenuReader.CommandPanelVisible)
+                Add("command menu summary", "macca, party, reserves and free stock slots");
             Add("repeat", "repeat the last line");
             Add("key help", "these keys");
             return string.Join(" ", parts);

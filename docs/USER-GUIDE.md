@@ -68,6 +68,10 @@ To write: the battle start, whose turn it is and the Press Turns, choosing skill
 
 To write: the pause menu, items and skills, Stats, the Demon Compendium, the Junk Shop, the Fountain of Life, the Terminal and Amala Link, Rag's Jewelry, and the Cathedral of Shadows (both fusion tables, skill inheritance).
 
+In the command menu or while choosing a party member, press **H** to hear your macca, then the active party and reserves in menu order. Each member's name, level, HP, MP and any status ailments are read out. The summary ends with the number of free stock slots. Press F2 to hear it again.
+
+You can change **Command menu summary** in the mod's key settings. The game keeps its own H key for skill help.
+
 ## 8. Special places
 
 To write, short sections: the Obelisk's time puzzles ("Next step"), the Labyrinth of Amala (the falling minigame autopilot, the stat and demon doors, the cursed areas, the Fourth Kalpa without a map), the Amala Temple, the Diet Building statue room, the Tower of Kagutsuchi's Reason doors and its cursed floors.
@@ -136,7 +140,7 @@ The Keys category lists every key of the mod, with the key it has now: "Repeat, 
 
 - **To change a key:** Enter (or Space, A, D, the arrows) on its row. You hear "Press the new key for Repeat. Escape cancels." Press the new key, with Shift, Ctrl or Alt if you want a combination. You hear the row again with its new key, and the key works at once.
 - **A key another action already has:** "F3 is used by Party status. Enter swaps them, Escape cancels." Enter gives the other action your old key.
-- **Keys you cannot choose:** the game's own keys (W, A, S, D, Q, E, C, F, V, M, H, I, J, K, L, Tab, Escape, plus), the window's keys (Enter, Space, Backspace, the arrows), F9 to F12 and P (used by other software), and the debug keys. You hear why, and you can press another key.
+- **Keys you cannot choose:** the game's own keys (W, A, S, D, Q, E, C, F, V, M, H, I, J, K, L, Tab, Escape, plus), the window's keys (Enter, Space, Backspace, the arrows), F9 to F12 and P (used by other software), and the debug keys. You hear why, and you can press another key. You can use H for Command menu summary only. To give that action a different key, choose an unused one so H stays free for the game.
 - **The settings key itself:** press the new key twice to confirm, so a slip cannot lock the window away.
 - **Reset all keys:** the last row. Enter, then Enter again, puts every key back to its default.
 

@@ -260,15 +260,7 @@ namespace NocturneAccess.Systems.Menus
                     datUnitWork_t w = units[k];
                     if (w == null || w.maxhp == 0 || (w.flag & 0x1) == 0 || (w.flag & 0x2) == 0)
                         continue;
-                    string name = k == 0 ? TextUtil.Clean(frName.frGetCNameString(0) ?? "") : TextUtil.Clean(datDevilName.Get(w.id) ?? "");
-                    if (name.Length == 0)
-                        name = k == 0 ? "You" : "Ally";
-                    var words = new List<string>();
-                    if ((w.badstatus & (1 << DeadBit)) != 0 || w.hp == 0)
-                        words.Add("Dead");
-                    words.AddRange(WordsFor(w.badstatus));
-                    string status = words.Count > 0 ? ", " + string.Join(", ", words) : "";
-                    parts.Add($"{name}: {TextUtil.Points("HP", w.hp, w.maxhp)}, {TextUtil.Points("MP", w.mp, w.maxmp)}{status}.");
+                    parts.Add(DescribeMember(w, k, includeLevel: false));
                 }
             }
             catch (Exception ex)
@@ -278,6 +270,109 @@ namespace NocturneAccess.Systems.Menus
             string text = parts.Count > 0 ? string.Join(" ", parts) : "No party data.";
             Log.Detail($"{Tag} Field party status: {text}");
             SpeechManager.Say(text, interrupt: true, force: true);
+        }
+
+        private static string DescribeMember(datUnitWork_t w, int k, bool includeLevel)
+        {
+            string name = k == 0 ? TextUtil.Clean(frName.frGetCNameString(0) ?? "") : TextUtil.Clean(datDevilName.Get(w.id) ?? "");
+            if (name.Length == 0)
+                name = k == 0 ? "You" : "Ally";
+            var words = new List<string>();
+            if ((w.badstatus & (1 << DeadBit)) != 0 || w.hp == 0)
+                words.Add("Dead");
+            words.AddRange(WordsFor(w.badstatus));
+            string status = words.Count > 0 ? ", " + string.Join(", ", words) : "";
+            string level = includeLevel ? $"Level {w.level}, " : "";
+            return $"{name}: {level}{TextUtil.Points("HP", w.hp, w.maxhp)}, {TextUtil.Points("MP", w.mp, w.maxmp)}{status}.";
+        }
+
+        // Macca and the numbers in the party panel are sprites. Read on demand without
+        // moving the cure watcher in RowDetail away from the currently selected member.
+        internal static void SpeakCamp()
+        {
+            string money = Macca.Spoken();
+            var parts = new List<string> { money.Length > 0 ? $"{money}." : "Macca unavailable." };
+            try
+            {
+                AppendCampMembers(parts);
+            }
+            catch (Exception ex)
+            {
+                Log.Warn($"{Tag} Command menu party: {ex.Message}");
+                parts.Add("Could not read the whole party.");
+            }
+            string text = string.Join(" ", parts);
+            RepeatBuffer.Record(text);
+            SpeechManager.Say(text, interrupt: true, force: true);
+        }
+
+        private static void AppendCampMembers(List<string> parts)
+        {
+            var gb = dds3GlobalWork.DDS3_GBWK;
+            var units = gb?.unitwork;
+            if (units == null || units.Length == 0)
+            {
+                parts.Add("No party data.");
+                return;
+            }
+
+            var party = new List<int>();
+            var stock = new List<int>();
+            var seen = new HashSet<int>();
+            int limit = Math.Min(16, units.Length);
+            void AddRow(int index, bool? partyRow)
+            {
+                if (index < 0 || index >= limit || !seen.Add(index))
+                    return;
+                var unit = units[index];
+                if (unit == null || unit.maxhp == 0 || (unit.flag & 1) == 0)
+                    return;
+                if (partyRow ?? (index == 0 || (unit.flag & 2) != 0))
+                    party.Add(index);
+                else if (index >= 4)
+                    stock.Add(index);
+            }
+
+            // Match cmpDrawPartyPanel and cmpDrawStockPanel, filling in any owned slots
+            // absent from a partial draw list.
+            var list = cmpInit.CMP_GBWK?.DrawList;
+            var order = list?.StockIdx;
+            if (order != null)
+            {
+                int count = Math.Min(order.Length, list.PartyCnt + list.StockCnt);
+                for (int row = 0; row < count; row++)
+                    AddRow(order[row], row < list.PartyCnt);
+            }
+            for (int i = 0; i < limit; i++)
+                AddRow(i, null);
+
+            // A summoned demon also has a stock slot. Its active copy has the current HP and MP.
+            var summoned = new HashSet<int>();
+            parts.Add($"Active party, {party.Count}.");
+            foreach (int i in party)
+            {
+                if (i != 0)
+                    summoned.Add(units[i].id);
+                parts.Add(DescribeMember(units[i], i, includeLevel: true));
+            }
+            stock.RemoveAll(i => summoned.Contains(units[i].id));
+            parts.Add(stock.Count == 0 ? "No demons in reserve." : $"In reserve, {stock.Count}.");
+            foreach (int i in stock)
+                parts.Add(DescribeMember(units[i], i, includeLevel: true));
+
+            // datCheckStockFull counts occupied slots 4 through 15, including summoned demons.
+            if (limit < 16 || gb.maxstock is < 1 or > 12)
+                return;
+            int free = gb.maxstock;
+            for (int i = 4; i < 16; i++)
+            {
+                var unit = units[i];
+                if (unit == null)
+                    return;
+                if ((unit.flag & 1) != 0)
+                    free--;
+            }
+            parts.Add(free <= 0 ? "Stock full." : free == 1 ? "1 free stock slot." : $"{free} free stock slots.");
         }
     }
 }

@@ -9,6 +9,7 @@
 **Layout since 0.0.204** (27 Nov 2026): the keys are grouped by job. The table further down keeps each feature's history and still names the keys it had before 0.0.204; read it with this list.
 
 - **General:** F1 key help; F2 repeat; Shift+F the mod settings window.
+- **H** reads macca, active and reserve members, and free stock slots in the command menu. The game still uses H for skill help.
 - **Battle:** F3 party status (outside battle, since 0.0.204: each party member with HP, MP and statuses); F4 enemies ("Not in battle." outside); F5 battle log (the latest turn of each side; the last 8 with "Longer battle log", 0.0.245). Enemy HP in F4, F5 and target picks only with the setting "Enemy HP" on (0.0.242, 0.0.243).
 - **Navigation:** F6 centre on the square (first person); Page Up and Page Down points; Shift+Page Up and Shift+Page Down filters; Home walk; End directions; Shift+End way on; Delete where am I.
 - **F7: the tutorial** (0.0.234; in a new game before the Conception: starts it when offered, then repeats the step; twice quickly skips the step; elsewhere it pauses and resumes the tutorial summary started from the settings, 0.0.240). **F8: the area summary** (1.0.3, Artemis626 18 Dec 2026): how many of the area's doors you have gone through, its exits, its item boxes and how many are opened, and "Here: " with its Terminal, shops, Cathedral of Shadows and Fountain of Life by their game names; on the world map, the entrances. No F key is free now.

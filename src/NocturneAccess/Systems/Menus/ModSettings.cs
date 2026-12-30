@@ -179,6 +179,7 @@ namespace NocturneAccess.Systems.Menus
                 KeyRow(Config.KeyHelp, "Key help"),
                 KeyRow(Config.KeyRepeat, "Repeat"),
                 KeyRow(Config.KeyBattleStatus, "Party status"),
+                KeyRow(Config.KeyCampSummary, "Command menu summary"),
                 KeyRow(Config.KeyBattleEnemies, "Enemies"),
                 KeyRow(Config.KeyBattleLog, "Battle log"),
                 KeyRow(Config.KeyCentre, "Centre on the square"),
@@ -407,7 +408,7 @@ namespace NocturneAccess.Systems.Menus
 
         // ---- Keys category (0.0.213): remapping the mod's keys in the window ----
 
-        /// <summary>Letters and keys the game binds (docs/KEYS.md "Game keyboard bindings"): never a mod key, except Shift+F for this window.</summary>
+        /// <summary>Letters and keys the game binds (docs/KEYS.md "Game keyboard bindings"): only Shift+F for this window and H for the command menu summary are shared.</summary>
         private static readonly HashSet<KeyCode> GameKeys = new HashSet<KeyCode>
         {
             KeyCode.W, KeyCode.A, KeyCode.S, KeyCode.D, KeyCode.Q, KeyCode.E, KeyCode.C, KeyCode.F, KeyCode.V, KeyCode.M,
@@ -556,7 +557,8 @@ namespace NocturneAccess.Systems.Menus
             }
 
             string refusal = null;
-            if (GameKeys.Contains(key) && !(settingsRow && text == "Shift+F"))
+            bool summaryRow = _capture.KeyEntry == Config.KeyCampSummary;
+            if (GameKeys.Contains(key) && !(settingsRow && text == "Shift+F") && !(summaryRow && text == "H"))
                 refusal = $"{said} is a game key.";
             else if (WindowKeys.Contains(key))
                 refusal = $"{said} is used by this window.";
@@ -580,6 +582,12 @@ namespace NocturneAccess.Systems.Menus
             Item owner = KeyItems().FirstOrDefault(i => i != _capture && Hotkeys.Canonical(i.KeyEntry.Value) == text);
             if (owner != null)
             {
+                // A swap must not pass the game's skill help key to an unrelated action.
+                if (summaryRow && Hotkeys.Canonical(_capture.KeyEntry.Value) == "H")
+                {
+                    SpeechManager.Say($"H is a game key and cannot be swapped with {owner.KeyName}. Press another key, or Escape.", interrupt: true, force: true);
+                    return true;
+                }
                 _swapWith = owner;
                 _pending = text;
                 SpeechManager.Say($"{said} is used by {owner.KeyName}. Enter swaps them, Escape cancels.", interrupt: true, force: true);
