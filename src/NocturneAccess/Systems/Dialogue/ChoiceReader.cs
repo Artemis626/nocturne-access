@@ -13,7 +13,7 @@ namespace NocturneAccess.Systems.Dialogue
     ///
     /// Sources (probe session 1):
     /// - Option texts: Canvas_UI/talkUI/talk01_choice/choice_answer_oubei0N/answer01TM, N = 1, 2, ...
-    ///   written before the choice opens.
+    ///   or choice_answer0N in the Asian layout. Both use the same one-based slot numbers.
     /// - itfMesManager.SelectWindowDispOn(instanceMes_tag): a choice opens.
     /// - itfMesManager.ChangeSelection(int index, int onoff): onoff = 1 marks the highlighted option
     ///   (index 0 is choice_answer_oubei01). The first one comes right after the choice opens.
@@ -29,7 +29,7 @@ namespace NocturneAccess.Systems.Dialogue
         private const int MaxOptions = 8;
 
         private static readonly Regex OptionPath =
-            new Regex(@"^Canvas_UI/talkUI/talk01_choice/choice_answer_oubei(\d\d)/answer01TM$", RegexOptions.Compiled);
+            new Regex(@"^Canvas_UI/talkUI/talk01_choice/choice_answer(?:_oubei)?(\d\d)/answer01TM$", RegexOptions.Compiled);
 
         private static readonly string[] Options = new string[MaxOptions];
         private static readonly TMP_Text[] OptionComponents = new TMP_Text[MaxOptions];

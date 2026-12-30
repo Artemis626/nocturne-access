@@ -18,11 +18,12 @@ namespace NocturneAccess.Systems.Battle
     /// </summary>
     internal static class BattleAnalyze
     {
-        private const string Prefix = "Canvas_UI/banalyze_oubei(Clone)/";
-        private const string RacePath = Prefix + "banalyze_name/banalyze_devil_name/banalyze_race_textTM";
-        private const string NamePath = Prefix + "banalyze_name/banalyze_devil_name/banalyze_name_textTM";
-        private const string AttributePath = Prefix + "banalyze_attribute/banalyze_attribute_textTM";
-        private const string SkillPrefix = Prefix + "banalyze_skill/banalyze_skill";
+        private const string WesternPrefix = "Canvas_UI/banalyze_oubei(Clone)/";
+        private const string EastAsianPrefix = "Canvas_UI/banalyze(Clone)/";
+        private const string RacePath = "banalyze_name/banalyze_race_textTM";
+        private const string NamePath = "banalyze_name/banalyze_name_textTM";
+        private const string AttributePath = "banalyze_attribute/banalyze_attribute_textTM";
+        private const string SkillPrefix = "banalyze_skill/banalyze_skill";
         private const long SettleMs = 150;
 
         private static readonly Stopwatch Clock = Stopwatch.StartNew();
@@ -36,12 +37,18 @@ namespace NocturneAccess.Systems.Battle
 
         private static TmpRouter.Handler Classify(string path)
         {
-            if (!path.StartsWith(Prefix, StringComparison.Ordinal))
+            // Both prefabs use the same relative paths except for a wrapper around the
+            // name and race in the Western layout. Keep one set of keys for Tick.
+            if (path.StartsWith(WesternPrefix, StringComparison.Ordinal))
+                path = path.Substring(WesternPrefix.Length).Replace("/banalyze_devil_name/", "/");
+            else if (path.StartsWith(EastAsianPrefix, StringComparison.Ordinal))
+                path = path.Substring(EastAsianPrefix.Length);
+            else
                 return null;
             return (component, raw) =>
             {
                 string text = TextUtil.Clean(raw);
-                if (Texts.TryGetValue(path, out var old) && old.Text == text)
+                if (Texts.TryGetValue(path, out var old) && old.Component == component && old.Text == text)
                     return;   // an identical rewrite is not new (it would keep the settle timer from running out)
                 Texts[path] = (component, text);
                 _pending = true;
