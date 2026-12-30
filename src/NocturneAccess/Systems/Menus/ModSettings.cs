@@ -57,7 +57,9 @@ namespace NocturneAccess.Systems.Menus
             public Action<bool> Changed;      // what the game needs besides the new value (routes: cancel a journey)
             public string Label => ResetKeys ? "Reset all keys" : Act != null ? (ActNameOf?.Invoke() ?? ActName) : KeyEntry != null ? KeyName
                 : string.IsNullOrEmpty(Entry.DisplayName) ? Entry.Identifier : Entry.DisplayName;
-            public string Value => ResetKeys || Act != null ? "" : KeyEntry != null ? Hotkeys.Spoken(KeyEntry.Value) : Entry.Value ? "On" : "Off";
+            /// <summary>What the row says for its two values: a choice between two things names them (1.0.7).</summary>
+            public string OnWord = "On", OffWord = "Off";
+            public string Value => ResetKeys || Act != null ? "" : KeyEntry != null ? Hotkeys.Spoken(KeyEntry.Value) : Entry.Value ? OnWord : OffWord;
             public string Line => Value.Length > 0 ? $"{Label}, {Value}" : Label;
         }
 
@@ -96,6 +98,10 @@ namespace NocturneAccess.Systems.Menus
         private static Item Bool(MelonPreferences_Entry<bool> entry, string note = "", Action<bool> changed = null)
             => new Item { Entry = entry, Note = note, Changed = changed };
 
+        /// <summary>A setting that chooses between two things: it says their names instead of On and Off.</summary>
+        private static Item Choice(MelonPreferences_Entry<bool> entry, string whenOn, string whenOff)
+            => new Item { Entry = entry, OnWord = whenOn, OffWord = whenOff };
+
         private static Item Do(string name, Action act) => new Item { ActName = name, Act = act };
 
         /// <summary>A row of the sound library: Enter plays the sound as a sample (the tutorial is not told).</summary>
@@ -123,7 +129,8 @@ namespace NocturneAccess.Systems.Menus
                 Bool(Config.BlobberOnAtStart, changed: on => BlobberMode.Set(on)),
                 Bool(Config.PipeAutopilot),
                 Bool(Config.DoorKinds),
-                Bool(Config.PoiMapOrder),
+                // 1.0.7 (Artemis626, 30 Dec 2026): his words; "map order, On / Off" was misleading.
+                Choice(Config.PoiMapOrder, "Fixed", "Proximity relative"),
                 Bool(Config.AreaRoutes, changed: on => { if (!on) AutoWalk.CancelJourney("routes through other areas turned off"); }),
                 Bool(Config.WayOnEnabled, changed: on => { if (!on) WayOn.Forget(); }),
                 // 1.0.3 (Artemis626, 18 Dec 2026): off by default.

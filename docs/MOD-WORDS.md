@@ -27,6 +27,7 @@ needs the developer's consent.
 - The Asakusa entrance marks ("7 metres north-west of Mifunashiro", Artemis626's option 1, 19 Oct).
 - "Now reachable: ..." / "No longer reachable: ..." (after a switch in the Assembly of Nihilo or a wall button in Kabukicho Prison, 30 Dec 2026).
 - "In the mirage" (Delete in the mirage version of Kabukicho Prison, 30 Dec 2026; "mirage" is the game's word).
+- "Points of interest order", "Fixed", "Proximity relative" (a setting and its two values, 1.0.7).
 - Numbers after a point's word, "Door 3", "Ladder 2" (setting "Numbers on points", 30 Dec 2026).
 
 ## Never recorded as confirmed (open)

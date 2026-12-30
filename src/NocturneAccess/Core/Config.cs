@@ -190,8 +190,8 @@ namespace NocturneAccess.Core
                 "Development: one step in game units (600 = one corridor width in the Underground Facility).");
             DoorKinds = navigation.CreateEntry("DoorKinds", true, "Door kinds",
                 "Page Up / Page Down, Home and End say whether a plain door leads to a room, a passage or an exit (from the game's door table). Turn off to go back to plain \"Door\".");
-            PoiMapOrder = navigation.CreateEntry("PoiMapOrder", true, "Points of interest in map order",
-                "Page Up / Page Down go through an area's points in a fixed order, north to south and west to east, so each keeps its number while you walk. Turn off for the old order, nearest first (it changes as you move).");
+            PoiMapOrder = navigation.CreateEntry("PoiMapOrder", true, "Points of interest order",
+                "true = fixed: Page Up / Page Down go through an area's points north to south and west to east, so each keeps its place while you walk. false = proximity relative: nearest first (the order changes as you move).");
             AreaRoutes = navigation.CreateEntry("AreaRoutes", false, "Landmarks reached by leaving the area (experimental)",
                 "Also lists landmarks you can only reach by leaving this area and coming back through other areas, using doors you have walked through (\"via 1 other area\"); Home walks there door by door, End gives the way to the first door. Routes inside the area (\"via 1 door\", \"via 1 ladder\") always work, whatever this setting says. Experimental, off by default.");
             WallBumpSound = navigation.CreateEntry("WallBumpSound", true, "Wall bump sound",
