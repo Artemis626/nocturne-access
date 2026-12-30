@@ -83,7 +83,7 @@ namespace NocturneAccess.Systems.Menus
         internal static bool IsOpen => _open;
 
         /// <summary>The game sees no key: the window is open, or a key pressed in it is still held.</summary>
-        private static bool Blocking => _open || _releaseHold;
+        internal static bool Blocking => _open || _releaseHold;
 
         private static Category Cat(string name, params Item[] items)
         {
@@ -734,8 +734,13 @@ namespace NocturneAccess.Systems.Menus
             return _shiftHeld;
         }
 
-        private static void AfterAction(SIActionName __0, ref bool __result)
+        private static void AfterAction(SIActionName __0, SIPressType __1, ref bool __result)
         {
+            if (__0 == SIActionName.CMN_UIDisp && __1 == SIPressType.TRIG && !Blocking)
+            {
+                __result = FieldState.HudTrigger(__result);
+                return;
+            }
             if (!__result)
                 return;
             if (Blocking || (__0 == SIActionName.FD_CmdMenu || __0 == SIActionName.PZL_Menu) && ShiftHeld())

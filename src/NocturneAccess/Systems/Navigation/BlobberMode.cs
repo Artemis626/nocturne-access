@@ -381,13 +381,22 @@ namespace NocturneAccess.Systems.Navigation
             Log.Detail($"[Nav:Blob] Snap stopped: {why}.");
         }
 
-        /// <summary>OnUpdate: a snap stops when the field update stops (battle, event, menu).</summary>
+        /// <summary>A field can keep updating after the player loses control.</summary>
         internal static void CheckExploring()
         {
-            if (_snapping && !FieldState.IsExploring)
-                StopSnap("no longer exploring");
-            if (CentreWalk.Active && !FieldState.IsExploring)
-                CentreWalk.Cancel("no longer exploring");
+            if ((_havePrev || _snapping || CentreWalk.Active) && !FieldState.MovementReady)
+                ResetMovement("no longer accepting movement");
+        }
+
+        internal static void ResetMovement(string why)
+        {
+            StopSnap(why);
+            CentreWalk.Cancel(why);
+            _havePrev = false;
+            _prevRealU = false;
+            _haveView = false;
+            _lastSyukan = FieldState.SyukanCount;
+            _centreRequestMs = long.MinValue / 2;
         }
 
         /// <summary>After the game's own turn (A, D, S) has finished easing: the facing and what is ahead.</summary>
@@ -449,6 +458,14 @@ namespace NocturneAccess.Systems.Navigation
             if (!_enabled)
             {
                 SpeechManager.Say("Blobber mode is off.", interrupt: true);
+                return;
+            }
+            if (!FieldState.MovementReady)
+            {
+                if (FieldState.HudBlocksMovement)
+                    FieldState.RequestHud(FieldState.HudRequest.Centre);
+                else
+                    SpeechManager.Say("Centring is not available here.", interrupt: true);
                 return;
             }
             _centreRequestMs = Clock.ElapsedMilliseconds;

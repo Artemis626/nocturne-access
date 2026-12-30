@@ -114,7 +114,23 @@ namespace NocturneAccess.Systems.Navigation
         internal static bool Active => _active;
 
         /// <summary>Home (OnUpdate).</summary>
-        internal static void Request() => _requestMs = Clock.ElapsedMilliseconds;
+        internal static void Request()
+        {
+            if (FieldState.MovementReady)
+                _requestMs = Clock.ElapsedMilliseconds;
+            else if (FieldState.HudBlocksMovement)
+                FieldState.RequestHud(FieldState.HudRequest.Walk);
+            else
+                SpeechManager.Say("Auto-walk is not available here.", interrupt: true);
+        }
+
+        internal static void CancelForMenu()
+        {
+            _requestMs = long.MinValue / 2;
+            Pending.Clear();
+            CancelJourney("menu opened");
+            Stop("menu opened", null);
+        }
 
         /// <summary>OnUpdate: queued speech; a walk stops when the field update stops (battle, event, menu).</summary>
         internal static void Tick()
@@ -190,7 +206,7 @@ namespace NocturneAccess.Systems.Navigation
             if (fldPlayer.fldPlayerAct == DamageFloorAct)
                 _damageMs = Clock.ElapsedMilliseconds;
             bool damagePause = Clock.ElapsedMilliseconds - _damageMs < DamagePauseMs;
-            _idle = moves == _moveCount && !damagePause ? _idle + 1 : 0;
+            _idle = (moves == _moveCount || !FieldState.MovementReady) && !damagePause ? _idle + 1 : 0;
             _moveCount = moves;
             if (_idle >= IdleTicks)
             {
@@ -211,7 +227,7 @@ namespace NocturneAccess.Systems.Navigation
             float moved = Math.Abs(x - _lastX) + Math.Abs(z - _lastZ);
             _lastX = x;
             _lastZ = z;
-            _still = moved < 2f ? _still + 1 : 0;
+            _still = FieldState.MovementReady && moved < 2f ? _still + 1 : 0;
             if (Turning(gb))
                 _still = 0;   // a first-person turn stands still on purpose
             if (_world && (gb.NoInpPlCnt > 0 || fldPlayer.fldWmWarpMode != 0))
@@ -399,7 +415,7 @@ namespace NocturneAccess.Systems.Navigation
         {
             if (_active)
                 Stop("new request", null);
-            if (!FieldState.IsExploring)
+            if (!FieldState.MovementReady)
             {
                 Say("Auto-walk is not available here.");
                 return;
@@ -537,7 +553,7 @@ namespace NocturneAccess.Systems.Navigation
             {
                 if (_journey.SettleSince < 0)
                     _journey.SettleSince = now;
-                if (now - _journey.SettleSince < JourneySettleMs || !FieldState.IsExploring)
+                if (now - _journey.SettleSince < JourneySettleMs || !FieldState.MovementReady)
                     return;
                 _journey.LastArea = gb.areaID;
                 _journey.SettleSince = -1;

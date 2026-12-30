@@ -2,7 +2,10 @@ using System;
 using System.Diagnostics;
 using HarmonyLib;
 using Il2Cpp;
+using Il2Cppkernel_H;
 using NocturneAccess.Core;
+using NocturneAccess.Speech;
+using NocturneAccess.Systems.Menus;
 
 namespace NocturneAccess.Systems.Navigation
 {
@@ -11,22 +14,30 @@ namespace NocturneAccess.Systems.Navigation
     ///
     /// fldPlayer.fldPlayerCalc() is the field's per-tick player update (Proxy; the dispatcher to
     /// fldPlayerCalc_Nml / fldPlayerCalc_Nml_syukan, CONFIRMED by NocturneModernController, MIT).
-    /// - Exploring: fldPlayerCalc ran within the last 100 ms. It stops in battles, menus, events and
-    ///   loading (the Ref's rule, used by four of its mods).
-    /// - InPlayerCalc: true only while fldPlayerCalc runs (prefix sets, postfix clears). The first-person
-    ///   unlock will answer the gate flag only inside this window. Tick() clears it once per frame too,
-    ///   so an exception thrown inside the game's update can never leave it stuck on.
+    /// - Exploring: fldPlayerCalc ran recently. The field can keep updating during menus and events.
+    /// - InMovement: true only in one of the game's movement routines, where synthetic pad input can be read.
     /// </summary>
-    internal static class FieldState
+    internal static partial class FieldState
     {
         private const long ExploringWindowMs = 100;
+        private const long HiddenHudHintMs = 1500;
 
         private static readonly Stopwatch Clock = Stopwatch.StartNew();
         private static long _lastCalcMs = long.MinValue / 2;
         private static int _lastCalcFrame = int.MinValue / 2;
         private static int _errors;
+        private static bool _campOpen;
+        private static bool _ranMovement;
+        private static bool _acceptedMovement;
+        private static bool _hiddenHud;
+        private static bool _hudHintSpoken;
+        private static long _hiddenSince = -1;
 
         internal static bool InPlayerCalc { get; private set; }
+        internal static bool InMovement { get; private set; }
+        private static bool MovementSuspended => _campOpen || ModSettings.Blocking;
+        internal static bool MovementReady => IsExploring && !MovementSuspended && _acceptedMovement;
+        internal static bool HudBlocksMovement => _hiddenHud && IsExploring && !MovementSuspended;
 
         /// <summary>
         /// Also counted in Unity frames (0.0.51): a route search of about 100 ms inside the field update (the Amala Network,
@@ -79,12 +90,52 @@ namespace NocturneAccess.Systems.Navigation
                 AccessTools.Method(typeof(FieldState), nameof(BeforeNml)));
             Patcher.Prefix("Navigation", typeof(fldPlayer), nameof(fldPlayer.fldPlayerCalc_Wm2), Type.EmptyTypes,
                 AccessTools.Method(typeof(FieldState), nameof(BeforeWm)));
+            var afterMove = AccessTools.Method(typeof(FieldState), nameof(AfterMovement));
+            foreach (string routine in new[] { nameof(fldPlayer.fldPlayerCalc_Nml_syukan), nameof(fldPlayer.fldPlayerCalc_Nml), nameof(fldPlayer.fldPlayerCalc_Wm2) })
+                Patcher.Postfix("Navigation", typeof(fldPlayer), routine, Type.EmptyTypes, afterMove);
+            if (Patcher.Postfix("Navigation", typeof(cmpInit), nameof(cmpInit.cmpDestroy), new[] { typeof(dds3ProcessID_t) },
+                AccessTools.Method(typeof(FieldState), nameof(AfterCampClose))))
+            {
+                Patcher.Postfix("Navigation", typeof(cmpInit), nameof(cmpInit.cmpProcessStart), Type.EmptyTypes,
+                    AccessTools.Method(typeof(FieldState), nameof(AfterCampStart)));
+            }
         }
 
         internal static void Tick()
         {
             // OnUpdate never runs inside the game's field update.
             InPlayerCalc = false;
+            InMovement = false;
+            if (!IsExploring)
+            {
+                _acceptedMovement = false;
+                _hiddenHud = false;
+            }
+            UpdateHudRequest();
+            if (!HudBlocksMovement || !CanHandleHud())
+            {
+                _hiddenSince = -1;
+                if (_hudHintSpoken && MovementReady)
+                    Log.Info("[Nav] Movement available again after hidden HUD.");
+                _hudHintSpoken = false;
+                return;
+            }
+            long now = Clock.ElapsedMilliseconds;
+            if (_hiddenSince < 0)
+                _hiddenSince = now;
+            if (!_hudHintSpoken && now - _hiddenSince >= HiddenHudHintMs && ControlMs >= HiddenHudHintMs)
+                SpeakHiddenHud(requested: false);
+        }
+
+        private static void SpeakHiddenHud(bool requested)
+        {
+            _hudHintSpoken = true;
+            Log.Info($"[Nav] Dungeon movement blocked by hidden HUD, field {fldGlobal.fldGb?.fieldID}, "
+                + $"game frame {dds3KernelMain.dds3FrameCount}, HUD count {dds3KernelMain.UIDispCount}, requested {requested}.");
+            string hint = !requested && Config.PadInjection.Value
+                ? "Interface hidden. Move or start a walk to show it."
+                : "Interface hidden. Use the game's Show/Hide Interface control to move again.";
+            SpeechManager.Say(hint, interrupt: requested, force: requested);
         }
 
         private static void BeforeCalc()
@@ -93,12 +144,18 @@ namespace NocturneAccess.Systems.Navigation
             _lastCalcFrame = UnityEngine.Time.frameCount;
             CalcCount++;
             InPlayerCalc = true;
+            InMovement = false;
+            _ranMovement = false;
+            _hudArmed = false;
+            if (MovementSuspended)
+                return;
             // Each system guarded on its own: one failing must not stop the other's update. Pad buttons held by a system
             // that failed are let go, so a repeating error cannot leave the player walking on their own.
             try
             {
                 using var probe = Capture.PerfProbe.Time(Capture.PerfProbe.FieldBlobber);
-                BlobberMode.BeforeCalc();
+                if (MovementReady)
+                    BlobberMode.BeforeCalc();
             }
             catch (Exception ex)
             {
@@ -150,10 +207,14 @@ namespace NocturneAccess.Systems.Navigation
 
         private static void Moved()
         {
+            _ranMovement = true;
+            InMovement = InPlayerCalc && MovementReady;
             long now = Clock.ElapsedMilliseconds;
             if (now - _lastMoveMs > ControlGapMs)
                 _controlSinceMs = now;
             _lastMoveMs = now;
+            if (_hiddenHud && InPlayerCalc)
+                CheckHiddenMovement();
         }
 
         /// <summary>
@@ -174,7 +235,49 @@ namespace NocturneAccess.Systems.Navigation
         private static void AfterCalc()
         {
             InPlayerCalc = false;
+            InMovement = false;
             _lastCalcMs = Clock.ElapsedMilliseconds;   // the end of a long update counts too
+            var gb = fldGlobal.fldGb;
+            // Both dungeon routines discard the movement keys when UIDispCheck(0) is false. Read its cached result.
+            bool world = WorldMap(gb);
+            bool canMove = _ranMovement && !MovementSuspended && gb != null && (world || gb.NoInpPlCnt <= 0);
+            _hiddenHud = canMove && !world && !dds3KernelMain.GetUIDispFlag();
+            bool ready = canMove && !_hiddenHud;
+            if (_acceptedMovement && !ready)
+                BlobberMode.ResetMovement("game took movement");
+            _acceptedMovement = ready;
+        }
+
+        private static void AfterMovement()
+        {
+            _hudArmed = false;
+            InMovement = false;
+        }
+
+        private static void AfterCampStart()
+        {
+            _campOpen = true;
+            ResetForMenu();
+            AutoWalk.CancelForMenu();
+        }
+
+        private static void AfterCampClose()
+        {
+            if (!_campOpen)
+                return;
+            _campOpen = false;
+            ResetForMenu();
+        }
+
+        private static void ResetForMenu()
+        {
+            CancelHudRequest();
+            _acceptedMovement = false;
+            _hiddenHud = false;
+            _ranMovement = false;
+            InMovement = false;
+            PadInput.ReleaseAll();
+            BlobberMode.ResetMovement("command menu");
         }
     }
 }

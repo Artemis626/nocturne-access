@@ -56,6 +56,10 @@ To write, in this order:
 - **The overworld map:** entrances, and why some are listed only once you can walk there.
 - **Doors you have been through:** what "explored" and "leads to unexplored doors" mean.
 
+Opening the command menu stops an automatic walk. Closing it leaves you in control, even if you opened it in the middle of a step.
+
+If the interface is hidden when you return to a dungeon, press a movement key to show it again. Home or F6 will wait for movement to resume before walking or centring. Browsing points and asking for directions leave the interface hidden. If pad injection is disabled, use the game's own control to show the interface.
+
 ## 5. The way on
 
 To write: Shift+End, where it has data (the hardest dungeons only), what it says, how Home then walks there, why it is a last resort, and how to switch it off (chapter 9).
