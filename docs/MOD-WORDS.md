@@ -25,7 +25,8 @@ needs the developer's consent.
 - "Walking plane shifted: floor and ceiling have swapped places." (Kabukicho Prison, 15 Oct).
 - "Autopilot off." / "Autopilot on." (the falling minigame, F4, 23 Oct).
 - The Asakusa entrance marks ("7 metres north-west of Mifunashiro", Artemis626's option 1, 19 Oct).
-- "Now reachable: ..." / "No longer reachable: ..." (after a switch in the Assembly of Nihilo, 30 Dec 2026).
+- "Now reachable: ..." / "No longer reachable: ..." (after a switch in the Assembly of Nihilo or a wall button in Kabukicho Prison, 30 Dec 2026).
+- "In the mirage" (Delete in the mirage version of Kabukicho Prison, 30 Dec 2026; "mirage" is the game's word).
 - Numbers after a point's word, "Door 3", "Ladder 2" (setting "Numbers on points", 30 Dec 2026).
 
 ## Never recorded as confirmed (open)

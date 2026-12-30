@@ -141,6 +141,9 @@ namespace NocturneAccess.Systems.Navigation
                     parts.Add(place);
             }
 
+            if (exploring && PlaneShift.InMirage(gb))
+                parts.Add(PlaneShift.InMirageWords);
+
             if (exploring)
             {
                 if (!world && gb.cammode == 0 && FirstPersonView.On)

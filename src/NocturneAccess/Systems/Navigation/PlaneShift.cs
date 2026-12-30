@@ -43,6 +43,16 @@ namespace NocturneAccess.Systems.Navigation
         private static bool _pending;
         private static long _changeMs;
 
+        // The mirage's floors: 16 to 19, the twins of 0 to 3, and 20, its top floor (5F), reached only by the ladder from 19
+        // (F025.WAP). The boss room beyond is left out.
+        private const int LastMirageArea = 20;
+        /// <summary>Said by Where am I (1.0.7; Artemis626, 30 Dec 2026): the banner gives the same floor in both versions. "Mirage" is the game's word.</summary>
+        internal const string InMirageWords = "In the mirage";
+
+        /// <summary>The player is in the mirage version of Kabukicho Prison.</summary>
+        internal static bool InMirage(fldGlobalWork_t gb)
+            => gb != null && gb.fieldID == KabukichoPrison && gb.areaID >= MirageOffset && gb.areaID <= LastMirageArea;
+
         /// <summary>Areas a and b are one floor of the prison and its mirage.</summary>
         private static bool MiragePair(int a, int b)
             => Math.Min(a, b) >= 0 && Math.Min(a, b) < MirageAreas && Math.Abs(a - b) == MirageOffset;
