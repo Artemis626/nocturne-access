@@ -48,6 +48,7 @@ namespace NocturneAccess.Input
             Add("key help", Config.KeyHelp, KeyCode.F1, KeyHelp.Speak);
             Add("repeat", Config.KeyRepeat, KeyCode.F2, RepeatLast);
             Add("party status", Config.KeyBattleStatus, KeyCode.F3, BattleReader.SpeakStatus);
+            Add("command menu summary", Config.KeyCampSummary, KeyCode.H, PartyStatus.SpeakCamp);
             Add("battle enemies", Config.KeyBattleEnemies, KeyCode.F4, BattleReader.SpeakEnemies);
             Add("battle log", Config.KeyBattleLog, KeyCode.F5, BattleLog.Speak);
             Add("centre on the square", Config.KeyCentre, KeyCode.F6, () => { if (!BattleReader.Active) BlobberMode.RequestCentre(); });
@@ -114,6 +115,8 @@ namespace NocturneAccess.Input
 
                 try
                 {
+                    if (binding.Name == "command menu summary" && !MenuReader.CommandPanelVisible)
+                        continue;
                     Log.Debug($"Key {binding.Text} ({binding.Name})");
                     binding.Action();
                     Tutorial.KeyUsed(binding.Name);

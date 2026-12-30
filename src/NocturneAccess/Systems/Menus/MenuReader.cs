@@ -289,6 +289,12 @@ namespace NocturneAccess.Systems.Menus
         internal static string TitleOf(string name)
             => States.FirstOrDefault(s => s.Spec.Name == name)?.Title ?? "";
 
+        // H doubles as the game's skill help key. Only offer the summary at the command
+        // menu and party picker, outside the skill list and character details.
+        internal static bool CommandPanelVisible => !BattleReader.Active && !StatusReader.IsOpen
+            && !FusionReader.IsOpen && !NameEntryReader.IsOpen && CampListReader.SkillUser == null
+            && States.Any(s => (s.Spec.Name == "Pause menu" || s.Spec.Name == "Party pick") && HasVisibleHighlight(s));
+
         internal static void Install()
         {
             if (!Config.MenusEnabled.Value)

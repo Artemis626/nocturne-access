@@ -55,6 +55,7 @@ namespace NocturneAccess.Core
         internal static MelonPreferences_Entry<string> KeyRepeat { get; private set; }
         internal static MelonPreferences_Entry<string> KeyWhereAmI { get; private set; }
         internal static MelonPreferences_Entry<string> KeyBattleStatus { get; private set; }
+        internal static MelonPreferences_Entry<string> KeyCampSummary { get; private set; }
         internal static MelonPreferences_Entry<string> KeyBattleVerbosity { get; private set; }
         internal static MelonPreferences_Entry<string> KeyDumpUi { get; private set; }
         internal static MelonPreferences_Entry<string> KeyToggleProbe { get; private set; }
@@ -237,6 +238,8 @@ namespace NocturneAccess.Core
                 "Turns on or off the HP left spoken after each hit or heal in battle (status keys always give HP).");
             KeyBattleStatus = keys.CreateEntry("BattleStatus", "F3", "Party status key",
                 "In battle: whose turn it is and the press turns left, then each party member with HP and MP. Outside battle (0.0.204): each party member with HP, MP and statuses.");
+            KeyCampSummary = keys.CreateEntry("CampSummary", "H", "Command menu summary key",
+                "In the command menu, read macca, active and reserve members with level, HP, MP and statuses, and free stock slots.");
             KeyBattleEnemies = keys.CreateEntry("BattleEnemies", "F4", "Battle enemies key",
                 "In battle: each enemy with HP, and its affinities once Analyze has shown them.");
             KeyBattleLog = keys.CreateEntry("BattleLog", "F5", "Battle log key",
@@ -313,7 +316,7 @@ namespace NocturneAccess.Core
             // The marker is 3: 0.0.204 had already written 2.
             if (KeyLayout.Value < 3)
             {
-                foreach (MelonPreferences_Entry<string> e in new[] { KeyRepeat, KeyWhereAmI, KeyBattleVerbosity, KeyBattleStatus,
+                foreach (MelonPreferences_Entry<string> e in new[] { KeyRepeat, KeyWhereAmI, KeyBattleVerbosity, KeyBattleStatus, KeyCampSummary,
                              KeyBattleEnemies, KeyBattleLog, KeyDumpUi, KeyToggleProbe, KeyNavDump, KeyBattleDump, KeyBlobber, KeyCentre,
                              KeyPoiNext, KeyPoiPrevious, KeyPoiFilterNext, KeyPoiFilterPrevious, KeyPoiWalk, KeyPoiGuide, KeyWayOn,
                              KeyAreaRoutes, KeyHelp, KeyModSettings })
@@ -333,7 +336,7 @@ namespace NocturneAccess.Core
         }
 
         /// <summary>Every key entry, debug keys included (the 0.0.205 layout reset, the settings window's "Reset all keys", 0.0.213).</summary>
-        internal static MelonPreferences_Entry<string>[] KeyEntries() => new[] { KeyRepeat, KeyWhereAmI, KeyBattleVerbosity, KeyBattleStatus,
+        internal static MelonPreferences_Entry<string>[] KeyEntries() => new[] { KeyRepeat, KeyWhereAmI, KeyBattleVerbosity, KeyBattleStatus, KeyCampSummary,
             KeyBattleEnemies, KeyBattleLog, KeyDumpUi, KeyToggleProbe, KeyNavDump, KeyBattleDump, KeyBlobber, KeyCentre,
             KeyPoiNext, KeyPoiPrevious, KeyPoiFilterNext, KeyPoiFilterPrevious, KeyPoiWalk, KeyPoiGuide, KeyWayOn,
             KeyAreaRoutes, KeyHelp, KeyModSettings, KeyTutorial, KeyAreaSummary };
