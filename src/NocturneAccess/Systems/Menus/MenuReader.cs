@@ -30,6 +30,8 @@ namespace NocturneAccess.Systems.Menus
     internal static class MenuReader
     {
         private const string Tag = "[Menu]";
+        private const string CampTitlePath = "Canvas_UI/campUIBase/campUI/title_window/title_window/TextTM";
+        private const string WesternCampTitlePath = "Canvas_UI/campUIBase/campUI/title_window/title_window_oubei/TextTM";
         private const string SummonList = "Summon list", BattleMenu = "Battle menu";
         private static bool _summonClosed;   // a party unit acted and the battle menu has not spoken since (0.0.92; PartyActed, 0.0.125)
         private const long SettleMs = 80;
@@ -104,7 +106,7 @@ namespace NocturneAccess.Systems.Menus
                 Name = "Pause menu",
                 Item = new Regex(@"^Canvas_UI/campUIBase/campUI/menu/menu_window/menu_(?<slot>top|base\d\d)/TextTM$", RegexOptions.Compiled),
                 Highlight = "<material=\"TMC01\">",
-                TitlePath = "Canvas_UI/campUIBase/campUI/title_window/title_window_oubei/TextTM",
+                TitlePath = CampTitlePath,
                 // The party pick keeps "Stats" highlighted here; back in the pause menu the title changes
                 // from "STATS" to "COMMAND MENU" with no item write (22:05 session, 22:07:28).
                 YieldTo = "Party pick",
@@ -118,7 +120,7 @@ namespace NocturneAccess.Systems.Menus
                 Name = "Party pick",
                 Item = new Regex(@"^Canvas_UI/campUIBase/campUI/party/party_status/(?:party_status(?<slot>\d\d)|stock_status(?<stock>\d\d))/Text_nameTM$", RegexOptions.Compiled),
                 Highlight = "<material=\"TMC01\">",
-                TitlePath = "Canvas_UI/campUIBase/campUI/title_window/title_window_oubei/TextTM",
+                TitlePath = CampTitlePath,
                 CloseWhenUnhighlighted = true,
                 Reshow = true,
                 MultiHighlight = true,
@@ -223,7 +225,7 @@ namespace NocturneAccess.Systems.Menus
                 // combUI_oubei/dlistsum/dlistsum_row/dlistsum_rowNN/Text_nameTM and Text_raceTM, highlighted TMC01; sort tabs
                 // "By Race" / "By Level" (Q / E). Race, level, the sort and the position in the whole list: CompendiumReader (0.0.61).
                 Name = "Compendium",
-                Item = new Regex(@"^Canvas_UI/combUI_oubei/dlistsum/dlistsum_row/dlistsum_row(?<slot>\d\d)/Text_nameTM$", RegexOptions.Compiled),
+                Item = new Regex("^" + FusionReader.RootPathPattern + @"dlistsum/dlistsum_row/dlistsum_row(?<slot>\d\d)/Text_nameTM$", RegexOptions.Compiled),
                 Highlight = "<material=\"TMC01\">",
                 CloseWhenUnhighlighted = true,
                 RowDetail = CompendiumReader.RowDetail,
@@ -236,7 +238,7 @@ namespace NocturneAccess.Systems.Menus
                 // combUI_oubei/dlistrec/dlistsum_row/dlistrec_rowNN/Text_nameTM and Text_raceTM, highlighted TMC01. Its rows are
                 // under dlistrec, not dlistsum, so the Compendium spec never matched them (0.0.66). The rows on screen are counted.
                 Name = "Compendium register",
-                Item = new Regex(@"^Canvas_UI/combUI_oubei/dlistrec/dlistsum_row/dlistrec_row(?<slot>\d\d)/Text_nameTM$", RegexOptions.Compiled),
+                Item = new Regex("^" + FusionReader.RootPathPattern + @"dlistrec/dlistsum_row/dlistrec_row(?<slot>\d\d)/Text_nameTM$", RegexOptions.Compiled),
                 Highlight = "<material=\"TMC01\">",
                 CloseWhenUnhighlighted = true,
                 RowDetail = CompendiumReader.RowDetail,
@@ -302,7 +304,8 @@ namespace NocturneAccess.Systems.Menus
         private static TmpRouter.Handler Classify(string path)
         {
             // One title component can serve several menus (pause menu and party pick).
-            List<MenuState> titled = States.Where(s => s.Spec.TitlePath == path).ToList();
+            string titlePath = path == WesternCampTitlePath ? CampTitlePath : path;
+            List<MenuState> titled = States.Where(s => s.Spec.TitlePath == titlePath).ToList();
             if (titled.Count > 0)
                 return (component, raw) => titled.ForEach(s => OnTitle(s, raw));
 

@@ -26,7 +26,6 @@ namespace NocturneAccess.Systems.Menus
     internal static class CompendiumReader
     {
         private const string Tag = "[Compendium]";
-        private const string RootName = "combUI_oubei";
 
         private static Transform _root;
         private static string _lastSort = "";
@@ -39,7 +38,7 @@ namespace NocturneAccess.Systems.Menus
             if (row == null)
                 return "";
             if (_root == null)   // Unity's null test: a destroyed screen counts as null
-                _root = FindRoot(row);
+                _root = FusionReader.FindRoot(row);
             string race = Text(row.Find("Text_raceTM"));
             int? level = null, cost = null;
             foreach (CounterCtr c in row.GetComponentsInChildren<CounterCtr>(false))
@@ -121,8 +120,6 @@ namespace NocturneAccess.Systems.Menus
         }
 
         private static string Join(string a, string b) => a.Length == 0 ? b : b.Length == 0 ? a : $"{a}. {b}";
-
-        private static Transform FindRoot(Transform t) => UiUtil.FindAncestor(t, RootName);
 
         private static string Text(Transform t) => UiUtil.TextOf(t);
     }

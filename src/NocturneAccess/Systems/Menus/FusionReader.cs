@@ -39,11 +39,12 @@ namespace NocturneAccess.Systems.Menus
     internal static class FusionReader
     {
         private const string Tag = "[Fusion]";
-        private const string RootName = "combUI_oubei";
+        internal const string RootPathPattern = @"Canvas_UI/combUI(?:_oubei)?/";
         private const long DrawnWithinMs = 200;
         private const long OpenDelayMs = 150;
         private const long SettleMs = 80;
 
+        private static readonly Regex TablePath = new Regex("^" + RootPathPattern + "(?:comtitle|combmenu)/", RegexOptions.Compiled);
         private static readonly Regex LegendIcon = new Regex(@"^comguide_icon(?<n>\d\d)$", RegexOptions.Compiled);
         private static readonly Stopwatch Clock = Stopwatch.StartNew();
 
@@ -86,8 +87,7 @@ namespace NocturneAccess.Systems.Menus
         {
             // The title (rewritten every frame while a table is up) and the tables; the screen's institution menu stays
             // the MenuReader's (registered first: the first classifier that claims a path takes it).
-            if (!path.StartsWith("Canvas_UI/" + RootName + "/comtitle/", StringComparison.Ordinal)
-                && !path.StartsWith("Canvas_UI/" + RootName + "/combmenu/", StringComparison.Ordinal))
+            if (!TablePath.IsMatch(path))
                 return null;
             return (component, raw) =>
             {
@@ -96,7 +96,9 @@ namespace NocturneAccess.Systems.Menus
             };
         }
 
-        private static Transform FindRoot(Transform t) => UiUtil.FindAncestor(t, RootName);
+        // Fusion and both Compendium lists live under the same layout-specific root.
+        internal static Transform FindRoot(Transform t)
+            => UiUtil.FindAncestor(t, "combUI_oubei") ?? UiUtil.FindAncestor(t, "combUI");
 
         private static void AfterStockDevilInfo(cmpCursorInfo_t __2, byte __3)
         {
