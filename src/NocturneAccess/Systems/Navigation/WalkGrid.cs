@@ -393,6 +393,8 @@ namespace NocturneAccess.Systems.Navigation
                     _blockedBySwitch++;
                 }
 
+            int underFloors = field == HeadroomField ? BlockUnderFloors() : 0;
+
             int crossings = 0;
             if (world)
             {
@@ -413,8 +415,38 @@ namespace NocturneAccess.Systems.Navigation
                      $"{floors.Count} floors, {(world ? worldWalls.Count + " world-map" : walls.Count.ToString())} walls, {(world ? crossings + " moves through walls blocked, " : "")}{walkable} walkable places, {multi} cells with more than one level" +
                      $"{(dropped > 0 ? $", {dropped} floor heights over the limit of {Layers} left out" : "")}" +
                      $"{(markedCells > 0 ? $", {markedCells} cells of marked floors standing alone" : "")}" +
-                     $"{(seams > 0 ? $", {seams} seam cells bridged" : "")}{(railed > 0 ? $", {railed} places blocked by railings" : "")}{(_blockedBySwitch > 0 ? $", {_blockedBySwitch} places shut by switching blocks (held objects " + string.Join(" ", switching) + ")" : "")}, {clock.ElapsedMilliseconds} ms.");
+                     $"{(seams > 0 ? $", {seams} seam cells bridged" : "")}{(railed > 0 ? $", {railed} places blocked by railings" : "")}{(underFloors > 0 ? $", {underFloors} places under stairs left out" : "")}{(_blockedBySwitch > 0 ? $", {_blockedBySwitch} places shut by switching blocks (held objects " + string.Join(" ", switching) + ")" : "")}, {clock.ElapsedMilliseconds} ms.");
             ApplyAvoid(world ? new List<Zone>() : WarpMap.Zones(field, area));
+        }
+
+        // The Great Underpass of Ginza only (1.0.7; players' report, 28 Dec 2026; Artemis626, 30 Dec 2026: no other dungeon may change).
+        // Its B2 track bed (y 200) runs on beneath the solid stairs up to the platforms (steps at y 175 to 25), and routes walked
+        // along it under the steps and the platforms, past the end walls: in area 15 the S-Terminal on B2's west side counted as one
+        // ladder away from B1's east hall, and Home ended against the east platform's end wall. The real way takes three ladders.
+        private const int HeadroomField = 22;
+        private const float Headroom = 180f;   // the body's height, BodyHigh
+
+        /// <summary>Shuts every place with another floor of its square less than Headroom above it (Y points down); returns how many.</summary>
+        private static int BlockUnderFloors()
+        {
+            int blocked = 0;
+            for (int c = 0; c < _count.Length; c++)
+                for (int l = 0; l < _count[c]; l++)
+                {
+                    int k = c * Layers + l;
+                    if (_state[k] != 1)
+                        continue;
+                    for (int m = 0; m < _count[c]; m++)
+                    {
+                        float above = _height[k] - _height[c * Layers + m];
+                        if (above <= 0f || above >= Headroom)
+                            continue;
+                        _state[k] = 2;
+                        blocked++;
+                        break;
+                    }
+                }
+            return blocked;
         }
 
         /// <summary>
