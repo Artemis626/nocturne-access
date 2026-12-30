@@ -238,6 +238,20 @@ namespace NocturneAccess.Systems.Navigation
             }
         }
 
+        /// <summary>The first row for this volume whatever its story flag (PointNumbers, 1.0.7): its movetype and, for a plain door, its field and area (else -1).</summary>
+        internal static bool AnyRow(int field, int area, string resName, out int moveType, out int toField, out int toArea)
+        {
+            moveType = toField = toArea = -1;
+            Refresh(field);
+            Entry e = Entries.FirstOrDefault(x => x.AreaPlus1 == area + 1 && x.Name == resName);
+            if (e == null)
+                return false;
+            moveType = e.MoveType;
+            if (e.WarpType == 0)
+                e.Dest(field, area, out toField, out toArea);
+            return true;
+        }
+
         private static Entry Find(int area, string name)
         {
             foreach (Entry e in Entries)

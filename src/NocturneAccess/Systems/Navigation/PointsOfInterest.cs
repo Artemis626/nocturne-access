@@ -54,10 +54,15 @@ namespace NocturneAccess.Systems.Navigation
         public bool ToWorld;            // a dungeon door that leads to the world map (DoorTable.ToField below 10): "Exit to overworld" (0.0.44), never "explored" (0.0.45)
 
         public string Mark = "";         // world map: where an entrance lies when several share its name ("10 metres south of Mifunashiro", 0.0.95)
-        public string Label => Kind == PoiKind.Door ? (Jump && Prompt.Length > 0 ? Prompt : Drop ? "Drop to lower floor" : Warp || AwayWarp ? "Warp" : Ladder ? LadderLabel : ToWorld ? "Exit to overworld" : World ? (Name.Length > 0 ? "Entrance to " + Name : "Entrance") + (Mark.Length > 0 ? ", " + Mark : "") : Name.Length > 0 ? Name + " door" : DoorWord)
+        public string Label => Kind == PoiKind.Door ? (Jump && Prompt.Length > 0 ? Prompt : Drop ? "Drop to lower floor" + Num(NumberGroup.Warp) : Warp || AwayWarp ? "Warp" + Num(NumberGroup.Warp) : Ladder ? LadderLabel + Num(NumberGroup.Ladder) : ToWorld ? "Exit to overworld" + Num(NumberGroup.Exit) : World ? (Name.Length > 0 ? "Entrance to " + Name : "Entrance") + (Mark.Length > 0 ? ", " + Mark : "") : Name.Length > 0 ? Name + " door" : DoorWord + Num(NumberGroup.Door))
             : Kind == PoiKind.Place ? (Detail.Length > 0 ? $"{Name}: {Detail}" : Name)
-            : Kind == PoiKind.Event ? (DoorEvent ? DoorEventWords : Action ? ActionLabel : Slide ? "Slide" : Story ? (Detail.Length > 0 ? "Story event: " + Detail : "Story event") : Name.Length > 0 ? "Event, " + Name : "Event")
-            : Kind == PoiKind.Person ? (Soul ? "Soul" : Demon ? "Demon" : "Person") : "Item box";
+            : Kind == PoiKind.Event ? (DoorEvent ? "Door" + Num(NumberGroup.Door) + DoorEventWords : Action ? ActionLabel : Slide ? "Slide" : Story ? (Detail.Length > 0 ? "Story event: " + Detail : "Story event") : Name.Length > 0 ? "Event, " + Name : "Event")
+            : Kind == PoiKind.Person ? (Soul ? "Soul" : Demon ? "Demon" : "Person") : "Item box" + Num(NumberGroup.ItemBox);
+
+        /// <summary>The point's own number in its area (PointNumbers, 1.0.7), or 0; said after its word, " 3".</summary>
+        public int Number;
+        public NumberGroup NumberGroup;
+        private string Num(NumberGroup g) => Number > 0 && NumberGroup == g ? " " + Number : "";
 
         /// <summary>
         /// From the volume's own script (FieldScript, 0.0.71): an action waits on the game's prompt ("Examine", "Talk", "Ride";
@@ -72,7 +77,7 @@ namespace NocturneAccess.Systems.Navigation
         /// whatever the flag (DoorTable.KindOf anyFlag).
         /// </summary>
         public bool DoorEvent;
-        internal const string DoorEventWords = "Door, includes an event";
+        internal const string DoorEventWords = ", includes an event";
         internal const int ExaminePrompt = 9;    // "Examine" (the same table)
 
         /// <summary>A named spot whose script only asks to examine it (Vending Machine): Actions, not Rooms, no landmark (0.0.254).</summary>
@@ -212,7 +217,7 @@ namespace NocturneAccess.Systems.Navigation
         /// 14 Oct 2026: "explored" before the door); inside a sentence the mod's words in lower case, the game's names as they are.</summary>
         private string DoorPhrase(bool inSentence)
         {
-            string word = DoorWord;
+            string word = DoorWord + Num(NumberGroup.Door);
             string lower = char.ToLowerInvariant(word[0]) + word.Substring(1);
             string head = Explored ? (inSentence ? "explored " : "Explored ") + lower : inSentence ? lower : word;
             string kind = ShownKind;
@@ -241,7 +246,7 @@ namespace NocturneAccess.Systems.Navigation
         /// <summary>The label inside a sentence: game names and "Soul" keep their capitals, the mod's own words do not;
         /// "explored door", "empty item box"; a door with a kind as on Page Up: "explored door, room".</summary>
         public string InSentence => NextStep ? StepPhrase(true)
-            : DoorEvent ? "door, includes an event" + (DoorKind.Length > 0 ? ", " + DoorKind : "")
+            : DoorEvent ? "door" + Num(NumberGroup.Door) + DoorEventWords + (DoorKind.Length > 0 ? ", " + DoorKind : "")
             : Action ? Spoken   // the game's own words keep their capitals: "Walking to Examine: There's a switch"
             : Kind == PoiKind.Event ? (Slide ? "slide" : Story ? "story event" : Name.Length > 0 ? "event, " + Name : "event")
             : PlainDoor ? DoorPhrase(true)
@@ -379,6 +384,9 @@ namespace NocturneAccess.Systems.Navigation
             return ys;
         }
 
+        /// <summary>"Examine 2": the game's prompt, then the point's number (none without a prompt).</summary>
+        private static string WithNumber(string prompt, string number) => prompt.Length > 0 ? prompt + number : prompt;
+
         private static string StatueMark(fldGlobalWork_t gb, string name)
         {
             if (gb.fieldID != 33 || gb.areaID != 23)
@@ -448,6 +456,14 @@ namespace NocturneAccess.Systems.Navigation
             int npcCount = npcs == null ? 0 : Math.Min(fld_Npc.fldNpcNum, npcs.Length);
             List<CollisionPoly> pads = PlacePads();
             Skipped.Clear();
+            // Each door's, ladder's, box's and action's own number (1.0.7, setting PointNumbers); empty when off.
+            Dictionary<int, (NumberGroup Group, int Number)> numbers = PointNumbers.Of(gb,
+                (_, at, isEvent) =>
+                {
+                    string place = PlaceName(gb.fieldID, pads, at.x, at.y, at.z, isEvent ? EventOnPad : PadReach, out int pad);
+                    return isEvent && Labyrinth(gb.fieldID) && pad == LabyrinthSwitchPad ? "" : place;   // the Labyrinth's switches are actions
+                },
+                DoorName.IsMatch, EventName.IsMatch);
             for (int i = 0; i < n; i++)
             {
                 fldResHead_t h = ranges[i];
@@ -654,9 +670,13 @@ namespace NocturneAccess.Systems.Navigation
                     escalator = EscalatorAt(gb, name, p.x, p.z, float.IsNaN(floorY) ? p.y + 100f : floorY, out escalatorDir);
                     behind = ExploredDoors.BehindLine(gb.fieldID, gb.areaID, name);
                 }
+                numbers.TryGetValue(i, out (NumberGroup Group, int Number) number);
+                string promptNumber(NumberGroup g) => number.Number > 0 && number.Group == g ? " " + number.Number : "";
                 list.Add(new Poi
                 {
                     Index = i,
+                    Number = number.Number,
+                    NumberGroup = number.Group,
                     Kind = kind.Value,
                     ResName = name,
                     Guide = !world && WayOn.IsMarked(gb.fieldID, gb.areaID, name),
@@ -699,7 +719,7 @@ namespace NocturneAccess.Systems.Navigation
                     Jump = jump,
                     Action = script?.Outcome == ScriptOutcome.Action || jump,
                     Story = script?.Outcome == ScriptOutcome.Story,
-                    Prompt = (jump ? FieldScript.PanelText(JumpPrompt) : script?.Outcome == ScriptOutcome.Action ? script.PromptText : "")
+                    Prompt = (jump ? WithNumber(FieldScript.PanelText(JumpPrompt), promptNumber(NumberGroup.Jump)) : script?.Outcome == ScriptOutcome.Action ? WithNumber(script.PromptText, promptNumber(NumberGroup.Action)) : "")
                              + (WayMarks.TryGetValue((gb.fieldID, gb.areaID, name), out string way) ? " " + way : "") + StatueMark(gb, name)   // "Ride to elevator for next floor"
                              + (script?.Outcome == ScriptOutcome.Action && script.Prompt == LiftIcons.RidePrompt ? LiftIcons.Mark(gb, name, p, SpotHeights(ranges, n, p)) : ""),   // "Ride, lift goes up" (0.0.206)
                     Detail = script?.Outcome == ScriptOutcome.Action ? script.Detail
@@ -1529,7 +1549,7 @@ namespace NocturneAccess.Systems.Navigation
             return list.ToList();
         }
 
-        private const float MapBand = 300f;
+        internal const float MapBand = 300f;
         private static PoiCategory _filter = PoiCategory.All;
 
         /// <summary>

@@ -487,6 +487,7 @@ namespace NocturneAccess.Systems.Navigation
         private static void ClearAll()
         {
             WayOn.ForgetHeard();   // the way-on tone plays again on reaching each area (0.0.122)
+            SwitchResult.Forget();   // the Nihilo switches' flags are read anew (1.0.7)
             ChaseCues.ForgetHeard();   // the "chase disabled" line once per load (0.0.146)
             PuzzleWarning.ForgetHeard();   // the magic blocks' warning once per load (0.0.207)
             Doors.Clear();

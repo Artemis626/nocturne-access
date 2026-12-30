@@ -24,6 +24,7 @@ namespace NocturneAccess.Core
         internal static MelonPreferences_Entry<bool> OpeningMovieLineOff { get; private set; }
         internal static MelonPreferences_Entry<bool> EncounterHeartbeat { get; private set; }
         internal static MelonPreferences_Entry<bool> UnexploredFilter { get; private set; }
+        internal static MelonPreferences_Entry<bool> PointNumbers { get; private set; }
         internal static MelonPreferences_Entry<bool> SpeakEnemyHp { get; private set; }
         internal static MelonPreferences_Entry<bool> BattleLogFull { get; private set; }
         internal static MelonPreferences_Entry<int> DedupeWindowMs { get; private set; }
@@ -216,6 +217,9 @@ namespace NocturneAccess.Core
                 "The panic meter as a sound: while you walk where random battles happen, a soft low heartbeat, slow when the next battle is about halfway, fast when it is near; silent when it is far, and where there are no battles. It follows the game's own encounter counter, the one the compass alert shows.");
             UnexploredFilter = navigation.CreateEntry("UnexploredFilter", false, "Unexplored filter",
                 "Adds the filter Unexplored to Shift+Page Up and Shift+Page Down: only the doors, rooms and ladders of this area you have not gone through yet (in this save file). Not on the world map.");
+            // 1.0.7 (players' request, Artemis626 30 Dec 2026): off by default.
+            PointNumbers = navigation.CreateEntry("PointNumbers", false, "Numbers on points",
+                "Gives each door, ladder, warp, exit, item box and action of an area a number of its own (Door 3, Climb Ladder 2, Item box 1). It never changes, whatever the filter, the order of the list or where you stand. A missing number is a point you cannot reach or use now. Named places, people and demons have none. Not on the world map.");
             ChaseSound = navigation.CreateEntry("ChaseSound", true, "Chase pulse",
                 "In the Labyrinth's Third Kalpa chase: a soft low pulse while Raidou (or Dante) comes nearer within 30 metres, or is within 12 metres; faster as he closes in. He catches you within 2.5 metres.");
             ChaseOff = navigation.CreateEntry("ChaseOff", true, "Third Kalpa chase off",

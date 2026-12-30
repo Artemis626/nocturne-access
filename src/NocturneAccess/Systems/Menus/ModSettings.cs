@@ -127,7 +127,9 @@ namespace NocturneAccess.Systems.Menus
                 Bool(Config.AreaRoutes, changed: on => { if (!on) AutoWalk.CancelJourney("routes through other areas turned off"); }),
                 Bool(Config.WayOnEnabled, changed: on => { if (!on) WayOn.Forget(); }),
                 // 1.0.3 (Artemis626, 18 Dec 2026): off by default.
-                Bool(Config.UnexploredFilter));
+                Bool(Config.UnexploredFilter),
+                // 1.0.7 (Artemis626, 30 Dec 2026): off by default.
+                Bool(Config.PointNumbers));
             Cat("Sounds",
                 Bool(Config.WallBumpSound),
                 Bool(Config.DoorSound),

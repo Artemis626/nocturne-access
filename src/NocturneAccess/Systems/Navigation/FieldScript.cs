@@ -371,6 +371,17 @@ namespace NocturneAccess.Systems.Navigation
         /// <summary>True when the field's script has the procedure volume `volume` of `area` runs (ProcName), 0.0.191.</summary>
         internal static bool HasProcedure(int area, string volume) => Ensure() && ProcByName.ContainsKey(ProcName(area, volume));
 
+        /// <summary>True when the volume's procedure holds a prompt command anywhere, whatever the story flags say now (PointNumbers, 1.0.7).</summary>
+        internal static bool HoldsPrompt(int area, string volume)
+        {
+            if (!Ensure() || !ProcByName.TryGetValue(ProcName(area, volume), out Proc p))
+                return false;
+            for (int pc = p.Start; pc < p.End && pc < _codeCount; pc++)
+                if (OpOf(OpAt(pc)) == Op.Comm && IsPrompt((ushort)ArgAt(pc)))
+                    return true;
+            return false;
+        }
+
         private static string ProcName(int area, string volume)
         {
             string own = $"{area + 1:000}_{volume}";

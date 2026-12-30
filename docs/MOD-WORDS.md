@@ -25,9 +25,12 @@ needs the developer's consent.
 - "Walking plane shifted: floor and ceiling have swapped places." (Kabukicho Prison, 15 Oct).
 - "Autopilot off." / "Autopilot on." (the falling minigame, F4, 23 Oct).
 - The Asakusa entrance marks ("7 metres north-west of Mifunashiro", Artemis626's option 1, 19 Oct).
+- "Now reachable: ..." / "No longer reachable: ..." (after a switch in the Assembly of Nihilo, 30 Dec 2026).
+- Numbers after a point's word, "Door 3", "Ladder 2" (setting "Numbers on points", 30 Dec 2026).
 
 ## Never recorded as confirmed (open)
 
+- "Nothing new to reach from here." (a Nihilo switch that changes nothing from where you stand, 1.0.7).
 - "Story event", "Event", "Actions" (the filter), "Examine: There's a switch" (event wording, open since 0.0.71).
 - "Missed" (a miss on a target, 0.0.170; only "Block" was chosen).
 - "Unavailable" (a skill already chosen in the inheritance list, 0.0.127), "Skills left to inherit: N" (0.0.77).

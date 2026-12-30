@@ -20,7 +20,7 @@ namespace NocturneAccess.Core
     public sealed class ModMain : MelonMod
     {
         internal const string ModName = "Nocturne Access";
-        internal const string ModVersion = "1.0.6";
+        internal const string ModVersion = "1.0.7";
         internal const string ModAuthor = "Artemis626";
 
         public override void OnInitializeMelon()
@@ -127,6 +127,7 @@ namespace NocturneAccess.Core
             ("pipe autopilot", PipePilot.Tick),
             ("way-on tone", WayOn.Tick),
             ("alarm cue", AlarmCue.Tick),
+            ("switch result", SwitchResult.Tick),
             ("area routes", AreaRoutes.Tick),
             ("blobber exploring", BlobberMode.CheckExploring),
             ("blobber", BlobberMode.Tick),
