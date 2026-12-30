@@ -26,15 +26,13 @@ namespace NocturneAccess.Systems.Navigation
 
         internal static void Tick()
         {
-            if (!(Config.WallBumpSound?.Value ?? true))
-                return;
             fldGlobalWork_t gb = fldGlobal.fldGb;
-            if (gb == null || !FieldState.IsExploring)
+            if (!(Config.WallBumpSound?.Value ?? true) || gb == null || !FieldState.MovementReady || gb.NoInpPlCnt > 0)
             {
                 Reset();
                 return;
             }
-            bool firstPerson = gb.cammode == 0 && FirstPersonView.On;
+            bool firstPerson = !FieldState.WorldMap(gb) && gb.cammode == 0 && FirstPersonView.On;
             bool pressing = PadInput.Real(SDF_PADMAP.SDF_PADMAP_U, 0)
                             || (!firstPerson && (PadInput.Real(SDF_PADMAP.SDF_PADMAP_D, 0) || PadInput.Real(SDF_PADMAP.SDF_PADMAP_L, 0)
                                                  || PadInput.Real(SDF_PADMAP.SDF_PADMAP_R, 0)));

@@ -120,7 +120,7 @@ namespace NocturneAccess.Systems.Navigation
                 return;
             if (__result)
                 TraceSeen[b] = true;
-            else if (_anyHeld && Held[b])
+            else if (_anyHeld && Held[b] && (FieldState.InMovement || InPipeKey))
                 __result = true;
         }
     }
