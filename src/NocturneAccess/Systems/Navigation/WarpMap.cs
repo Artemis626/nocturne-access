@@ -246,16 +246,19 @@ namespace NocturneAccess.Systems.Navigation
         // ask first (doorwarp_label, tobiwarp_label: COMM 0x5E with their prompt).
         internal const int BeamMoveType = 10;
 
-        // 1.0.6: the first Amala Network (field 18): its walk-in warps (movetype 2) into another area stand across the corridors like
+        // 1.0.6: the first Amala Network (field 18; since 1.0.8 the second too): its walk-in warps (movetype 2) into another area stand across the corridors like
         // its same-area ones, with no wall behind them (floors read offline, equal to the dumps of areas 0, 2, 6 and 8), so the
         // walking map joined a room through them to the empty floor outside the corridors and on to every other room of the area,
         // and routes ran through a warp into another area. Kept out of routes here; they keep their door names in the list
         // (Poi.WalkIn). Other fields use movetype 2 for walk-in passages too, and play well as they are: left alone.
-        private const int WalkInField = 18;
+        // 1.0.8: the second Amala Network (field 28) is built the same way. A player's log of 30 Dec 2026, 12:58:09: in area 1 Home to
+        // the far door 01d_10, "113 metres, north", walked back out through 01d_01 behind them. Offline, its areas 0, 1, 2, 3, 6 and 7
+        // were joined to the outside floor through these warps; with them kept out every room stands alone.
+        private static bool WalkInField(int field) => field == 18 || field == 28;
 
         /// <summary>gEvnRng[index] is a walk-in warp into another area that routes keep out of though it is listed as a door.</summary>
         internal static bool IsWalkIn(fldGlobalWork_t gb, int index)
-            => gb != null && gb.fieldID == WalkInField && IsAwayWarp(gb, index);
+            => gb != null && WalkInField(gb.fieldID) && IsAwayWarp(gb, index);
 
         /// <summary>The walking-map regions a walk-in warp is entered from: the ring round its volume, at any height near its box (stairs).</summary>
         internal static HashSet<int> WalkInRegions(fldGlobalWork_t gb, int index)
@@ -295,7 +298,7 @@ namespace NocturneAccess.Systems.Navigation
                         continue;
                     string name = h.resourceName ?? "";
                     int moveType = DoorTable.MoveTypeOf(field, area, name);
-                    bool walkIn = field == WalkInField && moveType == 2;
+                    bool walkIn = WalkInField(field) && moveType == 2;
                     if (moveType != WarpAwayMoveType && moveType != BeamMoveType && !walkIn)
                         continue;
                     // A beam or walk-in warp into another area only (the same-area ones are touch warps of All).
@@ -554,7 +557,7 @@ namespace NocturneAccess.Systems.Navigation
                 // 1.0.6: the Amala Network's Anomaly and boss rooms have no walls (field 18 areas 6 and 8): their landing lies in the
                 // empty floor round all the corridors, which touches every walk-in warp from behind, so a route went in there and
                 // out to the stairs. A landing out there leads nowhere (offline, all nine areas: only that floor reaches the edge).
-                if (gb.fieldID == WalkInField && WalkGrid.AtMapEdge(g.Dests[w]))
+                if (WalkInField(gb.fieldID) && WalkGrid.AtMapEdge(g.Dests[w]))
                     g.Dests[w] = -1;
             }
             // Entered from where its partner lands (0.0.59): the ring round a door in a thick wall holds no walkable cell.

@@ -24,6 +24,23 @@
 18 7  01d_01 01d_14                            # 1F side rooms: back to area 8; the stairs room down to area 6
 18 8  01d_06-1195 01d_13+1195                  # 1F: the boss's room; then the way out it opened
 
+# ---- Amala Network 2 (field 28), the second visit: from the first floor to the way out (1.0.8) ----
+# Read offline from the door table (F028.WAP), the area files and the field script; the rooms up to area 10 agree with a blind
+# player's log of 30 Dec 2026. Home goes through the doors and warps of an area by itself.
+# Area 9, two souls: the west one (01eve_01, barriers 1 and 3) shuts the player in with the item boxes, the east one (01eve_02,
+# barriers 2 and 4) leaves the door 01d_02 open. So: the east warp 01d_05, then the door; from the west room's landing back by
+# 01d_04. Walls of the barriers from the dumps of 27 Oct 2026, 16:02.
+28 0  01d_08                                   # B2: on through the door ahead
+28 1  01d_10                                   # B2: door, warp and far door
+28 2  01d_06                                   # B2: through the Anomaly room to the stairs up
+28 3  01d_08                                   # B1: the hall's south-east door
+28 4  01d_04                                   # B1, Terminal hall: the north door
+28 6  01d_02                                   # B1: the stairs up
+28 7  01d_02                                   # 1F: the north door
+28 9  01d_02 01d_05 01d_04                     # 1F: the east warp, then the door (the east soul speaks on the way)
+28 10 01d_08                                   # 1F, Terminal hall: past the boss to the second Anomaly door
+28 11 01d_04                                   # 1F: through the Anomaly room to the way out
+
 # ---- Amala Network 2 (field 28), area 5: the soul room ----
 # Five souls (01eve_01 to 05) each raise a barrier when walked into (atari_hoji_0N, f028.bf script area 6); the side warps
 # 01d_03 / 01d_04 reset the room to the start. Checked offline (dump 27 Oct 13:39:44, tools/navregions.pl NAVBLOCK with the

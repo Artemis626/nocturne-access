@@ -155,6 +155,11 @@ namespace NocturneAccess.Systems.Navigation
                 Stop("view changed", "Auto-walk stopped.");
                 return;
             }
+            if (InterfaceWatch.Hidden)
+            {
+                Stop("the interface was turned off", null);   // InterfaceWatch says it
+                return;
+            }
             string key = RealMovementKey();
             if (key.Length > 0)
             {
@@ -402,6 +407,11 @@ namespace NocturneAccess.Systems.Navigation
             if (!FieldState.IsExploring)
             {
                 Say("Auto-walk is not available here.");
+                return;
+            }
+            if (InterfaceWatch.Hidden)
+            {
+                Say(InterfaceWatch.OffWords);   // 1.0.8: the game ignores movement, and the walk would say "Blocked."
                 return;
             }
             Poi poi = PointsOfInterest.Current(gb);

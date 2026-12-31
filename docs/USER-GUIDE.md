@@ -156,6 +156,11 @@ The list of changes, each with what it changes, why, and how to switch it back t
 
 Still to write: the black screen after fast door changes, and what to do if speech stops.
 
+### If the character will not move
+
+- **The interface is off.** The game has its own "UI On/Off" key (Config, KEYBOARD+MOUSE; on a gamepad, pressing the left stick). It hides the whole interface without a sound, and while it is hidden the game takes no movement and opens no menu. From 1.0.8 the mod says "UI off. You cannot move while it is off. The game's UI On/Off key turns it on again."; press the same key, and you hear "UI on."
+- **The game's window is not in front.** The game pauses itself while another window is in front of it. Go back to it with Alt+Tab.
+
 ### Where the log is
 
 - **`MelonLoader/Latest.log`** in the game folder holds the current session. Each start of the game overwrites it.
