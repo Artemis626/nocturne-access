@@ -228,6 +228,9 @@ namespace NocturneAccess.Systems.Navigation
             if (_puzzleTile != null)
                 pick = candidates.FirstOrDefault(q => !q.Names.Contains(_puzzleTile) && crossings.TryGetValue(q, out int c0) && c0 == 0)
                        ?? candidates.FirstOrDefault(q => q.Names.Contains(_puzzleTile)) ?? pick;
+            // The time puzzle's next tile, the nearer of two exits, whatever tiles lie on the way: the same choice as the Pages list.
+            if (_timeStep)
+                pick = candidates.OrderBy(q => q.Distance).FirstOrDefault() ?? pick;
             Log.Detail($"{Tag} Field {gb.fieldID} area {gb.areaID}: " + string.Join(", ", names.Select(n =>
             {
                 Poi q = candidates.FirstOrDefault(c => c.Names.Contains(n));
@@ -258,6 +261,7 @@ namespace NocturneAccess.Systems.Navigation
         }
 
         private static readonly Dictionary<int, int> Until = new Dictionary<int, int>();
+        private static bool _timeStep;       // the candidates are the Obelisk time puzzle's next step (1.0.8)
         private static string _puzzleTile;   // the tile TilePuzzle chose in Known, or null (0.0.210)
 
         /// <summary>The way-on candidates of (field, area), unless there are none or the field's "until" flag is set.</summary>
@@ -274,6 +278,14 @@ namespace NocturneAccess.Systems.Navigation
             // 0.0.210: "@tiles" is the next tile of a switching-wall puzzle, from the game's wall state (TilePuzzle); points
             // listed after it are the way back, kept only when the state has no row (solved, or a dead end).
             _puzzleTile = null;
+            // 1.0.8: while one of the Obelisk's time puzzles runs, the way on is its next tile, as the Pages list already is.
+            TimePuzzle.Step? step = TimePuzzle.Next(fldGlobal.fldGb);
+            _timeStep = step.HasValue;
+            if (_timeStep)
+            {
+                names = step.Value.Volume.Split('|').ToList();
+                return true;
+            }
             int at = names.IndexOf(TilePuzzle.Token);
             if (at >= 0)
             {

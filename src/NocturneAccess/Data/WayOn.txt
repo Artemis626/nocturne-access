@@ -51,6 +51,32 @@
 28 5  01eve_03 01d_02 01d_04 01d_03            # B1: the east soul (Home crosses the start soul on the way), then the north door; sealed: a reset warp
 28 8  01d_02 01d_04 01d_03                     # 1F: every soul seals the room; the north door is reached touching none (east column to the middle crossing, west column north); sealed: a reset warp
 
+# ---- Amala Network 3 (field 30), the third visit: one corridor, the boss, the way out (1.0.8) ----
+30 0  01d_02                                   # 1F: the door ahead
+30 1  01d_02                                   # 1F: past the boss to the way out
+
+# ---- The Obelisk (field 31): from the first floor to the three sisters, then down to a Terminal (1.0.8) ----
+# The lifts ("Ride") and their landings from the field script (f031.bf, CALL_FIELD2; script area = game area + 1), the walkable
+# parts of every floor from the dumps of 20 and 21 Oct 2026 and the area files; played in that order on those days. In each area
+# the furthest point comes first, then the lift or sphere of every earlier part. The time puzzles: the way on names the sphere
+# (Examine), and while its effect is on the puzzle's next tile (TimePuzzle). Side floors (85F, item box parts) only lead back.
+# Story flags: 1602 the three sisters beaten together (set as the last battle starts), 150 the top opened, late in the story.
+31 0  01eve_01 01eve_02 01eve_03               # 1F: the lift to 15F; from the two basements their own lift up
+31 1  01eve_08 01eve_01 01eve_04 01eve_06      # 15F: the lift to 24F, then 26F's lift to 30F; from 18F back to 15F
+31 2  01eve_09 01eve_01                        # 30F to 32F: the sphere, then the lift to 40F
+31 3  01eve_02                                 # 40F to 42F: the lift to 50F
+31 4  01eve_02 01eve_05 01eve_04               # 50F to 52F: the sphere, then the lift to 60F; from the side platform back
+31 5  01eve_26 01eve_07 01eve_02 01eve_04 01eve_15 01eve_17 01eve_21 01eve_23   # 60F to 70F: the second cube from the west, then the lift to 75F; from a wrong cube's ledge round again
+31 6  01eve_09 01eve_50 01eve_14 01eve_30 01eve_03 01eve_61 01eve_02 01eve_17 01eve_19   # 75F to 77F: west ride, its sphere, the ride east, the second sphere, the lift to 90F
+31 7  01eve_09                                 # 90F to 95F: the lift to 97F
+31 8  01eve_09                                 # 97F to 105F: the great lift up (01eve_01 goes to 85F, a side floor)
+31 9  01d_01+1602-150 01eve_09                 # 114F to 118F: the lift to 127F; the sisters beaten, the Terminal
+31 10 01eve_08+1602-150 01eve_09 01eve_30      # 127F to 128F: the sphere and the sisters one by one, then the lift up; afterwards down
+31 11 01eve_10+150 01eve_05+1602-150 01eve_01+1602-150 01eve_04 01eve_03   # the lift to the sisters' last battle; afterwards down again
+31 12 01eve_02                                 # 132F: the lift back in (its doors are deadly drops until late in the story)
+31 13 01eve_09                                 # 85F, a side floor: the lift back to 99F
+31 14 01eve_02                                 # the top, late in the story
+
 # ---- Second Kalpa (field 42): to the shaft into the Third Kalpa ----
 # Route (Samurai Gamers' Second Kalpa walkthrough, Part 3, last steps, matched to the game's data on 26 Oct 2026):
 # B1 area 9's hole 01d_16 lands in area 12's south-east room (01pos_13, 1200 -1850; the other hole, 01d_15, lands in the
