@@ -107,6 +107,7 @@ namespace NocturneAccess.Core
             ("facility numbers", FacilityReader.Tick),
             ("rag lists", RagReader.Tick),
             ("battle", BattleReader.Tick),
+            ("battle recovery", BattleReader.TickRecovery),
             ("field state", FieldState.Tick),
             ("first person", FirstPersonView.Tick),
             ("navigation probe", NavProbe.Tick),
@@ -177,6 +178,7 @@ namespace NocturneAccess.Core
             for (int i = 0; i < Updates.Length; i++)
                 if (UpdateErrors[i] > 3)
                     Log.Warn($"[Update] {Updates[i].Name} failed {UpdateErrors[i]} times this session.");
+            BattleReader.StopRecovery();
             PerfProbe.WriteTotals("at quit");
             Probes.FlushAll();
             SpeechManager.Shutdown();

@@ -124,7 +124,9 @@ namespace NocturneAccess.Systems.Menus
                 Bool(Config.SpeakEnemyHp, "Off: no enemy HP anywhere, whatever the settings below say. On: they apply to enemies too."),
                 Bool(Config.SpeakHpLeft, "Enemies too only while Enemy HP is on."),
                 Bool(Config.SpeakMpLeft),
-                Bool(Config.BattleLogFull));
+                Bool(Config.BattleLogFull),
+                Bool(Config.BattleFreezeRecovery, "Off by default. When on, this can change the running battle or level-up fade.",
+                    changed: on => { if (!on) BattleReader.StopRecovery(); }));
             Cat("Navigation",
                 Bool(Config.BlobberOnAtStart, changed: on => BlobberMode.Set(on)),
                 Bool(Config.PipeAutopilot),

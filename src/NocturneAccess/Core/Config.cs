@@ -39,6 +39,7 @@ namespace NocturneAccess.Core
 
         // Battle
         internal static MelonPreferences_Entry<bool> BattleEnabled { get; private set; }
+        internal static MelonPreferences_Entry<bool> BattleFreezeRecovery { get; private set; }
         internal static MelonPreferences_Entry<bool> SpeakHpChanges { get; private set; }
         internal static MelonPreferences_Entry<bool> SpeakHpLeft { get; private set; }
         internal static MelonPreferences_Entry<bool> SpeakMpLeft { get; private set; }
@@ -154,6 +155,8 @@ namespace NocturneAccess.Core
             battle.SetFilePath(FilePath, true, false);
             BattleEnabled = battle.CreateEntry("Enabled", true, "Read battles",
                 "Speaks the battle start with the enemies, actions, targets and results, and HP changes. Needs a restart.");
+            BattleFreezeRecovery = battle.CreateEntry("BattleFreezeRecovery", false, "Battle freeze recovery (experimental)",
+                "Off by default. Allows changes to stalled hit effects, battle actions and the level-up fade. Requires Read battles.");
             SpeakHpChanges = battle.CreateEntry("SpeakHpChanges", true, "Speak HP changes",
                 "After each hit or heal, say the unit's HP (from game data).");
             // Artemis626, 4 Dec 2026: the MP left is its own choice, "MP after actions", off by default (0.0.233).

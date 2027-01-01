@@ -111,6 +111,7 @@ Every change is saved at once and takes effect straight away. Blobber mode is al
   - Speak HP left after actions (off by default): also the HP left ("27 damage, HP 38 of 65"); for enemies only while Enemy HP is on.
   - MP after actions (off by default): also the party's MP left when MP is restored or drained ("83 MP restored, MP 233 of 294").
   - Longer battle log (off by default): F5 says the last 8 turns of the battle, 4 of each side. Off: only the latest turn of each side, yours and the enemies'.
+  - **Battle freeze recovery (experimental)** is off by default. If battles freeze on a hit or when returning from rewards, you can turn it on in Mod settings (Shift+F) under Battle. It can expire a stuck hit effect, ask the game to end a repeatedly failing action after rewards, or resume a stalled level-up fade. These operations change the running game. Leave it off during normal play. Recovery requires battle reading and logs each intervention under `[Battle:Recovery]`.
   - Not a setting: an ally picked as a target always says HP and MP ("Raidou, HP 390 of 390, MP 131 of 171"); an enemy only its HP, and only with Enemy HP on.
 - **Navigation:**
   - Blobber mode: on or off now, and kept for the next start.
